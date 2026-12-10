@@ -50,7 +50,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   <li key={i}>
                     <b>{i + 1}</b>
                     <h3>{st.title}</h3>
-                    <p>{st.body}</p>
+                    <p>{renderCopy(st.body)}</p>
                   </li>
                 ))}
               </ol>

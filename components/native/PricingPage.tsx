@@ -70,15 +70,11 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}
-                  {paid ? (
-                    <p className="vc-plan-cancel">
-                      {t.cancelNote} <a href="/refund/">{t.refundLink}</a>
-                    </p>
-                  ) : null}
                 </article>
               );
             })}
           </div>
+          <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
           <RecentResults />
           <div className="vc-plan-grid vc-plan-grid-yearly" hidden>
             {plans.map((plan, i) => {

@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-10 · 首页工作台在运行和完成时，结果只出现在右栏（手机上排到最前）；未达标时目标框旁红字提示，结果栏给「仍高于上限」判定和照样下载。 — why: 首次渲染实测：结果在队列和结果栏重复、手机上下载键落在首屏外（1251px/844）。 (from run_270a4cc8-66e-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-10 · /compress-video-for-email/ links to /how-to-compress-a-video/, /compress-video-to-20mb/ and /video-compressor-for-discord/ only as plain text, and those pages carry no link to it, because they are not built yet (PRD defe — why: The build check fails a link to a route that does not exist; the task asked for these links both ways. (from run_4898fd89-df6)
 
 ## Lessons
 _(none yet)_
