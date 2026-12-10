@@ -84,6 +84,9 @@ main .ss-band h2,main .ss-band h3{color:#fff}
 /* buttons */
 .btn,.vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:${sp(1)};min-height:48px;padding:0 ${sp(3)};border-radius:var(--radius-control);border:2px solid transparent;font:700 17px/1.2 var(--font-display);cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s,opacity .15s}
 .btn-primary,.vc-btn-primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+/* the band and head link rules above would recolour a filled button's ink; the ink on the accent stays. */
+main .btn-primary,main .vc-btn-primary,main .btn-primary:hover,main .vc-btn-primary:hover{color:var(--ink)}
+main .ss-section .is-featured h2,main .ss-section .vc-contact-side h2{color:#fff}
 .btn-primary:hover,.vc-btn-primary:hover{background:#FFC768;border-color:#FFC768;color:var(--ink)}
 .btn-primary:active,.vc-btn-primary:active{background:#E8981F;border-color:#E8981F}
 .btn-secondary,.vc-btn-secondary{background:#fff;color:var(--ink);border-color:var(--pine-2)}
@@ -105,11 +108,12 @@ main .ss-band h2,main .ss-band h3{color:#fff}
 #compress{padding-bottom:clamp(40px,6vw,${sp(8)})}
 
 /* tool */
-.vc-work{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:clamp(${sp(3)},3vw,${sp(5)});display:grid;gap:${sp(4)}}
+.vc-work{--text-on-field-quiet:var(--text-muted);background:var(--card);color:var(--ink);border-radius:var(--radius);padding:clamp(${sp(3)},3vw,${sp(5)});display:grid;gap:${sp(4)}}
 @media(min-width:1000px){.vc-work{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .vc-col{display:flex;flex-direction:column;gap:${sp(2)};min-width:0}
 .vc-col-file{background:var(--surface-alt);border-radius:var(--radius-control);padding:${sp(3)}}
 .vc-step{font:800 20px/1.2 var(--font-display);margin:0}
+main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-drop{border:2px dashed var(--pine-2);border-radius:var(--radius-control);padding:${sp(4)} ${sp(3)};text-align:center;background:#fff;transition:border-color .15s,background-color .15s}
 .vc-drop.is-over{border-style:solid;border-color:var(--accent);background:#FFF3DD}
 .vc-choose{display:inline-flex;flex-direction:column;align-items:center;gap:${sp(0.5)};font-weight:700;min-height:44px;justify-content:center;cursor:pointer}
@@ -122,7 +126,7 @@ main .ss-band h2,main .ss-band h3{color:#fff}
 .vc-qname{font-weight:700;overflow-wrap:anywhere}
 .vc-qmeta{font-size:var(--step-small);color:var(--text-muted);font-variant-numeric:tabular-nums}
 .vc-qresult{font-size:15px;font-weight:600;color:var(--pine-2)}
-.vc-progress{display:flex;flex-direction:column;gap:${sp(1)})}
+.vc-progress{display:flex;flex-direction:column;gap:${sp(1)}}
 .vc-progress-total{display:flex;align-items:center;gap:${sp(1.5)}}
 .vc-progress>div>div,.vc-progress-total>div{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1}
 .vc-progress span[style*="width"]{display:block;height:100%;background:var(--accent);transition:width .3s}
