@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-10 · 首页工作台在运行和完成时，结果只出现在右栏（手机上排到最前）；未达标时目标框旁红字提示，结果栏给「仍高于上限」判定和照样下载。 — why: 首次渲染实测：结果在队列和结果栏重复、手机上下载键落在首屏外（1251px/844）。 (from run_270a4cc8-66e-design)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+_(none yet)_

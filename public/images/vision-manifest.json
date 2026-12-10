@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T05:34:10.653Z",
+  "assets": {
+    "/images/account-planner.jpg": {
+      "path": "/images/account-planner.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#bdb3aa",
+        "#c6c3c2",
+        "#452c1d",
+        "#c1bcb7",
+        "#b9ada2"
+      ],
+      "contentDescription": "An open paper diary in the foreground on a white desk, with a laptop, monitor, and blurred framed pictures behind, in warm faded tones.",
+      "subjectTags": [
+        "diary",
+        "notebook",
+        "laptop",
+        "desk",
+        "planner",
+        "monitor"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 60,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "2add0b657ed6c1237c72ba7dc6dcab42"
+    },
+    "/images/contact-writing.jpg": {
+      "path": "/images/contact-writing.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a9a9a9",
+        "#555555",
+        "#b4b4b4",
+        "#e6e6e6",
+        "#c7c7c7"
+      ],
+      "contentDescription": "Black and white photo of two hands typing on a laptop keyboard at a desk, with a window and blurred buildings in the background.",
+      "subjectTags": [
+        "hands",
+        "typing",
+        "laptop",
+        "keyboard",
+        "black-and-white",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    },
+    "/images/formats-phone-clip.jpg": {
+      "path": "/images/formats-phone-clip.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0f0f17",
+        "#493529",
+        "#3c5d04",
+        "#446a00",
+        "#334504"
+      ],
+      "contentDescription": "Person in a garden holding a smartphone horizontally, recording video of a small shed with the camera app's record timer visible.",
+      "subjectTags": [
+        "phone",
+        "filming",
+        "recording",
+        "hands",
+        "outdoor",
+        "video"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "e36e1b360e602bcc6448791ca89ff8eb"
+    },
+    "/images/home-sending-a-clip.jpg": {
+      "path": "/images/home-sending-a-clip.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c7baa7",
+        "#bba995",
+        "#ccc6b7",
+        "#bba58c",
+        "#beb4a3"
+      ],
+      "contentDescription": "Person typing on a silver laptop at a white desk with a mug, notepad, pen, vase with flowers, and cardboard file boxes.",
+      "subjectTags": [
+        "laptop",
+        "typing",
+        "desk",
+        "workspace",
+        "hands",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "bc53e57fd377adff35bc7bd415e293b4"
+    },
+    "/images/how-it-works-video-file.jpg": {
+      "path": "/images/how-it-works-video-file.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#141a17",
+        "#0c1716",
+        "#f6f3e8",
+        "#363936",
+        "#11130f"
+      ],
+      "contentDescription": "MacBook Air screen showing a video editing application with preview window, effect controls, color wheels, and a clip timeline.",
+      "subjectTags": [
+        "video editing",
+        "laptop",
+        "screen",
+        "software",
+        "timeline",
+        "macbook"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "some",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "8a519175c20d9795b9c85f95849330e8"
+    },
+    "/images/login-laptop.jpg": {
+      "path": "/images/login-laptop.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e5e5e9",
+        "#c7c5c6",
+        "#d7d7db",
+        "#dddee2",
+        "#b8b8ba"
+      ],
+      "contentDescription": "A bright white office interior with a closed laptop, tablet, notebook, and pencil cup on a white round table beside a shelving unit.",
+      "subjectTags": [
+        "laptop",
+        "office",
+        "desk",
+        "white",
+        "interior",
+        "minimal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "875d370589bdadc5ca4e67e7b0d975b6"
+    },
+    "/images/measured-results-timeline.jpg": {
+      "path": "/images/measured-results-timeline.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181519",
+        "#07050b",
+        "#130e12",
+        "#242021",
+        "#221e1d"
+      ],
+      "contentDescription": "Close-up of a dark video editing interface on a monitor with timeline ruler, audio waveforms, and a visible timecode readout.",
+      "subjectTags": [
+        "timeline",
+        "video editing",
+        "monitor",
+        "waveform",
+        "software",
+        "closeup"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "some",
+      "qualityScore": 65,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "a4b2eadbf0afd6725bdf078589e696f4"
+    },
+    "/images/pricing-desk.jpg": {
+      "path": "/images/pricing-desk.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c9c7c5",
+        "#d6d6d5",
+        "#737476",
+        "#e4e4e4",
+        "#c6c1bb"
+      ],
+      "contentDescription": "A wooden desk by a window with two large Apple displays showing web design layouts, a keyboard, mouse, phone, lucky cat figurine, and a plant on a shelf above.",
+      "subjectTags": [
+        "desk",
+        "monitors",
+        "workspace",
+        "keyboard",
+        "office",
+        "apple"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T05:34:10.653Z",
+      "sourceEtag": "43bd4e0998b75da3107ded4b98b2148a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T05:34:10.653Z"
+  }
+}

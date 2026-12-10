@@ -1,0 +1,41 @@
+{
+  "title": "Log In | Video Compressor",
+  "description": "Sign in to Video Compressor to reach your Pro or Studio plan. The free tool on the home page needs no account and runs in your browser with no upload.",
+  "h1": "Log in to Video Compressor",
+  "heroText": "Signing in connects your Pro or Studio plan to you. You do not need an account to compress a video: the tool on the home page is free to use without one.",
+  "ctas": [
+    {
+      "label": "Compress a video now",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-sign-in",
+      "title": "Why sign in",
+      "body": "An account matters only once a plan is involved.",
+      "items": [
+        {
+          "title": "Your plan",
+          "body": "Signing in shows the plan on your account on the [account page](/account/)."
+        },
+        {
+          "title": "Higher limits",
+          "body": "A plan raises what a job can hold, such as how many files batch compression takes at once. The figures are on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "if-it-does-not-work",
+      "title": "If sign-in does not work",
+      "body": "Check the address you used when you paid, then try again. If the form still refuses, or you cannot find the account, describe what happens on the [contact page](/contact/) with that address. How sign-in data is handled is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Log In | Video Compressor",
+    "url": "https://site.example/login/"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Privacy Policy | Video Compressor",
+  "description": "Video Compressor compresses your video in your browser, so your file is never uploaded. This policy lists what little is stored (account email, plan, contact messages) and how to ask for it to be deleted.",
+  "h1": "Video Compressor privacy policy",
+  "heroText": "Your video never leaves your device. Compression, including the cut in bitrate and frame rate and the export as MP4 or WebM, runs in your browser, so this site has no copy of your files to store, read or share.",
+  "ctas": [
+    {
+      "label": "Compress a video",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-device",
+      "title": "What stays on your device",
+      "body": "Everything you load into the tool is processed locally. If you use batch compression, every file in the queue is handled the same way.",
+      "items": [
+        {
+          "title": "Video files",
+          "body": "They are read by your browser and written back to you as a download. No upload happens at any step."
+        },
+        {
+          "title": "Working state",
+          "body": "Settings and results of a session can be kept by your own browser on your own computer. Clearing your browser's site data removes them."
+        }
+      ]
+    },
+    {
+      "id": "what-we-store",
+      "title": "What the site stores",
+      "body": "A small amount of account information is kept so a paid plan can work and so messages can be answered.",
+      "items": [
+        {
+          "title": "Account email",
+          "body": "The address you sign in with, the plan on it and when it renews. This is needed to recognise a paying customer."
+        },
+        {
+          "title": "Payment status",
+          "body": "Checkout is handled by Stripe. The site receives confirmation of the plan and its status, never your card details."
+        },
+        {
+          "title": "Messages you send",
+          "body": "What you type into the [contact form](/contact/) is kept in the site's own storage so it can be read and answered."
+        },
+        {
+          "title": "Sign-in cookies",
+          "body": "A session cookie keeps you logged in. The [cookies page](/cookies/) lists it."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and choices",
+      "body": "You can ask for a copy of the account data held about you, or for it to be deleted, by writing through the contact form with the email on the account. Deleting an account ends access to a paid plan, so cancel first under the [refund policy](/refund/) if you have one. How the service may be used is set out in the [terms](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | Video Compressor",
+    "url": "https://site.example/privacy/"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Your Account | Video Compressor",
+  "description": "Your Video Compressor account shows the plan you are on and when it renews, with links to change it, cancel, or ask for a refund.",
+  "h1": "Your Video Compressor account",
+  "heroText": "This page shows the plan on your account and the date it renews. Your videos are not stored here: they never leave your computer, so an account holds your plan, not your files.",
+  "ctas": [
+    {
+      "label": "Compress a video",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-plan",
+      "title": "Your plan",
+      "body": "The plan name and its renewal date are shown for the address you signed in with. To compare what a larger plan adds, including more files per batch compression and more export targets per file, see the [pricing page](/pricing/)."
+    },
+    {
+      "id": "cancel-or-refund",
+      "title": "Cancel or ask for a refund",
+      "body": "Both start with a message through the [contact page](/contact/). The rules that apply are on the [refunds page](/refund/)."
+    },
+    {
+      "id": "close",
+      "title": "Back to the tool",
+      "body": "Ready for the next file? [Compress a video](/) in your browser with no upload."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account | Video Compressor",
+    "url": "https://site.example/account/"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Contact Video Compressor | Get Help With a Result or a Plan",
+  "description": "Write to Video Compressor about a compression result that looks wrong, a file that would not load, a plan or a billing question, or a privacy request, and get an answer from the person who runs the site.",
+  "h1": "Contact Video Compressor",
+  "heroText": "Use the message form on this page to reach the person who runs Video Compressor. Messages arrive through the site's own form and are kept for the owner, so there is nothing to download or sign up for to write.",
+  "ctas": [
+    {
+      "label": "Compress a video",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The more a message carries, the sooner it can be acted on. Four kinds of message cover almost everything people send.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the file type, its original size and length, the output you asked for (a target size, an export as WebM, a change to the frame rate or audio bitrate), and the size or look you expected instead."
+        },
+        {
+          "title": "A file that would not load or finish",
+          "body": "Send the file type and size, the browser and device you used, and whether it happened on one clip or during batch compression. A screenshot of the error helps."
+        },
+        {
+          "title": "A plan or a billing question",
+          "body": "Send the email on the account and the date of the charge. Cancel and refund requests follow the steps on the [refunds page](/refund/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Send what you want deleted or exported and the email on the account, if there is one. The privacy policy explains what is stored."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Some problems sit outside what the site can see or change.",
+      "items": [
+        {
+          "title": "Speed of your own network or device",
+          "body": "Compression runs on your computer, so its speed follows your hardware. We can explain why a job is slow, not make the device faster."
+        },
+        {
+          "title": "Other sites and apps",
+          "body": "We cannot change an upload limit set by another service, such as a Discord limit on what a server accepts, or fix a player that will not open your file."
+        },
+        {
+          "title": "Files we never received",
+          "body": "Your video is not uploaded, so we have no copy. Keep your original file until you are happy with the result."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect after you write",
+      "body": "Each message is read by the person who runs the site and answered by email to the address you give in the form. Check the spelling of that address, because it is the only way the reply can reach you. Plan details are on the [pricing page](/pricing/), and how your message is stored is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Video Compressor",
+    "url": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "available": [
+    "/images/account-planner.jpg",
+    "/images/contact-writing.jpg",
+    "/images/formats-phone-clip.jpg",
+    "/images/home-sending-a-clip.jpg",
+    "/images/how-it-works-video-file.jpg",
+    "/images/login-laptop.jpg",
+    "/images/measured-results-timeline.jpg",
+    "/images/pricing-desk.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/bitrate-8mb-30s.svg",
+    "/images/entities/bitrate-10mb-60s.svg",
+    "/images/entities/bitrate-25mb-60s.svg",
+    "/images/entities/bitrate-25mb-180s.svg",
+    "/images/entities/bitrate-50mb-90s.svg",
+    "/images/entities/bitrate-100mb-300s.svg",
+    "/images/entities/limit-max-file.svg",
+    "/images/entities/limit-batch.svg",
+    "/images/entities/limit-fit-passes.svg",
+    "/images/entities/limit-export-targets.svg",
+    "/images/entities/feature-preview.svg",
+    "/images/entities/feature-signin.svg"
+  ],
+  "missing": []
+}

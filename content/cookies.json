@@ -1,0 +1,61 @@
+{
+  "title": "Cookies | Video Compressor",
+  "description": "Which cookies Video Compressor sets: a sign-in session cookie for your account, and nothing for the tool itself. Payments happen on Stripe's own pages. No advertising cookies.",
+  "h1": "Cookies on Video Compressor",
+  "heroText": "The tool itself sets no tracking cookie: compressing a video in your browser does not need one, not for a single file and not for a batch. What the site does store in your browser is listed below.",
+  "ctas": [
+    {
+      "label": "Compress a video",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-set",
+      "title": "What the site sets",
+      "body": "The list is short, and each entry has one job.",
+      "table": {
+        "caption": "Storage placed by this site in your browser",
+        "columns": [
+          "Name",
+          "Kind",
+          "Purpose"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Session cookie",
+              "Cookie",
+              "Keeps you signed in to your account until you log out or it expires."
+            ]
+          },
+          {
+            "cells": [
+              "Working state",
+              "Browser storage",
+              "Remembers the current compression job on your device. No upload is involved."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "what-is-not-set",
+      "title": "What the site does not set",
+      "body": "There are no advertising cookies and no third-party trackers on these pages. Checkout is completed on Stripe's own site, which sets its own cookies under its own policy."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can block or delete cookies in your browser settings. Blocking the session cookie means the [account page](/account/) cannot recognise you, while the free tool keeps working. Which personal data the site holds otherwise is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies | Video Compressor",
+    "url": "https://site.example/cookies/"
+  }
+}

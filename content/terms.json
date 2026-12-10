@@ -1,0 +1,64 @@
+{
+  "title": "Terms of Service | Video Compressor",
+  "description": "The terms for using Video Compressor: a free browser tool, paid Pro and Studio plans billed monthly or yearly, files you have the right to use, and the limits of the service.",
+  "h1": "Video Compressor terms of service",
+  "heroText": "These terms cover the free tool, the paid plans and this site. By using Video Compressor you agree to them. The tool does its work on your own device, so what you do with your files remains yours to answer for.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "The tool is free to use and runs on your computer. A few simple rules keep it available to everyone.",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "Compress only videos you own or have the right to change. The site never sees them, so it cannot check, and it is not responsible for what you make."
+        },
+        {
+          "title": "Your account",
+          "body": "Keep your sign-in to yourself. You are responsible for activity under it."
+        },
+        {
+          "title": "Fair use",
+          "body": "Do not attempt to break the service, overload it, or resell access to it as your own product."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-payment",
+      "title": "Plans and payment",
+      "body": "Paid plans renew automatically, monthly or yearly, until cancelled. Prices, allowances for batch compression, and what each plan includes are listed on the [pricing page](/pricing/). Cancelling and refunds are governed by the [refund policy](/refund/)."
+    },
+    {
+      "id": "as-is-and-liability",
+      "title": "The service is provided as is",
+      "body": "Results depend on your hardware, browser and source file. No particular output size is promised for every video.",
+      "items": [
+        {
+          "title": "Limit of liability",
+          "body": "To the extent the law allows, the site's liability for any claim is limited to what you paid it in the twelve months before the claim."
+        },
+        {
+          "title": "Your statutory rights",
+          "body": "Nothing in these terms takes away rights the law of your country gives you as a consumer."
+        },
+        {
+          "title": "Changes",
+          "body": "If these terms change, the new version replaces this page. Data handling is described in the [privacy policy](/privacy/). Questions go through the [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service | Video Compressor",
+    "url": "https://site.example/terms/"
+  }
+}

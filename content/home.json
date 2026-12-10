@@ -1,0 +1,228 @@
+{
+  "title": "Video Compressor – Compress a Video Online, No Upload",
+  "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
+  "h1": "Video Compressor: compress a video online, no upload",
+  "heroText": "Shrink a video to the size you need without sending it anywhere. Video Compressor runs in your browser, is free with no sign-in and takes files up to 4 GB. Give it a target size in MB or the limit of the place you are sending to, and it hands back an MP4 that says plainly whether it came out under that limit.",
+  "ctas": [
+    {
+      "label": "Compress my video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four moves take a clip from too big to ready to send.",
+      "steps": [
+        {
+          "title": "Pick your file",
+          "body": "Open an MP4, MOV or WebM from your computer, or drop it straight onto the page. A short phone clip and a long screen recording follow the same path."
+        },
+        {
+          "title": "Name the size you need",
+          "body": "Type a target file size in MB, such as 8, 10 or 25, or choose a ready limit for where the clip is going. The target is fixed before anything is compressed, so the work aims at your number rather than a guess."
+        },
+        {
+          "title": "Let your computer encode it",
+          "body": "The browser's built-in WebCodecs encoder rewrites picture and sound on your own machine. A short clip takes seconds; a long one keeps the tab busy for a while, and the page shows how far it has got."
+        },
+        {
+          "title": "Check the result and download",
+          "body": "The finished file is measured, and the result says whether it sits under your target. If it does, download the new MP4. If it misses, the free run gets one more attempt, while a [Pro plan](/pricing/) keeps correcting until it fits."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "What the tool opens, what it gives back, and where the free run stops.",
+      "items": [
+        {
+          "title": "What you get back",
+          "body": "Whatever goes in, the file you download is an MP4, the format phones, computers and messaging apps all play without help."
+        },
+        {
+          "title": "Size of one file",
+          "body": "A free run takes one video up to 4 GB. The [pricing page](/pricing/) lists the larger files a paid plan opens."
+        },
+        {
+          "title": "Which browser",
+          "body": "It is built for a recent desktop browser such as Chrome or Edge. A phone browser is not supported."
+        },
+        {
+          "title": "Email attachment limit",
+          "body": "Gmail, for example, stops at 25 MB for a message with an attachment ([Google](https://support.google.com/mail/answer/6584)). Aim a little below the limit, because the mail service adds its own encoding on top of the file."
+        }
+      ]
+    },
+    {
+      "id": "measured-results",
+      "title": "Reading a target size",
+      "body": "A file's size comes from one sum: its average bitrate multiplied by its running time. The rows below are worked from that sum for the whole file, sound included, so you can see why a long clip at a small target ends up softer.",
+      "items": [
+        {
+          "title": "Why a size target beats a quality number",
+          "body": "A quality setting such as CRF decides how sharp the picture stays and lets the file size fall where it does ([HandBrake documentation](https://handbrake.fr/docs/en/latest/workflow/adjust-quality.html)). A target in MB is the only setting that answers the question you came with."
+        },
+        {
+          "title": "Resolution",
+          "body": "When the bitrate in a row is too thin for the clip's resolution, the picture turns blocky before it turns soft. A lower resolution often looks cleaner at the same size."
+        }
+      ],
+      "table": {
+        "caption": "Bitrate a clip has to fit into",
+        "columns": [
+          "Target size",
+          "Clip length",
+          "Average bitrate"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "8 MB",
+              "30 seconds",
+              "2,133 kbps"
+            ],
+            "recordKey": "bitrate-8mb-30s"
+          },
+          {
+            "cells": [
+              "10 MB",
+              "60 seconds",
+              "1,333 kbps"
+            ],
+            "recordKey": "bitrate-10mb-60s"
+          },
+          {
+            "cells": [
+              "25 MB",
+              "60 seconds",
+              "3,333 kbps"
+            ],
+            "recordKey": "bitrate-25mb-60s"
+          },
+          {
+            "cells": [
+              "25 MB",
+              "3 minutes",
+              "1,111 kbps"
+            ],
+            "recordKey": "bitrate-25mb-180s"
+          },
+          {
+            "cells": [
+              "50 MB",
+              "90 seconds",
+              "4,444 kbps"
+            ],
+            "recordKey": "bitrate-50mb-90s"
+          },
+          {
+            "cells": [
+              "100 MB",
+              "5 minutes",
+              "2,667 kbps"
+            ],
+            "recordKey": "bitrate-100mb-300s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "start",
+      "title": "Ready to shrink your clip?",
+      "body": "Drop your video on the tool at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I compress several videos at once?",
+      "answer": "Yes. Add up to 10 files and they run one after another. Longer batches are part of the paid plans."
+    },
+    {
+      "question": "Does compressing a video make the quality worse?",
+      "answer": "It lowers detail to the level the size allows. A clip with little motion still looks clean at a small size; fast movement and fine texture show it first. The paid plans include a short quality preview so you can judge the result before the full run."
+    },
+    {
+      "question": "Why did my file come out larger than the target?",
+      "answer": "A single pass estimates the bitrate in advance and can land slightly over on hard footage with constant movement. Try a higher target or trim the clip. Pro runs up to five attempts per file and reports success only once the measured file is under the limit."
+    },
+    {
+      "question": "Is my video kept anywhere?",
+      "answer": "No. It is read from your computer, processed in the tab and gone when you close the page, so there is no copy to delete later. What the site keeps about accounts is described in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Something looks wrong. Who do I tell?",
+      "answer": "Write through the form on the [contact page](/contact/). Include the original file size, the clip length, the target you set and the size you got back; that is enough to reproduce the run."
+    },
+    {
+      "question": "Can I get my money back if I pay?",
+      "answer": "That depends on when you ask. The [refunds and cancellation page](/refund/) states who qualifies and how long the money takes to arrive."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/",
+        "name": "Video Compressor: compress a video online, no upload",
+        "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
+        "publisher": {
+          "@id": "https://site.example/#site"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#site",
+        "name": "Video Compressor"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#tool",
+        "name": "Video Compressor",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any desktop",
+        "url": "https://site.example/",
+        "description": "A browser tool that shrinks a video to a target file size without uploading it.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#site"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I compress several videos at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add up to 10 files and they run one after another. Longer batches are part of the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my file come out larger than the target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A single pass estimates the bitrate in advance and can land slightly over on hard footage with constant movement. Try a higher target or trim the clip. Pro runs up to five attempts per file and reports success only once the measured file is under the limit."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

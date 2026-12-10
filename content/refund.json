@@ -1,0 +1,50 @@
+{
+  "title": "Refunds and Cancellation | Video Compressor",
+  "description": "How to cancel a Video Compressor Pro or Studio plan, when the cancellation takes effect, and how refund requests are handled, including the first-month introductory price.",
+  "h1": "Video Compressor refunds and cancellation",
+  "heroText": "A paid plan can be cancelled at any time. Cancelling stops the next charge and does not remove the plan you have already paid for. Refund requests are read case by case and answered by email.",
+  "ctas": [
+    {
+      "label": "Ask for a refund or cancel",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Write through the [contact form](/contact/) with the email on the account. The plan then stays active until the end of the period you paid for and is not renewed."
+    },
+    {
+      "id": "what-you-are-charged",
+      "title": "What you are charged",
+      "body": "New Pro customers pay $1 for the first month, then $5.99 a month. Pro can also be paid $48 a year instead. Studio is $12.99 a month or $120 a year. These amounts are the same ones shown on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, or a paid feature did not work for you, say so through the contact form within a reasonable time of the charge.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email on the account, the date and amount of the charge, and what went wrong."
+        },
+        {
+          "title": "How it is decided",
+          "body": "Each request is looked at on its own facts and answered by email. Where a refund is given it goes back to the original payment method."
+        },
+        {
+          "title": "Your statutory rights",
+          "body": "Rights to a refund given by the law of your country are not affected by anything on this page. Usage rules are in the [terms](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation | Video Compressor",
+    "url": "https://site.example/refund/"
+  }
+}
