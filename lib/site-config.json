@@ -223,6 +223,17 @@
       "navLabel": "For Email",
       "lastModified": "2026-12-10",
       "canonical": "/compress-video-for-email/"
+    },
+    {
+      "path": "/compress-video-to-20mb/",
+      "contentKey": "compress-video-to-20mb",
+      "role": "tool_variant",
+      "title": "Compress Video to 20MB – Free, No Upload, In Your Browser",
+      "description": "Compress a video to under 20 MB online for free. Pick 20 MB as the target, compress in your browser with no upload or sign-up, and get a file verified under the limit.",
+      "index": true,
+      "navLabel": "20MB",
+      "lastModified": "2026-12-10",
+      "canonical": "/compress-video-to-20mb/"
     }
   ],
   "nav": [
@@ -237,6 +248,10 @@
     {
       "label": "For Email",
       "href": "/compress-video-for-email/"
+    },
+    {
+      "label": "20MB",
+      "href": "/compress-video-to-20mb/"
     }
   ],
   "navGroups": [],
@@ -1638,6 +1653,10 @@
         {
           "label": "For Email",
           "href": "/compress-video-for-email/"
+        },
+        {
+          "label": "20MB",
+          "href": "/compress-video-to-20mb/"
         }
       ]
     },

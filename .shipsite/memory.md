@@ -20,4 +20,5 @@ _(none yet)_
 - 2026-12-10 · /compress-video-for-email/ links to /how-to-compress-a-video/, /compress-video-to-20mb/ and /video-compressor-for-discord/ only as plain text, and those pages carry no link to it, because they are not built yet (PRD defe — why: The build check fails a link to a route that does not exist; the task asked for these links both ways. (from run_4898fd89-df6)
 
 ## Lessons
+- 2026-12-10 · Analytics tags must be loaded by components/SiteAnalytics.tsx with each vendor's bootstrap as ordinary code in a useEffect (production build only); an inline <script> with text is blocked by the production CSP and GA4 ne — why: The live production page was found with GA4 not loaded: the bootstrap was inline script text the CSP's script-src refused. (from run_8131d86d-81c)
 - 2026-12-10 · components/native/site-styles.ts is one template string: one stray ")" or unclosed "{" makes the browser drop every rule after it (buttons lost fill/height, white-on-white text). After editing it, check brace depth is 0. — why: Findings 4–7 and all the check's contrast lines came from three such typos. (from run_be1d08f3-f01)
