@@ -18,7 +18,7 @@ type Row = {
   progress: number;
   out?: Out;
 };
-type Props = { strings: UiStrings };
+type Props = { strings: UiStrings; /** Target in MB the page is about (e.g. 20 on /compress-video-to-20mb/); opens the tool already set to it. */ initialTargetMb?: number };
 
 const PRESETS: Record<string, number | null> = { "25": 25, "10": 10, custom: null };
 
@@ -60,11 +60,11 @@ function outName(row: Row, format: SourceFormat) {
   return `${base}-compressed.${format}`;
 }
 
-export default function CompressVideo({ strings: t }: Props) {
+export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
   const idp = useId();
   const [rows, setRows] = useState<Row[]>([]);
-  const [preset, setPreset] = useState("25");
-  const [target, setTarget] = useState(25);
+  const [preset, setPreset] = useState(initialTargetMb ? "custom" : "25");
+  const [target, setTarget] = useState(initialTargetMb ?? 25);
   const [format, setFormat] = useState<SourceFormat>("mp4");
   const [dropAudio, setDropAudio] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");

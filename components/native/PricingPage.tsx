@@ -59,7 +59,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   {paid && yearly ? (
                     <p className="vc-plan-terms">{t.billedYearly.replace("{price}", money(tier.yearly!))}</p>
                   ) : null}
-                  <p className="vc-plan-body">{plan.body}</p>
+                  <p className="vc-plan-body">{renderCopy(plan.body)}</p>
                   <ul className="vc-plan-items">
                     {(plan.items as string[])?.map((it) => (
                       <li key={it}>{it}</li>

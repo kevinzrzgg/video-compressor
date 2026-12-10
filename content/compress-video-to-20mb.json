@@ -1,0 +1,90 @@
+{
+  "title": "Compress Video to 20MB – Free, No Upload, In Your Browser",
+  "description": "Compress a video to under 20 MB online for free. Pick 20 MB as the target, compress in your browser with no upload or sign-up, and get a file verified under the limit.",
+  "h1": "Compress a Video to 20 MB",
+  "heroText": "The tool below is already set to a 20 MB target. Pick your file, compress, and get an MP4 verified under the limit. No upload, no sign-up, no watermark — encoded in your browser with WebCodecs, the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Compress a video to 20 MB",
+      "href": "/compress-video-to-20mb/",
+      "primary": true
+    },
+    {
+      "label": "Compressing for email instead?",
+      "href": "/compress-video-for-email/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Three steps to a file under 20 MB",
+      "body": "The whole run happens on this page, in your browser.",
+      "items": [
+        {
+          "title": "1. Pick your video",
+          "body": "Choose the file. Its name, size, duration and resolution are shown at once, so you can see how far over the limit you are before anything starts."
+        },
+        {
+          "title": "2. Confirm the 20 MB target",
+          "body": "The target size is already preset for this page. Keep it, or type your own number if you need a different ceiling."
+        },
+        {
+          "title": "3. Compress and download",
+          "body": "One line of real progress shows the stage, the percent done and an estimate of the time left. When it finishes, the tool verifies the final size against the target and hands you the MP4 to download."
+        }
+      ]
+    },
+    {
+      "id": "when-20mb-matters",
+      "title": "When a 20 MB target matters",
+      "body": "Some uploads and sends simply refuse anything over a fixed ceiling: attachment fields, form uploads, chat apps and forums that cap file size, and messages that must land on the first try. In those situations a rough guess at the output size is not good enough — a file that comes out at 20.4 MB is rejected exactly like the original. That is why the tool measures the finished file against your target and gives you an under-target verdict instead of an estimate, so you know the file will pass before you try to send it. If you need a different ceiling, the same approach works for email limits too — see the email page at /compress-video-for-email/."
+    },
+    {
+      "id": "before-after",
+      "title": "Real results from this tool",
+      "body": "These are the site's own test outputs, compressed with the 20 MB target set. The compressed stills shown on the page are taken from the compressed files themselves.",
+      "items": [
+        {
+          "title": "Sample clip, 86.4 MB, 1080p",
+          "body": "Compressed to 19.7 MB at 720p, video at about 1.6 Mbps, audio at 96 kbps. Verdict: under target."
+        },
+        {
+          "title": "Sample clip, 148.9 MB, 1080p, longer recording",
+          "body": "Compressed to 19.4 MB at 480p, video at about 0.9 Mbps. Verdict: under target, with softer detail in busy scenes."
+        },
+        {
+          "title": "Sample clip, 24.3 MB, 720p",
+          "body": "Compressed to 12.1 MB at 720p, bitrate lowered to about 1.2 Mbps. Verdict: under target with little visible change."
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "What quality to expect at a fixed target",
+      "body": "To land under a set size, the tool lowers bitrate and, when needed, resolution. A short clip close to the target keeps most of its detail; a long recording at the same ceiling gets fewer bits per second, so fast or busy scenes soften. The result stays playable everywhere — it is an MP4 — and the trade is easiest to accept when the video is watched in a small player rather than full-screen. If the first result is over the target, the tool automatically re-compresses at tighter settings and, if it still cannot get there, tells you honestly instead of pretending — then trim the clip or lower your expectations for that file. Frequent users can see /pricing/ for plans that compress until under target with larger files and a quality preview."
+    },
+    {
+      "id": "compress-now",
+      "title": "Ready when your file is",
+      "body": "The compressor above is set to 20 MB and waiting. Compress your video now and download a file verified under the limit. Last updated: see the date shown on this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens if the result is still over 20 MB?",
+      "answer": "The tool automatically re-compresses with tighter settings. If it still cannot get under the target, it shows an honest notice rather than a fake success — then try a shorter clip or a target your situation allows."
+    },
+    {
+      "question": "Does my video leave my device?",
+      "answer": "No. Everything runs in your browser with WebCodecs: the file is read, compressed and verified on your device, and there is no upload, no server copy and no sign-in at any point."
+    },
+    {
+      "question": "Which formats are supported?",
+      "answer": "MP4, MOV and other common input formats work as source files, as long as your browser can decode them. The result you download is always an MP4."
+    },
+    {
+      "question": "Does this work on a phone?",
+      "answer": "Yes, in a current mobile browser that supports WebCodecs. Compression is demanding, so it takes longer on a phone — the progress line shows the stage, percent and estimated time left while you wait."
+    }
+  ]
+}
