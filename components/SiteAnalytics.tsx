@@ -1,12 +1,11 @@
 "use client";
 
 // The site's own measurement, mounted once per page by the PageRenderer: it
-// reads the tags from lib/site-config.json (analyticsTags) and renders the one
+// reads the tags from lib/site-config.json (analyticsTags) and loads the one
 // the owner connected; the visit itself goes to the site's event record through
-// the one helper. Nothing is sent while the preview is being crawled by QA's
-// robots beyond that first page_view, and never on load for a key action.
+// the one helper. A key action is never reported on load, only when it happens.
 import { useEffect } from "react";
-import { track } from "@/lib/track";
+import { track } from "../lib/track";
 
 type Props = { tags: Record<string, string | undefined>; routePath: string; preview: boolean };
 
@@ -20,25 +19,43 @@ export function SiteAnalytics({ tags, routePath, preview }: Props) {
     let referrer: string | undefined;
     try { if (ref) referrer = new URL(ref).hostname !== window.location.hostname ? new URL(ref).hostname : undefined; } catch { referrer = undefined; }
     const entrance = (!ref || !!referrer) && nav?.type !== "reload";
-    track("page_view", { route: routePath, entrance, ...(referrer ? { referrer } : {}), ...(utmSource() ? { utm_source: utmSource() } : {}) });
+    const source = utmSource();
+    void track("page_view", { route: routePath, entrance, ...(referrer ? { referrer } : {}), ...(source ? { utm_source: source } : {}) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routePath]);
 
-  if (preview || !ga4) return clarity ? <ClarityTag id={clarity} /> : null;
-  if (!/^G-[A-Z0-9]+$/.test(ga4)) return null;
-  return (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />
-      <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');` }} />
-      {clarity ? <ClarityTag id={clarity} /> : null}
-    </>
-  );
+  // The owner's tags are loaded only on the production build.
+  useEffect(() => {
+    if (preview) return;
+    const added: HTMLScriptElement[] = [];
+    if (ga4 && /^G-[A-Z0-9]+$/.test(ga4)) {
+      const lib = document.createElement("script");
+      lib.async = true;
+      lib.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
+      const init = document.createElement("script");
+      init.text = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');`;
+      document.head.append(lib, init);
+      added.push(lib, init);
+    }
+    if (clarity && /^[a-z0-9]{8,16}$/i.test(clarity)) {
+      type Clarity = { q: unknown[]; (...args: unknown[]): void };
+      const w = window as unknown as { clarity?: Clarity };
+      if (!w.clarity) {
+        const q: unknown[] = [];
+        const clarity = ((...args: unknown[]) => { q.push(args); }) as Clarity;
+        clarity.q = q;
+        w.clarity = clarity;
+      }
+      const c = document.createElement("script");
+      c.async = true;
+      c.src = `https://www.clarity.ms/tag/${clarity}`;
+      document.head.append(c);
+      added.push(c);
+    }
+    return () => { for (const s of added) s.remove(); };
+  }, [ga4, clarity, preview]);
+
+  return null;
 }
 
 const utmSource = () => new URLSearchParams(window.location.search).get("utm_source")?.slice(0, 100) || "";
-
-function ClarityTag({ id }: { id: string }) {
-  return (
-    <script dangerouslySetInnerHTML={{ __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${id}");` }} />
-  );
-}
