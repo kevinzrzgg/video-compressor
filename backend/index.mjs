@@ -7,13 +7,20 @@ import { payCheckout, payReturn, payWebhook, payPlan, payPortal } from "./pay.mj
 async function contact(request, env) {
   if (!env.DB) return json({ error: "db_unavailable" }, 503);
   if (rateLimited(`ct:${clientIp(request)}`, 5)) return json({ error: "rate_limited" }, 429);
-  const form = await request.formData().catch(() => null);
+  let form;
+  if ((request.headers.get("content-type") ?? "").includes("application/json")) {
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
+    form = new Map(["name", "email", "message", "page"].map((k) => [k, typeof body[k] === "string" ? body[k] : ""]));
+  } else {
+    form = await request.formData().catch(() => null);
+  }
   if (!form) return json({ error: "bad_request" }, 400);
   const message = String(form.get("message") ?? "").trim();
   const email = String(form.get("email") ?? "").trim();
   if (message.length < 10) return json({ error: "message_too_short" }, 400);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "invalid_email" }, 400);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, page, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomToken(), String(form.get("name") ?? "").trim() || null, email, message.slice(0, 10000), cleanNext(String(form.get("page") ?? ""), "") || null, nowIso()).run();
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, page, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind("msg_" + randomToken().slice(0, 16), String(form.get("name") ?? "").trim() || null, email, message.slice(0, 10000), cleanNext(String(form.get("page") ?? ""), "") || null, nowIso()).run();
   return json({ ok: true }, 201);
 }
 

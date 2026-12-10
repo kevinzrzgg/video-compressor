@@ -244,7 +244,7 @@ export default function CompressVideo({ strings: t }: Props) {
 
   return (
     <div className="vc-work" data-capability="compress-video" data-operation="tool-spec" data-state={state}>
-      <input ref={fileInput} id={`${idp}-file`} className="vc-visually-hidden" aria-label={t.inputLabel} type="file" accept="video/*,.mkv,.mov" multiple data-tool-input="video" name="video" onChange={(e) => { if (e.target.files) addFiles(e.target.files); }} onClick={(e) => { e.currentTarget.value = ""; }} />
+      <input ref={fileInput} id={`${idp}-file`} className="vc-file-input" aria-label={t.inputLabel} type="file" accept="video/*,.mkv,.mov" multiple data-tool-input="video" name="video" onChange={(e) => { if (e.target.files) addFiles(e.target.files); }} onClick={(e) => { e.currentTarget.value = ""; }} />
       <div className="vc-col vc-col-file">
         <h2 className="vc-step">{t.inputLabel}</h2>
         <div
