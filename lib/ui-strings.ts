@@ -1,44 +1,151 @@
 // The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Page copy lives in content/*.json; a component renders `t.someKey` and never
+// writes a sentence inline. This module imports nothing.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  accountLabel: "Account",
+  comingSoon: "Coming soon",
+  menuLabel: "Menu",
+  trustBrowser: "Runs in your browser",
+  trustNoUpload: "No upload",
+  trustNoWatermark: "No watermark",
+  faqTitle: "Questions people ask",
+  startTitle: "Compress a video now",
+  startBody: "Pick a video, choose a target size, and get a smaller file in your browser. Nothing is uploaded.",
+  startAction: "Compress a video",
+  footerTagline: "Set the size you need and get back an MP4 measured against it, without uploading anything.",
+
+  // Tool: inputs
+  chooseFile: "Choose file",
+  chooseFiles: "Choose files",
+  dropHint: "or drop a video here",
+  dropOver: "Drop to add it",
+  inputLabel: "Your video",
+  queueHeading: "Your videos",
+  replaceFile: "Replace",
+  removeFile: "Remove",
+  presetLabel: "Where is it going",
+  presetCustom: "A size you choose",
+  presetEmail: "Email attachment (25 MB)",
+  presetGitHub: "GitHub release (10 MB)",
+  targetLabel: "Target size in MB",
+  dropAudio: "Remove audio",
+  dropAudioHint: "Halves the size for clips with sound you do not need.",
+  maxFile: "Files up to 4 GB each, 10 at a time. Free, no sign-in.",
+
+  // Tool: primary
+  addVideo: "Add a video",
+  start: "Compress to {target}",
+  cancel: "Cancel",
+  compressAnother: "Compress another video",
+  cancelled: "Cancelled. Nothing was kept.",
+
+  // Tool: file facts
+  durSeconds: "{n} s",
+  durMinutes: "{m}:{s} min",
+  unknownDuration: "Length read on start",
+  readingFile: "Reading file",
+
+  // Tool: progress
+  stageReading: "Reading the file",
+  stageEncoding: "Compressing",
+  stageChecking: "Checking the result",
+  stageFitting: "Still over the limit, compressing again",
+  stageWriting: "Saving",
+  percentDone: "{pct}% done",
+  timeLeft: "about {time} left",
+  timeSeconds: "{n} seconds",
+  timeMinutes: "{n} minutes",
+  timeMinute: "1 minute",
+  fitFailed: "Still over the limit",
+  fitPassed: "Under your target of {limit}",
+
+  // Tool: result
+  resultHeading: "The result",
+  before: "Before",
+  after: "After",
+  smallerBy: "Smaller by",
+  length: "Length",
+  download: "Download {format}",
+  previewPlay: "Play preview",
+  previewPause: "Pause preview",
+  retry: "Try again",
+  fitFailedNote: "One free check could not get under {limit}. Pick a smaller target, lower the resolution or remove the audio, then run it again.",
+
+  // Tool: errors
+  errTargetMin: "Enter a target of at least 1 MB.",
+  fitNoEncode: "Already under {limit}, so it was not re-encoded.",
+  minOutput: "Smallest size the encoder makes: 160 px wide.",
+  errType: "This is not a video file this browser can open. Choose an MP4, MOV, WebM or MKV file.",
+  errSize: "This file is over 4 GB, the free limit. Try a shorter clip or upgrade to Pro for files up to 16 GB.",
+  errEncode: "This browser could not encode the video. Try Chrome or Edge for best results.",
+  errGeneric: "Something went wrong while compressing. Run it again, or try another browser.",
+  errNoOutput: "The run finished without a file. Run it again.",
+  errUnsupportedBrowser: "This browser cannot run the compressor. Use a current Chrome, Edge, Firefox or Safari.",
+  formatMp4: "MP4",
+  formatWebM: "WebM",
+  errEmpty: "Add a video first.",
+
+  // Chrome
+  headerCta: "Compress a video",
+  footerContact: "Contact",
+  footerContactPreface: "Questions? Write through the ",
+
+  // Pricing
+  billMonthly: "Monthly",
+  billYearly: "Yearly",
+  mostPopular: "Most popular",
+  perMonth: "/month",
+  perYear: "/year",
+  free: "Free",
+  save: "save {pct}%",
+  thenPrice: "then {price} a month",
+  billedYearly: "Billed {price} a year",
+  freeCta: "Compress a video free",
+  cancelNote: "Cancel any time from your account; the renewal price is the price shown here.",
+  plansNote: "Prices in USD. Cancel anytime.",
+
+  // Contact form
+  contactNameLabel: "Name (optional)",
+  contactEmailLabel: "Email for the reply",
+  contactMessageLabel: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending",
+  contactSent: "Your message was stored. You will get an answer at the email you gave.",
+  contactError: "The message did not send. Check the two fields and try again.",
+  contactRate: "Too many messages from this connection in the last hour. Try again later or come back in an hour.",
+  contactInvalidEmail: "Enter an email address the reply can go to.",
+  contactInvalidMessage: "Write a message first.",
+
+  // Page furniture
+  onThisPage: "On this page",
+  backToTool: "Compress a video now",
+  backToToolLine: "Drop a clip in, pick its limit, and get a smaller file without uploading it.",
+  tableCaption: "Comparison",
+
+  // Legal pages
+  lastUpdated: "Last updated {date}",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+/** Each secondary language, keyed by its locale code ("es", "pt"). */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
 /** The strings of one language, the primary text filling any key it lacks. */
+
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.errSize, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

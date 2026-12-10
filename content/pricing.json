@@ -8,45 +8,13 @@
       "label": "Start free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro for $1",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Secure checkout, cancel anytime.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Checkout is not open yet; paid plans are shown as coming soon.",
       "items": [
         {
           "title": "Free",
@@ -136,7 +104,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers about paying, cancelling and refunds."
+      "body": "Answers about paying, cancelling and refunds. Checkout is not connected yet, so nothing can be bought today."
     }
   ],
   "faq": [
@@ -146,7 +114,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your [account page](/account/) at any time. The plan stays active until the end of the period you paid for, then the account returns to the Free limits."
+      "answer": "Cancel at any time: the billing portal link sits on the pricing page once checkout opens, and the [refunds and cancellation page](/refund/) explains how the paid period ends."
     },
     {
       "question": "How does yearly billing work?",

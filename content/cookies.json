@@ -1,61 +1,25 @@
 {
-  "title": "Cookies | Video Compressor",
-  "description": "Which cookies Video Compressor sets: a sign-in session cookie for your account, and nothing for the tool itself. Payments happen on Stripe's own pages. No advertising cookies.",
-  "h1": "Cookies on Video Compressor",
-  "heroText": "The tool itself sets no tracking cookie: compressing a video in your browser does not need one, not for a single file and not for a batch. What the site does store in your browser is listed below.",
-  "ctas": [
-    {
-      "label": "Compress a video",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Video Compressor",
+  "description": "Cookie Policy for Video Compressor: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Video Compressor. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-set",
-      "title": "What the site sets",
-      "body": "The list is short, and each entry has one job.",
-      "table": {
-        "caption": "Storage placed by this site in your browser",
-        "columns": [
-          "Name",
-          "Kind",
-          "Purpose"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Session cookie",
-              "Cookie",
-              "Keeps you signed in to your account until you log out or it expires."
-            ]
-          },
-          {
-            "cells": [
-              "Working state",
-              "Browser storage",
-              "Remembers the current compression job on your device. No upload is involved."
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-is-not-set",
-      "title": "What the site does not set",
-      "body": "There are no advertising cookies and no third-party trackers on these pages. Checkout is completed on Stripe's own site, which sets its own cookies under its own policy."
-    },
-    {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can block or delete cookies in your browser settings. Blocking the session cookie means the [account page](/account/) cannot recognise you, while the free tool keeps working. Which personal data the site holds otherwise is in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies | Video Compressor",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }
