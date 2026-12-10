@@ -45,7 +45,9 @@ export function track(name: EventName, props: TrackProps = {}): void {
       try { window.plausible?.(name, { props }); } catch { /* optional */ }
       try { window.clarity?.("event", name); window.clarity?.("set", "funnel_step", name); } catch { /* optional */ }
     }
-    const body = JSON.stringify({ name, path, props, sid: sid() });
+    // The build the visit comes from: preview or production, so the record can be read per environment.
+    const environment = process.env.NEXT_PUBLIC_BUILD_ENV === "production" ? "production" : "preview";
+    const body = JSON.stringify({ name, path, props: { environment, ...props }, sid: sid() });
     const url = "/api/_site/events";
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
       navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));

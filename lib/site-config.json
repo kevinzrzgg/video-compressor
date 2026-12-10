@@ -1654,6 +1654,7 @@
     }
   ],
   "footerNote": "Video Compressor is an independent site run by its owner. Your videos are compressed in your browser and never uploaded. Questions: the form on the contact page.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1661,7 +1662,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-W2VT2NYRNN"
   }
