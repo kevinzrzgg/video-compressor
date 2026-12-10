@@ -1,17 +1,30 @@
 "use client";
 
-// The site's own measurement, mounted once per page by the PageRenderer: it
-// reads the tags from lib/site-config.json (analyticsTags) and loads the one
-// the owner connected; the visit itself goes to the site's event record through
+// The site's own measurement, mounted once per page by the layout: it reads
+// the tags from lib/site-config.json (analyticsTags) and loads, on the
+// production build only, each vendor whose key is set. The vendor's bootstrap
+// is ordinary code here, never script text (the production CSP allows no
+// inline script); the visit itself goes to the site's event record through
 // the one helper. A key action is never reported on load, only when it happens.
 import { useEffect } from "react";
+import { siteConfig, isPreviewDeployment } from "../lib/site-config";
 import { track } from "../lib/track";
 
-type Props = { tags: Record<string, string | undefined>; routePath: string; preview: boolean };
+type Tags = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string };
+};
 
-export function SiteAnalytics({ tags, routePath, preview }: Props) {
-  const ga4 = tags.ga4;
-  const clarity = tags.clarity;
+const tags: Tags = (siteConfig as { analyticsTags?: Tags }).analyticsTags ?? {};
+
+type GaWindow = { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+
+export function SiteAnalytics({ routePath }: { routePath: string }) {
+  const preview = isPreviewDeployment();
+  const { ga4, clarity, gtm, cloudflare, plausible } = tags;
 
   useEffect(() => {
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
@@ -28,34 +41,48 @@ export function SiteAnalytics({ tags, routePath, preview }: Props) {
   useEffect(() => {
     if (preview) return;
     const added: HTMLScriptElement[] = [];
-    if (ga4 && /^G-[A-Z0-9]+$/.test(ga4)) {
-      const lib = document.createElement("script");
-      lib.async = true;
-      lib.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
-      const init = document.createElement("script");
-      init.text = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');`;
-      document.head.append(lib, init);
-      added.push(lib, init);
+    const load = (src: string, attrs: Record<string, string> = {}) => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = src;
+      for (const [name, value] of Object.entries(attrs)) s.setAttribute(name, value);
+      document.head.append(s);
+      added.push(s);
+    };
+
+    if (ga4) {
+      const w = window as unknown as GaWindow;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag("js", new Date());
+      w.gtag("config", ga4);
+      load(`https://www.googletagmanager.com/gtag/js?id=${ga4}`);
     }
-    if (clarity && /^[a-z0-9]{8,16}$/i.test(clarity)) {
-      type Clarity = { q: unknown[]; (...args: unknown[]): void };
+    if (gtm) {
+      const w = window as unknown as { dataLayer: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      load(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+    }
+    if (clarity) {
       const w = window as unknown as { clarity?: Clarity };
       if (!w.clarity) {
-        const q: unknown[] = [];
-        const clarity = ((...args: unknown[]) => { q.push(args); }) as Clarity;
-        clarity.q = q;
-        w.clarity = clarity;
+        const q: unknown[][] = [];
+        const fn = ((...args: unknown[]) => { q.push(args); }) as Clarity;
+        fn.q = q;
+        w.clarity = fn;
       }
-      const c = document.createElement("script");
-      c.async = true;
-      c.src = `https://www.clarity.ms/tag/${clarity}`;
-      document.head.append(c);
-      added.push(c);
+      load(`https://www.clarity.ms/tag/${clarity}`);
     }
+    if (cloudflare) load("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: cloudflare }) });
+    if (plausible?.src) load(plausible.src, plausible.domain ? { "data-domain": plausible.domain } : {});
+
     return () => { for (const s of added) s.remove(); };
-  }, [ga4, clarity, preview]);
+  }, [preview, ga4, clarity, gtm, cloudflare, plausible]);
 
   return null;
 }
+
+type Clarity = { q: unknown[][]; (...args: unknown[]): void };
 
 const utmSource = () => new URLSearchParams(window.location.search).get("utm_source")?.slice(0, 100) || "";
