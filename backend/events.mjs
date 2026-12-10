@@ -31,11 +31,27 @@ export async function postEvent(request, env) {
   const sid = typeof body.sid === "string" && /^[a-zA-Z0-9_-]{8,64}$/.test(body.sid) ? body.sid : "";
   const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? JSON.stringify(body.props).slice(0, 8000) : null;
   const at = nowIso();
-  await env.DB.batch([
-    env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(`evt_${hex16()}`, name, path, props, at, sid),
-    env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 86400e3).toISOString()),
-  ]);
+  try {
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(`evt_${hex16()}`, name, path, props, at, sid),
+      env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 86400e3).toISOString()),
+    ]);
+  } catch (error) {
+    // A database the migrations have not reached yet (a fresh local one): make the table, then store the event.
+    if (!/no such table/i.test(String(error?.message ?? error))) throw error;
+    await ensureEventsTable(env);
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(`evt_${hex16()}`, name, path, props, at, sid).run();
+  }
   return json({ ok: true }, 201);
+}
+
+// Idempotent: the same shape as migrations/0002_events.sql and 0003_events_sid.sql.
+const ENSURE_SQL = [
+  "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+  "ALTER TABLE shipsite_events ADD COLUMN sid TEXT",
+];
+async function ensureEventsTable(env) {
+  for (const sql of ENSURE_SQL) await env.DB.prepare(sql).run().catch(() => undefined);
 }
 
 // Called by the Worker's own code (checkout, webhook) for the names a page may not send.

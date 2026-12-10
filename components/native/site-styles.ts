@@ -4,7 +4,8 @@ const S = 8;
 const sp = (n: number) => `${n * S}px`;
 
 export const siteStyles: string = `
-:root{--surface:#FFFFFF;--surface-alt:#F1F7F5;--line:#CFE0DB;--text-muted:#4F6661;--container:1200px;--space-section:clamp(56px,8vw,96px);--space-group:${sp(4)};--space-related:${sp(1.5)};--ink:#10231F;--pine-2:#0F5A50;--pine-3:#083530}
+/* main paints a white ground here, so the ink tokens follow it (no white text on white). */
+:root{--surface:#FFFFFF;--surface-alt:#F1F7F5;--line:#CFE0DB;--text:var(--ink);--text-muted:color-mix(in srgb, var(--text) 62%, var(--surface));--container:1200px;--space-section:clamp(56px,8vw,96px);--space-group:${sp(4)};--space-related:${sp(1.5)};--ink:#10231F;--pine-2:#0F5A50;--pine-3:#083530}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-size:18px;line-height:1.6}
