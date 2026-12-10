@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { SiteAnalytics } from "./SiteAnalytics";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
@@ -264,10 +265,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
-  // No analytics, ads, sign-in or checkout script, preview notice or skip
-  // link is stamped here (owner 2026-11-20): the site's own code adds each
-  // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
-  // and QA measures the outcome.
+  // Render the measurement tags from lib/site-config.json (analyticsTags) and
+  // send each visit to the site's own event record (owner-accounts.md, Events);
+  // ads, sign-in and checkout are separate code.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
@@ -425,6 +425,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <SiteAnalytics tags={(config as { analyticsTags?: Record<string, string> }).analyticsTags ?? {}} routePath={route.path} preview={preview} />
       </body>
     </html>
   );

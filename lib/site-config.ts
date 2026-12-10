@@ -138,6 +138,10 @@ export type ToolSpec = {
 };
 
 export type SiteConfig = {
+  /** Measurement tags the site renders in production: ga4, clarity, cloudflare, gtm. Empty until the owner adds one. */
+  analyticsTags?: { ga4?: string; clarity?: string; cloudflare?: string; gtm?: string };
+  /** Measurement: "off" (the first-party record only), "aggregate" (default: platforms plus the first-party record, no visit id) or "session" (the same with a visit id). */
+  runtimePrivacy?: { analytics: "off" | "aggregate" | "session"; requiresConsent?: boolean };
   title: string;
   description: string;
   brandName: string;

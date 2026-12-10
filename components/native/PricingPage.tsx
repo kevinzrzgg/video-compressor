@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 import type { NativeRouteProps } from "./registry";
 import { PageShell, Container } from "../site/SiteChrome";
 import { Section } from "../Layout";
@@ -17,6 +18,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
   /* Free-first launch: paid plans are listed as coming soon; checkout is off until the owner connects Stripe. */
   const t = uiStringsFor("en");
   const [yearly, setYearly] = useState(false);
+  useEffect(() => { track("price_view", { path: "/pricing/" }); }, []);
   const plansSection = content.sections?.find((s: any) => s.id === "plans");
   const comparisonSection = content.sections?.find((s: any) => s.id === "comparison");
   const other = content.sections?.filter((s: any) => s.id !== "plans" && s.id !== "comparison") ?? [];
@@ -63,7 +65,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                     ))}
                   </ul>
                   {paid ? (
-                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true">{t.comingSoon}</span>
+                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" onClick={() => track("upgrade_click", { plan: tier.id, period: yearly ? "yearly" : "monthly" })}>{t.comingSoon}</span>
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}

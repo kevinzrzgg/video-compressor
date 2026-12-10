@@ -1,5 +1,6 @@
 // Stripe subscriptions: checkout, return, webhook, plan, billing portal.
 import { currentUser, json, nowIso, randomToken, rateLimited, redirect } from "./shared.mjs";
+import { recordWorkerEvent } from "./events.mjs";
 
 const LIMITS = { free: { max_bytes: 4294967296, max_files: 10, attempts: 1 }, pro: { max_bytes: 4294967296, max_files: 10, attempts: 3 }, studio: { max_bytes: 4294967296, max_files: 50, attempts: 3 } };
 const notConnected = () => json({ error: "payment_not_connected" }, 503);
@@ -126,6 +127,9 @@ export async function payWebhook(request, env) {
   const active = sub.status === "active" || sub.status === "trialing" || sub.status === "past_due";
   if (type === "checkout.session.completed") {
     await savePlan("active");
+    // The site's event record (owner-accounts.md, Events): the purchase, and the buyer's first paid use.
+    await recordWorkerEvent(env, "purchase", { tier, period: meta.shipsite_period ?? "", amount_usd: amountUsd });
+    await recordWorkerEvent(env, "first_paid_use", { tier, plan_id: tier });
     await env.DB.prepare("INSERT INTO shipsite_orders (id, user_id, stripe_customer_id, stripe_subscription_id, tier, period, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?)").bind(randomToken(), userId, customerId, subscriptionId, tier, meta.shipsite_period ?? "", amountUsd, nowIso(), nowIso()).run();
   } else if (type === "customer.subscription.updated" || type === "customer.subscription.paid") {
     await savePlan(active ? "active" : sub.status ?? "inactive");

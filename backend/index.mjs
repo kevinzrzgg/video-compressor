@@ -1,6 +1,7 @@
 // The site's /api routes, answered by worker.mjs.
 import { json, rateLimited, randomToken, clientIp, nowIso, cleanNext } from "./shared.mjs";
 import { authConfig, googleStart, googleCallback, authMe, logout } from "./auth.mjs";
+import { postEvent } from "./events.mjs";
 import { payCheckout, payReturn, payWebhook, payPlan, payPortal } from "./pay.mjs";
 
 async function contact(request, env) {
@@ -34,6 +35,7 @@ export async function handleApi(request, env) {
   else if (post && path === "/api/pay/webhook") answer = payWebhook(request, env);
   else if (get && path === "/api/pay/plan") answer = payPlan(request, env);
   else if (get && path === "/api/pay/portal") answer = payPortal(request, env);
+  else if (post && path === "/api/_site/events") answer = postEvent(request, env);
   else if (post && path === "/api/_site/contact") answer = contact(request, env);
   else return json({ error: "not_found" }, 404);
   return await answer;

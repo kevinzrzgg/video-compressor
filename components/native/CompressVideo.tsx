@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { compressVideo, CompressError, FREE_MAX_BYTES, FREE_MAX_FILES, MAX_ATTEMPTS_FREE, MB, probeVideo, type Probe, type SourceFormat } from "@/lib/compress-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { attemptId, track } from "@/lib/track";
 
 type Phase = "idle" | "working" | "done" | "error";
 type Out = { blob: Blob; bytes: number; width: number; height: number; attempts: number; fits: boolean; passthrough?: boolean };
@@ -75,6 +76,7 @@ export default function CompressVideo({ strings: t }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const aborter = useRef<AbortController | null>(null);
   const startedAt = useRef(0);
+  const attempt = useRef("");
   const urls = useRef<Map<string, string>>(new Map());
   const rowsRef = useRef<Row[]>([]);
   rowsRef.current = rows;
@@ -113,6 +115,7 @@ export default function CompressVideo({ strings: t }: Props) {
   const addFiles = useCallback((files: FileList | File[]) => {
     const list = Array.from(files);
     if (!list.length) return;
+    track("file_picked", { files: list.length, bytes: list.reduce((n, f) => n + f.size, 0), kind: files instanceof FileList ? "picker" : "drop" });
     clearUrls();
     setNotice(null);
     setProgress(0);
@@ -155,7 +158,12 @@ export default function CompressVideo({ strings: t }: Props) {
     setProgress(0);
     setEta(null);
     setStage("reading");
+    // One id per start-to-result run; a run after an error is the same task tried again.
+    const retry = phase === "error";
+    attempt.current = attemptId();
+    track("task_start", { attempt_id: attempt.current, files: pending.length, target_mb: target, format, drop_audio: dropAudio, retry });
     let failed = false;
+    let errors: string[] = [];
     for (let i = 0; i < pending.length; i++) {
       const row = { ...pending[i] };
       const base = i / pending.length;
@@ -191,6 +199,7 @@ export default function CompressVideo({ strings: t }: Props) {
           break;
         }
         patch(row.id, { error: code, progress: 0 });
+        errors.push(code);
         failed = true;
       }
     }
@@ -201,7 +210,15 @@ export default function CompressVideo({ strings: t }: Props) {
     } else {
       setProgress(1);
       setPhase(failed ? "error" : "done");
-      if (failed) setNotice(t.errGeneric);
+      const outs = rowsRef.current.filter((r) => r.out);
+      const misses = outs.filter((r) => !r.out?.fits).length;
+      if (failed) {
+        setNotice(t.errGeneric);
+        track("task_error", { attempt_id: attempt.current, reason: [...new Set(errors)].join(","), stage });
+      } else {
+        track("task_complete", { attempt_id: attempt.current, files: pending.length, seconds: Math.round((performance.now() - startedAt.current) / 1000), misses });
+      }
+      if (misses) track("fit_miss", { attempt_id: attempt.current, target_mb: target, misses });
     }
   };
 
@@ -353,7 +370,7 @@ export default function CompressVideo({ strings: t }: Props) {
               {out.passthrough ? <p className="vc-fine">{formatMessage(t.fitNoEncode, { limit: targetLabel })}</p> : null}
               {url ? <video className="vc-preview" src={url} controls playsInline preload="metadata" aria-label={t.resultHeading} /> : null}
               {url ? (
-                <a className="vc-btn vc-btn-primary vc-download" href={url} download={outName(r, format)} data-jtbd-action="download">
+                <a className="vc-btn vc-btn-primary vc-download" href={url} download={outName(r, format)} data-jtbd-action="download" onClick={() => track("export", { attempt_id: attempt.current, format: out.passthrough ? "copy" : format, bytes: out.bytes, fits: out.fits })}>
                   {formatMessage(t.download, { format: format === "webm" ? "WebM" : "MP4" })}
                 </a>
               ) : null}
