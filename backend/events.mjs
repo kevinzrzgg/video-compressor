@@ -54,6 +54,20 @@ async function ensureEventsTable(env) {
   for (const sql of ENSURE_SQL) await env.DB.prepare(sql).run().catch(() => undefined);
 }
 
+// Read-only proof count: paid-feature or free tasks finished in the last `days` (7 at most).
+// One completed run = one task_complete event, so the count is the number of those events.
+export async function recentResults(request, env) {
+  if (!env.DB) return json({ error: "db_unavailable" }, 503);
+  const url = new URL(request.url);
+  const days = Math.min(7, Math.max(1, Number(url.searchParams.get("days")) || 7));
+  const since = new Date(Date.now() - days * 86400e3).toISOString();
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ? AND occurred_at >= ?")
+    .bind("task_complete", since)
+    .first()
+    .catch(() => null);
+  return json({ days, count: row ? Number(row.n) || 0 : null }, 200, { "Cache-Control": "no-store" });
+}
+
 // Called by the Worker's own code (checkout, webhook) for the names a page may not send.
 export async function recordWorkerEvent(env, name, props, path = "/") {
   if (!env.DB) return;

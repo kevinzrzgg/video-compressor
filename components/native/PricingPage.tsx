@@ -6,6 +6,7 @@ import { PageShell, Container } from "../site/SiteChrome";
 import { Section } from "../Layout";
 import { RichText, renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { RecentResults } from "../site/RecentResults";
 
 const TIERS = [
   { id: "free", monthly: null, yearly: null, checkoutMonthly: null, checkoutYearly: null },
@@ -69,11 +70,16 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}
-                  <p className="vc-plan-cancel">{t.cancelNote}</p>
+                  {paid ? (
+                    <p className="vc-plan-cancel">
+                      {t.cancelNote} <a href="/refund/">{t.refundLink}</a>
+                    </p>
+                  ) : null}
                 </article>
               );
             })}
           </div>
+          <RecentResults />
           <div className="vc-plan-grid vc-plan-grid-yearly" hidden>
             {plans.map((plan, i) => {
               const tier = TIERS[i] ?? TIERS[TIERS.length - 1];

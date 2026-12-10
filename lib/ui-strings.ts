@@ -105,7 +105,8 @@ const primary = {
   thenPrice: "then {price} a month",
   billedYearly: "Billed {price} a year",
   freeCta: "Compress a video free",
-  cancelNote: "Cancel any time from your account; the renewal price is the price shown here.",
+  cancelNote: "Cancel any time: cancelling stops the next charge. Refund requests are read case by case and answered by email.",
+  refundLink: "Refund and cancellation terms",
   plansNote: "Prices in USD. Cancel anytime.",
 
   // Contact form
