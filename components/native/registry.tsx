@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
 import PricingPage from "./PricingPage";
+import EmailGuidePage from "./EmailGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -23,6 +24,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": LegalPage,
+  "/compress-video-for-email/": EmailGuidePage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,

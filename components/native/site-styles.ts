@@ -177,6 +177,13 @@ main .ss-band h2,main .ss-band h3{color:#fff}
 .vc-page-head h1{max-width:20ch}
 .vc-lede{margin:0;max-width:66ch;font-size:20px;line-height:1.55;color:#E3F3EE}
 main .vc-lede{color:var(--text-muted)}
+.vc-guide-ctas{display:flex;flex-wrap:wrap;gap:${sp(2)};margin:0}
+.vc-guide-cards{list-style:none;margin:${sp(3)} 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:${sp(3)}}
+.vc-guide-cards li{background:#fff;border:1px solid var(--pine-2);border-radius:var(--radius-control);padding:${sp(3)};color:var(--ink)}
+.vc-guide-cards h3,.vc-guide-faq h3{margin:0;font-size:20px}
+.vc-guide-cards p{margin:${sp(1)} 0 0;color:var(--text-muted)}
+.vc-guide-faq{list-style:none;margin:0;padding:0;display:grid;gap:${sp(3)}}
+.vc-guide-faq p{margin:${sp(1)} 0 0}
 .vc-page-head+.ss-section,.vc-page-head+div>.ss-section{padding-top:clamp(${sp(4)},5vw,${sp(6)})}
 
 /* pricing */

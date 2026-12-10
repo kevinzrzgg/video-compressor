@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/compress-video-for-email/",
+      "contentKey": "compress-video-for-email",
+      "role": "guide",
+      "title": "Compress a Video for Email – Under the Attachment Limit",
+      "description": "Shrink a video below your email attachment limit in your browser, with no upload and no sign-in. Steps, real before-and-after results and answers to common questions.",
+      "index": true,
+      "navLabel": "For Email",
+      "lastModified": "2026-12-10",
+      "canonical": "/compress-video-for-email/"
     }
   ],
   "nav": [
@@ -222,6 +233,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "For Email",
+      "href": "/compress-video-for-email/"
     }
   ],
   "navGroups": [],
@@ -1619,6 +1634,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "For Email",
+          "href": "/compress-video-for-email/"
         }
       ]
     },
@@ -1628,6 +1647,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "For Email",
+          "href": "/compress-video-for-email/"
         }
       ]
     },

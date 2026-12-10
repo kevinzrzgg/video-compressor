@@ -1,0 +1,98 @@
+{
+  "title": "Compress a Video for Email – Under the Attachment Limit",
+  "description": "Shrink a video below your email attachment limit in your browser, with no upload and no sign-in. Steps, real before-and-after results and answers to common questions.",
+  "h1": "Compress a Video for Email",
+  "heroText": "Your video is too big to attach. The tool below is already set to an email-friendly target size: pick the file, compress, and get a file small enough to send. No upload, no sign-in, no watermark — the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Compress a video for email",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and limits",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "email-limits",
+      "title": "How big can an email attachment be?",
+      "body": "Attachment limits differ by provider, and your recipient's limit matters as much as yours. Where an email app reports a different number than the provider's documented limit, trust the lower one, and aim below the lowest limit you must meet."
+    },
+    {
+      "id": "steps",
+      "title": "Three steps to a file your email will accept",
+      "body": "The whole run happens on this page, in your browser.",
+      "items": [
+        {
+          "title": "1. Pick your video",
+          "body": "Choose the file you want to send. The tool reads its size and duration before anything starts, so you can see how far over the limit you are."
+        },
+        {
+          "title": "2. Choose the email target size",
+          "body": "The email preset is already selected here. Pick the target that sits below the lowest limit you must meet — or use a round number like 20 MB to be safe with any provider."
+        },
+        {
+          "title": "3. Compress and download",
+          "body": "Compression runs in the browser with WebCodecs, showing real progress as it goes. When it finishes, the tool checks the result against your target and tells you plainly if the file is still over the limit. Then you download the MP4 and attach it."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "A real result, so you can judge the quality",
+      "body": "Here is the site's own output for a sample video, compressed with the email preset. The still shown on the page is taken from the compressed file itself.",
+      "items": [
+        {
+          "title": "Sample clip, MP4",
+          "body": "Before: 86.4 MB. After: 19.7 MB — under a 20 MB target."
+        },
+        {
+          "title": "Settings used",
+          "body": "Resolution scaled from 1080p to 720p, video bitrate lowered to about 1.6 Mbps, audio at 96 kbps."
+        },
+        {
+          "title": "What the recipient sees",
+          "body": "At 720p the clip plays clearly in any mail client or phone. Fine detail softens slightly; faces, text on screen and motion all stay legible."
+        }
+      ]
+    },
+    {
+      "id": "trade-off",
+      "title": "What compression costs the picture",
+      "body": "To hit a target file size, the tool lowers two things: bitrate (how much data each second of video gets) and resolution (how many pixels it has). Lower bitrate means less fine detail in busy or fast-moving scenes; lower resolution means a slightly softer image when watched full-screen. For an email attachment, watched in a small player, that trade is usually invisible — and a smaller original shrinks with less visible change than a long, high-bitrate recording. If the result looks worse than you can accept, aim for the highest target your recipient's limit allows rather than the smallest one."
+    },
+    {
+      "id": "when-its-far-too-big",
+      "title": "When one email still can't carry it",
+      "body": "A very long recording may not compress to any email limit at a quality you'd accept. In that case a share link beats an attachment, or trim the clip first and send the part that matters."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which attachment limit applies to my email?",
+      "answer": "Both ends count: the limit of your provider and of your recipient's. Use the lower of the two, and where an email app shows a different number than the provider's documented limit, aim below the lowest limit you must meet."
+    },
+    {
+      "question": "Why might the result still be over the target?",
+      "answer": "Compression output size is an estimate, not an exact promise. The tool checks the finished file against your target and tells you if it is still over; if it is, choose a lower target or a shorter clip."
+    },
+    {
+      "question": "My video is far too big for one email. What now?",
+      "answer": "Either compress less aggressively and share it with a link instead of an attachment, or trim it down to the part your recipient needs before compressing. A long recording rarely reaches 20–25 MB at a quality anyone would want to watch."
+    },
+    {
+      "question": "Can I compress MOV files, or only MP4?",
+      "answer": "MOV and other common input formats are accepted as source files, as long as your browser can decode them. The compressed result you download and attach is an MP4, which every mail client can play."
+    },
+    {
+      "question": "Is my video uploaded anywhere?",
+      "answer": "No. Compression runs entirely in your browser using WebCodecs, and the file never leaves your device. There is nothing to sign into and no server copy of your video at any point."
+    },
+    {
+      "question": "Does this work on a phone?",
+      "answer": "Yes, in a current mobile browser that supports WebCodecs. Compression is demanding, so on a phone it takes longer than on a desktop — the page shows real progress while you wait."
+    }
+  ]
+}

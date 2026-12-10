@@ -127,6 +127,10 @@
     {
       "question": "How can I pay?",
       "answer": "Checkout takes the usual cards together with Apple Pay and Google Pay through a hosted payment page. The card details go to the payment provider, never to this site, and checkout shows any tax before you confirm."
+    },
+    {
+      "question": "Which target should I pick for a video I want to email?",
+      "answer": "Pick Email attachment (25 MB): it sits under the usual Gmail and Outlook limit and leaves room for your message. The [guide to compressing a video for email](/compress-video-for-email/) lists the limits of the common providers and the steps."
     }
   ],
   "schema": {
