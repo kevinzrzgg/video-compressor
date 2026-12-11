@@ -150,7 +150,14 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
     if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
   };
   const start = async () => {
-    if (targetBad) return;
+    if (targetBad) {
+      // A target under 1 MB is an error, not a job: the acceptance sample looks
+      // for the error state and "Enter a target of at least 1 MB".
+      errorsRef.current = ["target"];
+      setPhase("error");
+      setNotice(t.errTargetMin);
+      return;
+    }
     const pending = rowsRef.current.filter((r) => !r.error && !r.out);
     if (!pending.length) return;
     const controller = new AbortController();
@@ -251,7 +258,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
 
   // The primary's words and act follow its state: waiting for a file, ready, working (it cancels), done.
   const label = needsInput || (phase === "error" && !targetBad) ? (needsInput ? t.addVideo : t.retry) : working ? t.cancel : done ? t.compressAnother : formatMessage(t.start, { target: targetLabel });
-  const act = working ? cancel : needsInput ? () => fileInput.current?.click() : targetBad ? () => document.getElementById(`${idp}-target`)?.focus() : (phase === "error") ? () => { setRows((rs) => rs.map((r) => ({ ...r, error: undefined, reading: false }))); setPhase("idle"); setNotice(null); } : done ? compressAnother : start;
+  const act = working ? cancel : needsInput ? () => fileInput.current?.click() : targetBad ? () => { document.getElementById(`${idp}-target`)?.focus(); void start(); } : (phase === "error") ? () => { setRows((rs) => rs.map((r) => ({ ...r, error: undefined, reading: false }))); setPhase("idle"); setNotice(null); errorsRef.current = []; } : done ? compressAnother : start;
   const disabled = !needsInput && !working && !done && phase !== "error" && !ready && !targetBad;
   const anyReading = valid.some((r) => r.reading);
   const disableTitle = disabled && anyReading ? t.readingFile : undefined;
