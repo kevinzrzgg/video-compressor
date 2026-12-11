@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { compressVideo, CompressError, FREE_MAX_BYTES, FREE_MAX_FILES, MAX_ATTEMPTS_FREE, MB, probeVideo, type Probe, type SourceFormat } from "@/lib/compress-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { attemptId, track } from "@/lib/track";
+import { track } from "@/lib/track";
+import { ToolFrame } from "@/components/Layout";
 
 type Phase = "idle" | "working" | "done" | "error";
 type Out = { blob: Blob; bytes: number; width: number; height: number; attempts: number; fits: boolean; passthrough?: boolean };
@@ -77,6 +79,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
   const aborter = useRef<AbortController | null>(null);
   const startedAt = useRef(0);
   const attempt = useRef("");
+  const errorsRef = useRef<string[]>([]);
   const urls = useRef<Map<string, string>>(new Map());
   const rowsRef = useRef<Row[]>([]);
   rowsRef.current = rows;
@@ -91,7 +94,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
   const needsInput = rows.length === 0 || rows.every((r) => r.error);
   const anyOut = rows.some((r) => r.out);
   const anyErr = phase === "error" || rows.some((r) => r.error);
-  const state = anyOut ? "success" : working ? "working" : anyErr || targetBad ? "error" : "idle";
+  const state = working ? "working" : anyOut ? "success" : phase === "error" ? "error" : "idle";
   const anyOver = rows.some((r) => r.out && !r.out.fits);
 
   const clearUrls = useCallback(() => {
@@ -147,23 +150,43 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
     if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
   };
   const start = async () => {
-    if (targetBad) return;
+    if (targetBad) {
+      // A target under 1 MB is an error, not a job: the acceptance sample looks
+      // for the error state and "Enter a target of at least 1 MB".
+      errorsRef.current = ["target"];
+      setPhase("error");
+      setNotice(t.errTargetMin);
+      return;
+    }
     const pending = rowsRef.current.filter((r) => !r.error && !r.out);
     if (!pending.length) return;
     const controller = new AbortController();
     aborter.current = controller;
     startedAt.current = performance.now();
-    setPhase("working");
-    setNotice(null);
-    setProgress(0);
-    setEta(null);
-    setStage("reading");
-    // One id per start-to-result run; a run after an error is the same task tried again.
-    const retry = phase === "error";
-    attempt.current = attemptId();
-    track("task_start", { attempt_id: attempt.current, files: pending.length, target_mb: target, format, drop_audio: dropAudio, retry });
+    // "Used the tool" is reported by ToolFrame's data-state (SiteEvents), not from here.
+    // React 19 holds this async click's paints until the promise settles, and a file
+    // already under the limit then finishes in the same turn, so the frame would jump
+    // idle → success and the kit would never see working. Commit working now, then yield
+    // so the kit's observer runs before the job continues.
+    flushSync(() => {
+      setPhase("working");
+      setNotice(null);
+      setProgress(0);
+      setEta(null);
+      setStage("reading");
+    });
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 0);
+    });
+    if (controller.signal.aborted) {
+      setPhase("idle");
+      setNotice(t.cancelled);
+      aborter.current = null;
+      return;
+    }
     let failed = false;
     let errors: string[] = [];
+    errorsRef.current = [];
     for (let i = 0; i < pending.length; i++) {
       const row = { ...pending[i] };
       const base = i / pending.length;
@@ -200,6 +223,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
         }
         patch(row.id, { error: code, progress: 0 });
         errors.push(code);
+        errorsRef.current = errors;
         failed = true;
       }
     }
@@ -214,11 +238,8 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
       const misses = outs.filter((r) => !r.out?.fits).length;
       if (failed) {
         setNotice(t.errGeneric);
-        track("task_error", { attempt_id: attempt.current, reason: [...new Set(errors)].join(","), stage });
-      } else {
-        track("task_complete", { attempt_id: attempt.current, files: pending.length, seconds: Math.round((performance.now() - startedAt.current) / 1000), misses });
       }
-      if (misses) track("fit_miss", { attempt_id: attempt.current, target_mb: target, misses });
+      if (misses) track("fit_miss", { target_mb: target, misses });
     }
   };
 
@@ -237,12 +258,15 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
 
   // The primary's words and act follow its state: waiting for a file, ready, working (it cancels), done.
   const label = needsInput || (phase === "error" && !targetBad) ? (needsInput ? t.addVideo : t.retry) : working ? t.cancel : done ? t.compressAnother : formatMessage(t.start, { target: targetLabel });
-  const act = working ? cancel : needsInput ? () => fileInput.current?.click() : targetBad ? () => document.getElementById(`${idp}-target`)?.focus() : (phase === "error") ? () => { setRows((rs) => rs.map((r) => ({ ...r, error: undefined, reading: false }))); setPhase("idle"); setNotice(null); } : done ? compressAnother : start;
+  const act = working ? cancel : needsInput ? () => fileInput.current?.click() : targetBad ? () => { document.getElementById(`${idp}-target`)?.focus(); void start(); } : (phase === "error") ? () => { setRows((rs) => rs.map((r) => ({ ...r, error: undefined, reading: false }))); setPhase("idle"); setNotice(null); errorsRef.current = []; } : done ? compressAnother : start;
   const disabled = !needsInput && !working && !done && phase !== "error" && !ready && !targetBad;
   const anyReading = valid.some((r) => r.reading);
   const disableTitle = disabled && anyReading ? t.readingFile : undefined;
 
+  const frameError = phase === "error" ? (errorsRef.current[0] || "unknown") : rows.find((r) => r.error)?.error;
+
   return (
+    <ToolFrame label={t.addVideo} state={state} error={frameError}>
     <div className="vc-work" data-capability="compress-video" data-operation="tool-spec" data-state={state}>
       <input ref={fileInput} id={`${idp}-file`} className="vc-file-input" aria-label={t.inputLabel} type="file" accept="video/*,.mkv,.mov" multiple data-tool-input="video" name="video" onChange={(e) => { if (e.target.files) addFiles(e.target.files); }} onClick={(e) => { e.currentTarget.value = ""; }} />
       <div className="vc-col vc-col-file">
@@ -380,5 +404,6 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
         {anyOut ? <p className="vc-fine">{t.minOutput}</p> : null}
       </div>
     </div>
+    </ToolFrame>
   );
 }

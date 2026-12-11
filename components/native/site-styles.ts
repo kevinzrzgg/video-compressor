@@ -107,7 +107,8 @@ main .ss-section .is-featured h2,main .ss-section .vc-contact-side h2{color:#fff
 .vc-trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:${sp(1)}}
 #compress{padding-bottom:clamp(40px,6vw,${sp(8)})}
 
-/* tool */
+/* tool. ToolFrame is the kit frame the measurement watcher reads; the work grid is the card. */
+.ss-tool:has(>.vc-work){display:block;width:100%;max-width:none;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
 .vc-work{--text-on-field-quiet:var(--text-muted);background:var(--card);color:var(--ink);border-radius:var(--radius);padding:clamp(${sp(3)},3vw,${sp(5)});display:grid;gap:${sp(4)}}
 @media(min-width:1000px){.vc-work{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .vc-col{display:flex;flex-direction:column;gap:${sp(2)};min-width:0}
