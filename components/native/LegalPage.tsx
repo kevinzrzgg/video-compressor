@@ -16,9 +16,13 @@ export default function LegalPage({ content, config, route }: NativeRouteProps) 
 
   return (
     <PageShell config={config} route={route}>
-      <Container className="vc-page-head">
-        <h1>{c.h1 ?? route.title}</h1>
-        {c.heroText ? <p className="lead">{renderCopy(c.heroText)}</p> : null}
+      <Container>
+        <section className="ss-lines vc-page-head">
+          <Container>
+            <h1>{c.h1 ?? route.title}</h1>
+            {c.heroText ? <p className="lead">{renderCopy(c.heroText)}</p> : null}
+          </Container>
+        </section>
       </Container>
       <Container>
         <article className="vc-legal">
