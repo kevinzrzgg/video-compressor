@@ -183,8 +183,8 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-bar-before>span{min-width:2px}
 
 /* inner page heads */
-.vc-page-head{padding-block:clamp(${sp(5)},7vw,${sp(9)}) clamp(${sp(4)},5vw,${sp(6)});display:grid;gap:${sp(2)};background:var(--background);color:#fff}
-.vc-page-head{padding-inline:calc(clamp(16px,4vw,${sp(4)})*2)}
+.vc-page-head{padding-block:clamp(${sp(5)},7vw,${sp(9)});padding-inline:0;background:var(--background);color:#fff}
+		.vc-page-head > .ss-container{display:flex;flex-direction:column;gap:${sp(2)}}
 .vc-page-head h1{max-width:20ch}
 .vc-lede{margin:0;max-width:66ch;font-size:20px;line-height:1.55;color:#E3F3EE}
 main .vc-lede{color:var(--text-muted)}

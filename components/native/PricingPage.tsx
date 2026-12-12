@@ -27,9 +27,13 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
 
   return (
     <PageShell config={config} route={route}>
-      <Container className="vc-page-head vc-pricing-head">
-        <h1>{content.h1}</h1>
-        <p className="vc-lede">{renderCopy(content.heroText)}</p>
+      <Container>
+        <section className="ss-lines vc-page-head vc-pricing-head">
+          <Container>
+            <h1>{content.h1}</h1>
+            <p className="vc-lede">{renderCopy(content.heroText)}</p>
+          </Container>
+        </section>
       </Container>
 
       <Container>

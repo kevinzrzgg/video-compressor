@@ -19,18 +19,22 @@ export default function EmailGuidePage({ content, config, route }: NativeRoutePr
 
   return (
     <PageShell config={config} route={route}>
-      <Container className="vc-page-head vc-guide-head">
-        <h1>{c.h1 ?? route.title}</h1>
-        {c.heroText ? <p className="vc-lede">{renderCopy(c.heroText)}</p> : null}
-        {c.ctas?.length ? (
-          <p className="vc-guide-ctas">
-            {c.ctas.map((cta) => (
-              <Link key={cta.href} href={cta.href} className={"vc-btn " + (cta.primary ? "vc-btn-primary" : "vc-btn-secondary")}>
-                {cta.label}
-              </Link>
-            ))}
-          </p>
-        ) : null}
+      <Container>
+        <section className="ss-lines vc-page-head vc-guide-head">
+          <Container>
+            <h1>{c.h1 ?? route.title}</h1>
+            {c.heroText ? <p className="vc-lede">{renderCopy(c.heroText)}</p> : null}
+            {c.ctas?.length ? (
+              <p className="vc-guide-ctas">
+                {c.ctas.map((cta) => (
+                  <Link key={cta.href} href={cta.href} className={"vc-btn " + (cta.primary ? "vc-btn-primary" : "vc-btn-secondary")}>
+                    {cta.label}
+                  </Link>
+                ))}
+              </p>
+            ) : null}
+          </Container>
+        </section>
       </Container>
 
       <Container>
