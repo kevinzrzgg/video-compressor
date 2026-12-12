@@ -79,21 +79,6 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           </div>
           <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
           <RecentResults />
-          <div className="vc-plan-grid vc-plan-grid-yearly" hidden>
-            {TIERS.filter((tier) => tier.monthly !== null).map((tier, i) => {
-              const plan = plans[i + 1];
-              if (!plan) return null;
-              const cta = tier.id === "studio" ? t.studioYearlyCta : t.proYearlyCta;
-              return (
-                <div key={plan.id + "-y"} className="vc-plan">
-                  <h3>{plan.title}</h3>
-                  <p className="vc-plan-price"><strong>{money(tier.yearly! / 12)}</strong><span>{t.perMonth}</span></p>
-                  <p className="vc-plan-terms">{t.billedYearly.replace("{price}", money(tier.yearly!))}</p>
-                  <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined}>{cta}</span>
-                </div>
-              );
-            })}
-          </div>
         </Section>
       </Container>
 
