@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { compressVideo, CompressError, FREE_MAX_BYTES, FREE_MAX_FILES, MAX_ATTEMPTS_FREE, MB, probeVideo, type Probe, type SourceFormat } from "@/lib/compress-engine";
-import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { formatMessage, PAYWALL_BULLETS, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/track";
 import { ToolFrame } from "@/components/Layout";
+import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type Phase = "idle" | "working" | "done" | "error";
 type Out = { blob: Blob; bytes: number; width: number; height: number; attempts: number; fits: boolean; passthrough?: boolean };
@@ -23,6 +24,11 @@ type Row = {
 type Props = { strings: UiStrings; /** Target in MB the page is about (e.g. 20 on /compress-video-to-20mb/); opens the tool already set to it. */ initialTargetMb?: number };
 
 const PRESETS: Record<string, number | null> = { "25": 25, "10": 10, custom: null };
+
+/** The contract's entry offer. Checkout is not open yet, so the button states the price and does not charge. */
+function proOffer(t: UiStrings): PaywallOffer {
+  return { id: "pro-intro", tierId: "pro", button: t.proCta, terms: t.proTerms, href: "/pricing/" };
+}
 
 export function fmtBytes(n: number) {
   if (n >= 1024 * MB) return `${(n / (1024 * MB)).toFixed(n >= 10 * 1024 * MB ? 0 : 1)} GB`;
@@ -299,7 +305,20 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
                   {r.probe ? ` · ${r.probe.width}×${r.probe.height} · ${fmtDur(r.probe.duration, t)}` : r.reading ? ` · ${t.readingFile}` : ""}
                 </span>
                 {r.error ? (
-                  <p className="vc-error" role="alert">{errText(r.error, t)}</p>
+                  <>
+                    <p className="vc-error" role="alert">{errText(r.error, t)}</p>
+                    {r.error === "size" ? (
+                      <LimitCard
+                        title={t.limitTitle}
+                        freeLabel={t.limitFree}
+                        paidLabel={t.limitPaid}
+                        limit={{ free: 4, paid: 16, unit: "gigabyte" }}
+                        paidGain={t.limitGain}
+                        workaround={t.limitFreePath}
+                        offer={proOffer(t)}
+                      />
+                    ) : null}
+                  </>
                 ) : r.out ? (
                   <p className="vc-qresult">
                     <span className={r.out.fits ? "vc-pass" : "vc-fail"}>{r.out.fits ? formatMessage(t.fitPassed, { limit: targetLabel }) : t.fitFailed}</span>{" "}
@@ -364,7 +383,19 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
             </p>
           </div>
         ) : null}
-        {anyOver ? <p className="vc-fitnote">{formatMessage(t.fitFailedNote, { limit: targetLabel })}</p> : null}
+        {anyOver ? (
+          <>
+            <p className="vc-fitnote">{formatMessage(t.fitFailedNote, { limit: targetLabel })}</p>
+            <OfferCard
+              moment="result"
+              title={t.resultOfferTitle}
+              paidGain={t.resultOfferGain}
+              bullets={PAYWALL_BULLETS.result}
+              workaround={t.resultOfferFreePath}
+              offer={proOffer(t)}
+            />
+          </>
+        ) : null}
         {needsInput ? <p className="vc-fine vc-fine-center">{t.errEmpty}</p> : null}
       </div>
 
@@ -397,6 +428,16 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
                 <a className="vc-btn vc-btn-primary vc-download" href={url} download={outName(r, format)} data-jtbd-action="download" onClick={() => track("export", { attempt_id: attempt.current, format: out.passthrough ? "copy" : format, bytes: out.bytes, fits: out.fits })}>
                   {formatMessage(t.download, { format: format === "webm" ? "WebM" : "MP4" })}
                 </a>
+              ) : null}
+              {out.fits === false ? (
+                <OfferCard
+                  moment="export"
+                  title={t.exportOfferTitle}
+                  paidGain={t.exportOfferGain}
+                  bullets={PAYWALL_BULLETS.export}
+                  workaround={t.exportOfferFreePath}
+                  offer={proOffer(t)}
+                />
               ) : null}
             </div>
           );

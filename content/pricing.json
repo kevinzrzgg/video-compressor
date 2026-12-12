@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Checkout is not open yet; paid plans are shown as coming soon.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Pro monthly starts at $1 for the first month, then $5.99 a month. Studio is $12.99 a month. Checkout is not open yet.",
       "items": [
         {
           "title": "Free",
@@ -45,6 +45,7 @@
       "table": {
         "caption": "Plan limits",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -54,6 +55,7 @@
             "cells": [
               "Largest file",
               "4 GB",
+              "16 GB",
               "16 GB"
             ],
             "recordKey": "limit-max-file"
@@ -62,7 +64,8 @@
             "cells": [
               "Files in one batch",
               "10",
-              "50"
+              "50",
+              "100"
             ],
             "recordKey": "limit-batch"
           },
@@ -70,6 +73,7 @@
             "cells": [
               "Attempts to reach your target, per file",
               "1",
+              "5",
               "5"
             ],
             "recordKey": "limit-fit-passes"
@@ -78,7 +82,8 @@
             "cells": [
               "Export versions per file",
               "1",
-              "3"
+              "3",
+              "8"
             ],
             "recordKey": "limit-export-targets"
           },
@@ -86,6 +91,7 @@
             "cells": [
               "Quality preview before the full run",
               "No",
+              "Yes",
               "Yes"
             ],
             "recordKey": "feature-preview"
@@ -94,6 +100,7 @@
             "cells": [
               "Sign-in",
               "Not needed",
+              "Needed",
               "Needed"
             ],
             "recordKey": "feature-signin"
