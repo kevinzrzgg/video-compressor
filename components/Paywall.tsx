@@ -34,6 +34,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { track } from "@/lib/track";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -63,9 +64,9 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
+/** Whether an offer can be shown: words for its button and a funnel id. A checkout href is optional; free-first launch shows the entry price with no buy link. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
+  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim());
 }
 
 // ---- One offer per moment: the page-level registry ----
@@ -155,8 +156,9 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
   return out;
 }
 
-function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks, checkoutOpen = false): Record<string, string> {
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
+  if (checkoutOpen) out["data-shipsite-checkout"] = "";
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -200,9 +202,14 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  const checkoutOpen = /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href);
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      {checkoutOpen ? (
+        <a href={offer.href} {...ctaMarks(moment, offer, marks, true)} style={look.button}>{offer.button}</a>
+      ) : (
+        <span aria-disabled="true" onClick={() => track("upgrade_click", { plan: offer.tierId, moment })} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</span>
+      )}
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -218,12 +225,14 @@ export type OfferCardProps = Marks & {
   title: string;
   /** What the plan adds, from the contract's entitlements: two or three; more are not shown. */
   bullets: readonly string[];
+  /** The paid gain in the contract's numbers, one line. */
+  paidGain?: string | null;
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, paidGain, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -231,6 +240,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
   return (
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
+      {paidGain?.trim() ? <p style={look.aside}>{paidGain}</p> : null}
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
@@ -291,7 +301,11 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {/^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href) ? (
+          <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        ) : (
+          <span aria-disabled="true" onClick={() => track("upgrade_click", { plan: offer.tierId, moment: "wait" })} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</span>
+        )}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );
@@ -346,6 +360,8 @@ export type LimitCardProps = Marks & {
   paidLabel: string;
   /** The words for an unlimited paid allowance; required when limit.paid is null. */
   unlimitedLabel?: string;
+  /** The paid gain in the contract's numbers, one line. */
+  paidGain?: string | null;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
   workaround?: string | null;
   lang?: string;
@@ -354,7 +370,7 @@ export type LimitCardProps = Marks & {
   id?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, paidGain, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
@@ -373,6 +389,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
+      {paidGain?.trim() ? <p style={look.aside}>{paidGain}</p> : null}
       <Checkout moment="limit" offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>

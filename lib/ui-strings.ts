@@ -74,6 +74,21 @@ const primary = {
   previewPause: "Pause preview",
   retry: "Try again",
   fitFailedNote: "One free check could not get under {limit}. Pick a smaller target, lower the resolution or remove the audio, then run it again.",
+  limitTitle: "This file is over the free 4 GB limit",
+  limitFree: "Free",
+  limitPaid: "Pro",
+  limitFreeValue: "4 GB a file",
+  limitPaidValue: "16 GB a file",
+  limitFreePath: "Trim the file under 4 GB and compress it free, no account.",
+  resultOfferTitle: "Still over your limit after the free pass",
+  resultOfferFreePath: "Download this file as it is, or try a lower target, free.",
+  exportOfferTitle: "A second export version is a Pro feature",
+  exportOfferFreePath: "Keep this one free export. A second version needs Pro.",
+  proCta: "Get Pro — $1 first month, then $5.99/month",
+  proTerms: "Cancel any time: cancelling stops the next charge. A paid month is not refunded.",
+  limitGain: "Pro takes files up to 16 GB, not 4 GB.",
+  resultOfferGain: "Pro gets 5 fit passes a file, not the free 1.",
+  exportOfferGain: "Pro gets 3 export versions a file, not the free 1.",
 
   // Tool: errors
   errTargetMin: "Enter a target of at least 1 MB.",
@@ -105,6 +120,10 @@ const primary = {
   thenPrice: "then {price} a month",
   billedYearly: "Billed {price} a year",
   freeCta: "Compress a video free",
+  proYearlyCta: "Get Pro — $1 first month, then $5.99/month",
+  studioCta: "Get Pro — $1 first month, then $5.99/month",
+  studioYearlyCta: "Get Pro — $1 first month, then $5.99/month",
+  paidSoon: "Payments are not open yet. The button shows the price; checkout is not live.",
   cancelNote: "Cancel any time: cancelling stops the next charge. Refund requests are read case by case and answered by email.",
   refundLink: "Refund and cancellation terms",
   plansNote: "Prices in USD. Cancel anytime.",
@@ -130,6 +149,13 @@ const primary = {
   // Legal pages
   lastUpdated: "Last updated {date}",
 } satisfies Record<string, string>;
+
+/** Paid gains in the contract's numbers. Kept off the string map so a list is not typed as one line. */
+export const PAYWALL_BULLETS = {
+  limit: ["Files up to 16 GB, not 4 GB", "10 files at a time on the free plan", "1 free fit pass a file"],
+  result: ["5 fit passes a file, not 1", "3 export versions a file, not 1", "Files up to 16 GB, not 4 GB"],
+  export: ["3 export versions a file, not 1", "5 fit passes a file, not 1", "Files up to 16 GB, not 4 GB"],
+} as const;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;

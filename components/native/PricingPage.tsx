@@ -9,9 +9,9 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { RecentResults } from "../site/RecentResults";
 
 const TIERS = [
-  { id: "free", monthly: null, yearly: null, checkoutMonthly: null, checkoutYearly: null },
-  { id: "pro", monthly: 5.99, yearly: 48, checkoutMonthly: "pro", checkoutYearly: "pro-annual", introMonthly: 1 },
-  { id: "studio", monthly: 12.99, yearly: 120, checkoutMonthly: "studio", checkoutYearly: "studio-annual" },
+  { id: "free", monthly: null as number | null, yearly: null as number | null, introMonthly: null as number | null, offer: null as string | null, planId: null as string | null },
+  { id: "pro", monthly: 5.99, yearly: 48, introMonthly: 1, offer: "pro-intro", planId: "pro" },
+  { id: "studio", monthly: 12.99, yearly: 120, introMonthly: null, offer: "studio", planId: "studio" },
 ];
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 
@@ -40,14 +40,17 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           </div>
           <p className="vc-lede">{plansSection?.body}</p>
           <div className="vc-plan-grid">
-            {plans.map((plan, i) => {
-              const tier = TIERS[i] ?? TIERS[TIERS.length - 1];
+            {TIERS.map((tier, i) => {
+              const plan = plans[i];
+              if (!plan) return null;
               const paid = tier.monthly !== null;
               const big = paid ? (yearly ? tier.yearly! / 12 : tier.introMonthly ?? tier.monthly!) : 0;
-              const yearlyMonthly = paid ? Math.round((tier.yearly! / 12 + Number.EPSILON) * 100) / 100 : 0;
+              const cta = !paid ? null : tier.id === "studio"
+                ? (yearly ? t.studioYearlyCta : t.studioCta)
+                : (yearly ? t.proYearlyCta : t.proCta);
               return (
-                <article key={plan.id} className={"vc-plan" + (i === 1 ? " is-featured" : "")} data-shipsite-plan-option={paid ? tier.id : undefined}>
-                  {i === 1 ? <p className="vc-plan-flag">{t.mostPopular}</p> : null}
+                <article key={plan.id} className={"vc-plan" + (tier.id === "pro" ? " is-featured" : "")} data-shipsite-plan-option={paid ? tier.id : undefined}>
+                  {tier.id === "pro" ? <p className="vc-plan-flag">{t.mostPopular}</p> : null}
                   <h2>{plan.title}</h2>
                   <p className="vc-plan-price">
                     <strong>{paid ? money(big) : t.free}</strong>
@@ -65,8 +68,8 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                       <li key={it}>{it}</li>
                     ))}
                   </ul>
-                  {paid ? (
-                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" onClick={() => track("upgrade_click", { plan: tier.id, period: yearly ? "yearly" : "monthly" })}>{t.comingSoon}</span>
+                  {paid && cta ? (
+                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined} onClick={() => track("upgrade_click", { plan: tier.planId ?? tier.id, period: yearly ? "yearly" : "monthly" })}>{cta}</span>
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}
@@ -77,15 +80,16 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
           <RecentResults />
           <div className="vc-plan-grid vc-plan-grid-yearly" hidden>
-            {plans.map((plan, i) => {
-              const tier = TIERS[i] ?? TIERS[TIERS.length - 1];
-              if (tier.monthly === null) return null;
+            {TIERS.filter((tier) => tier.monthly !== null).map((tier, i) => {
+              const plan = plans[i + 1];
+              if (!plan) return null;
+              const cta = tier.id === "studio" ? t.studioYearlyCta : t.proYearlyCta;
               return (
                 <div key={plan.id + "-y"} className="vc-plan">
                   <h3>{plan.title}</h3>
                   <p className="vc-plan-price"><strong>{money(tier.yearly! / 12)}</strong><span>{t.perMonth}</span></p>
                   <p className="vc-plan-terms">{t.billedYearly.replace("{price}", money(tier.yearly!))}</p>
-                  <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true">{t.comingSoon}</span>
+                  <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined}>{cta}</span>
                 </div>
               );
             })}
