@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type K
 import { flushSync } from "react-dom";
 import { compressVideo, CompressError, FREE_MAX_BYTES, FREE_MAX_FILES, MAX_ATTEMPTS_FREE, MB, probeVideo, type Probe, type SourceFormat } from "@/lib/compress-engine";
 import { formatMessage, PAYWALL_BULLETS, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/track";
+import { track, attemptId } from "@/lib/track";
 import { ToolFrame } from "@/components/Layout";
 import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
@@ -169,7 +169,11 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
     const controller = new AbortController();
     aborter.current = controller;
     startedAt.current = performance.now();
-    // "Used the tool" is reported by ToolFrame's data-state (SiteEvents), not from here.
+    attempt.current = attemptId();
+    // The site reports its own key events at the moment they happen (lib/track.ts):
+    // the run starts here, finishes below, and exports at the download link.
+    // ToolFrame's data-state (SiteEvents) measures the same moments separately.
+    track("task_start", { attempt_id: attempt.current, files: pending.length, target_mb: target, format, drop_audio: dropAudio });
     // React 19 holds this async click's paints until the promise settles, and a file
     // already under the limit then finishes in the same turn, so the frame would jump
     // idle → success and the kit would never see working. Commit working now, then yield
@@ -242,8 +246,12 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
       setPhase(failed ? "error" : "done");
       const outs = rowsRef.current.filter((r) => r.out);
       const misses = outs.filter((r) => !r.out?.fits).length;
+      const ms = Math.round(performance.now() - startedAt.current);
       if (failed) {
         setNotice(t.errGeneric);
+        track("task_error", { attempt_id: attempt.current, codes: errors.join(","), ms });
+      } else {
+        track("task_complete", { attempt_id: attempt.current, files: pending.length, outs: outs.length, bytes_out: outs.reduce((n, r) => n + (r.out?.bytes ?? 0), 0), fits: misses === 0, ms });
       }
       if (misses) track("fit_miss", { target_mb: target, misses });
     }
