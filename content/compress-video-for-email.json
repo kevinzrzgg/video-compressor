@@ -88,7 +88,7 @@
     },
     {
       "question": "Is my video uploaded anywhere?",
-      "answer": "No. Compression runs entirely in your browser using WebCodecs, and the file never leaves your device. There is nothing to sign into and no server copy of your video at any point."
+      "answer": "No. Compression runs entirely in your browser using WebCodecs, and the file never leaves your device. There is nothing to sign into and no server copy of your video at any point. The [about page](/about/) explains how the tool works and who it is for."
     },
     {
       "question": "Does this work on a phone?",
