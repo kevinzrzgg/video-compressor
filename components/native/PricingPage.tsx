@@ -22,7 +22,8 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
   useEffect(() => { track("price_view", { path: "/pricing/" }); }, []);
   const plansSection = content.sections?.find((s: any) => s.id === "plans");
   const comparisonSection = content.sections?.find((s: any) => s.id === "comparison");
-  const other = content.sections?.filter((s: any) => s.id !== "plans" && s.id !== "comparison") ?? [];
+  const other = content.sections?.filter((s: any) => s.id !== "plans" && s.id !== "comparison" && s.id !== "faq") ?? [];
+  const faqSection = content.sections?.find((s: any) => s.id === "faq");
   const plans: any[] = (plansSection?.items as any[]) ?? [];
 
   return (
@@ -44,8 +45,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           </div>
           <p className="vc-lede">{plansSection?.body}</p>
           <div className="vc-plan-grid">
-            {TIERS.map((tier, i) => {
-              const plan = plans[i];
+            {TIERS.map((tier) => {
+              const name = tier.id === "pro" ? (yearly ? "Pro, billed yearly" : "Pro") : tier.id === "studio" ? (yearly ? "Studio, billed yearly" : "Studio") : "Free";
+              const plan = plans.find((p: any) => p.title === name);
               if (!plan) return null;
               const paid = tier.monthly !== null;
               const big = paid ? (yearly ? tier.yearly! / 12 : tier.introMonthly ?? tier.monthly!) : 0;
@@ -138,6 +140,20 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             ) : null}
           </Section>
         ))}
+      </Container>
+
+      <Container>
+        <Section id="faq" title={faqSection?.title} className="vc-legal-section">
+          {faqSection?.body ? <p className="vc-lede">{faqSection.body}</p> : null}
+          <ul className="vc-guide-faq">
+            {(content.faq as { question: string; answer: string }[])?.map((f) => (
+              <li key={f.question}>
+                <h3>{f.question}</h3>
+                <RichText text={f.answer} />
+              </li>
+            ))}
+          </ul>
+        </Section>
       </Container>
     </PageShell>
   );

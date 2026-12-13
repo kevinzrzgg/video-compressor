@@ -189,6 +189,7 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-lede{margin:0;max-width:66ch;font-size:20px;line-height:1.55;color:#E3F3EE}
 main .vc-lede{color:var(--text-muted)}
 .vc-guide-ctas{display:flex;flex-wrap:wrap;gap:${sp(2)};margin:0}
+@media(max-width:599px){.vc-guide-ctas{flex-direction:column}.vc-guide-ctas .vc-btn{width:100%}}
 .vc-guide-cards{list-style:none;margin:${sp(3)} 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:${sp(3)}}
 .vc-guide-cards li{background:#fff;border:1px solid var(--pine-2);border-radius:var(--radius-control);padding:${sp(3)};color:var(--ink)}
 .vc-guide-cards h3,.vc-guide-faq h3{margin:0;font-size:20px}
