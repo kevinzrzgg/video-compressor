@@ -234,6 +234,17 @@
       "navLabel": "20MB",
       "lastModified": "2026-12-10",
       "canonical": "/compress-video-to-20mb/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Video Compressor – In Your Browser, No Upload",
+      "description": "What Video Compressor does, who it is for, and how it works: files are compressed in your browser, nothing is uploaded. Steps, common uses and where to get help.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-13",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "20MB",
       "href": "/compress-video-to-20mb/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

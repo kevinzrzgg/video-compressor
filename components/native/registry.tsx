@@ -28,6 +28,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/compress-video-for-email/": EmailGuidePage,
   "/pricing/": PricingPage,
   "/compress-video-to-20mb/": TargetGuidePage,
+  // /about/ shares the guide-page composition (head + sticky rail + RichText
+  // sections): same design family as /compress-video-for-email/, content only.
+  "/about/": EmailGuidePage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,

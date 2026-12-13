@@ -1,0 +1,73 @@
+{
+  "title": "About Video Compressor – In Your Browser, No Upload",
+  "description": "What Video Compressor does, who it is for, and how it works: files are compressed in your browser, nothing is uploaded. Steps, common uses and where to get help.",
+  "h1": "About Video Compressor",
+  "heroText": "Video Compressor is a free tool for one very specific moment: you have a video that's over a sending limit — an email attachment cap, Discord's upload ceiling, a chat app's size restriction — and you need it below that limit right now. No software to install, no account to create, and your file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Compress a video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-its-for",
+      "title": "Who it's for",
+      "body": "You, if you're a person — not a studio, not a pipeline — holding one video someone is waiting to receive. Maybe a clip from your phone, a screen recording, a family moment. The platform you're sending it to says the file is too large, and the usual options all feel wrong: upload it to a stranger's server, install desktop software, or sign up for yet another account. This tool skips all three. Open the page, pick the file, get a smaller one."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How your video is compressed",
+      "body": "Everything runs inside your browser. Compression happens locally on your own device — the file is processed there and never uploaded to any server, so there is no copy of your video anywhere but your own machine. And because the tool's whole job is getting you under a limit, it doesn't hand you a shrunk file and hope: the finished size is checked against the target you chose before you download, and it tells you plainly whether the result is below it.",
+      "items": [
+        {
+          "title": "1. Choose your file",
+          "body": "Pick the video, or try the built-in sample if you want to see the tool work before using your own file."
+        },
+        {
+          "title": "2. Pick a target size or preset",
+          "body": "Set a specific size you need to get under, or choose a platform preset that matches where you're sending the file."
+        },
+        {
+          "title": "3. Compress and download",
+          "body": "Compression runs with real progress shown while you wait. When it finishes, the result is checked against your target — download the verified file and send it."
+        }
+      ]
+    },
+    {
+      "id": "common-uses",
+      "title": "What people use it for",
+      "body": "Most people arrive with one of two jobs: getting a video under an email provider's attachment limit, or getting one under the upload cap on Discord and other size-limited places. Each of those has its own page with the specifics of that platform — its limits, and the preset to aim for — so start there if one of them is your situation.",
+      "items": [
+        {
+          "title": "Shrinking a video for email",
+          "body": "Attachment limits vary by provider, and both sender and recipient count. The [email compression guide](/compress-video-for-email/) walks through it."
+        },
+        {
+          "title": "Fitting under Discord's limit",
+          "body": "Discord rejects uploads over its size cap. If a round 20 MB target fits your situation, the [20 MB guide](/compress-video-to-20mb/) covers it."
+        }
+      ]
+    },
+    {
+      "id": "the-business",
+      "title": "How it's paid for",
+      "body": "The tool is free to use, no sign-in required. A paid subscription adds things the free tier doesn't have — a batch queue, larger files, finer bitrate and resolution control — for people who need more than one video at a time. The exact plans and limits are laid out on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "getting-help",
+      "title": "Where to get help",
+      "body": "If a result doesn't come out the way you expected, or something goes wrong with a plan you've subscribed to, write to us through the [contact page](/contact/) and a person will get back to you. If you've paid and decided the tool isn't for you, the [refund policy](/refund/) explains when and how that works."
+    },
+    {
+      "id": "why-this-tool",
+      "title": "What it's for, in one sentence",
+      "body": "Video Compressor exists so that the moment you're told \"file too large\" doesn't become an afternoon of uploads, installs and sign-ups — just pick the file, hit the limit, send the video."
+    }
+  ]
+}
