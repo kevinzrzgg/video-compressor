@@ -31,7 +31,7 @@
         },
         {
           "title": "2. Choose the email target size",
-          "body": "The email preset is already selected here. Pick the target that sits below the lowest limit you must meet — or use a round number like 20 MB to be safe with any provider ([compress your video to 20 MB](/compress-video-to-20mb/))."
+          "body": "The email preset is already selected here. Pick a target that clears every mailbox on the route — or use a round number like 20 MB to be safe with any provider ([compress your video to 20 MB](/compress-video-to-20mb/))."
         },
         {
           "title": "3. Compress and download",
@@ -72,11 +72,11 @@
   "faq": [
     {
       "question": "Which attachment limit applies to my email?",
-      "answer": "Both ends count: the limit of your provider and of your recipient's. Use the lower of the two, and where an email app shows a different number than the provider's documented limit, aim below the lowest limit you must meet."
+      "answer": "Every mailbox on the route counts: your own provider's limit and the limit of whoever receives it. Most providers sit in the same range — Gmail and Yahoo allow about 25 MB, Outlook and iCloud about 20 MB — so a file under 20 MB passes on either end. One thing the published numbers hide: an attachment is re-encoded when it travels, which inflates the file by roughly a third, so leave headroom rather than sizing a job to the limit itself."
     },
     {
       "question": "Why might the result still be over the target?",
-      "answer": "Compression output size is an estimate, not an exact promise. The tool checks the finished file against your target and tells you if it is still over; if it is, choose a lower target or a shorter clip."
+      "answer": "How much a file shrinks depends on its source, not just on the target you pick: footage with constant motion and fine detail resists bitrate reduction far more than a steady, simple shot, and the audio track contributes a floor that no video setting lowers. If a run still lands above your target, pick the next size down and run the job again — a second pass costs nothing but the wait."
     },
     {
       "question": "My video is far too big for one email. What now?",

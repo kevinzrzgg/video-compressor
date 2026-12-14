@@ -158,6 +158,12 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         <p className="ss-lead">{t.startBody}</p>
         <a className="btn btn-primary" href="#compress">{t.startAction}</a>
       </Section>
+
+      {route.lastModified ? (
+        <Container>
+          <p className="vc-page-updated">Last updated {route.lastModified}.</p>
+        </Container>
+      ) : null}
     </PageShell>
   );
 }

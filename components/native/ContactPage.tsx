@@ -6,7 +6,7 @@ import { Section } from "../Layout";
 import { renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type Sec = { id: string; title: string; body?: string; items?: string[] };
+type Sec = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[] };
 
 export default function ContactPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -89,12 +89,15 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
           </form>
           {cannot ? (
             <aside className="vc-contact-side">
-              <h2>{cannot.title}</h2>
+              <h2 id={cannot.id}>{cannot.title}</h2>
               {cannot.body ? <div className="vc-prose">{renderCopy(cannot.body)}</div> : null}
               {cannot.items ? (
                 <ul className="vc-legal-list">
-                  {cannot.items.map((it) => (
-                    <li key={it}>{renderCopy(it)}</li>
+                  {cannot.items.map((it, i) => (
+                    <li key={it.title ?? i}>
+                      <strong>{it.title}</strong>
+                      {renderCopy(it.body)}
+                    </li>
                   ))}
                 </ul>
               ) : null}
@@ -107,8 +110,11 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
           {write.body ? <div className="vc-prose">{renderCopy(write.body)}</div> : null}
           {write.items ? (
             <ul className="vc-legal-list">
-              {write.items.map((it) => (
-                <li key={it}>{renderCopy(it)}</li>
+              {write.items.map((it, i) => (
+                <li key={it.title ?? i}>
+                  <strong>{it.title}</strong>
+                  {renderCopy(it.body)}
+                </li>
               ))}
             </ul>
           ) : null}
@@ -119,8 +125,11 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
           {expect.body ? <div className="vc-prose">{renderCopy(expect.body)}</div> : null}
           {expect.items ? (
             <ul className="vc-legal-list">
-              {expect.items.map((it) => (
-                <li key={it}>{renderCopy(it)}</li>
+              {expect.items.map((it, i) => (
+                <li key={it.title ?? i}>
+                  <strong>{it.title}</strong>
+                  {renderCopy(it.body)}
+                </li>
               ))}
             </ul>
           ) : null}
