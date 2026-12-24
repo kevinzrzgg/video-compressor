@@ -57,6 +57,8 @@ export function Container({ children, className }: { children: ReactNode; classN
 }
 
 export type HeroToolProps = {
+  /** Optional ToolResults below the full-size tool, never an extra hero above it. */
+  examples?: ReactNode;
   /** The page's H1: one compact line that reads as the tool's title (it is all that sits above the tool). */
   title: ReactNode;
   /** The tool (a ToolFrame), placed on the feature line right under the H1. */
@@ -93,7 +95,7 @@ const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node 
   : node);
 
 /** The first screen, first under the header: the H1 and the tool, nothing else above it; the short answer under the tool. */
-export function HeroTool({ title, intro, lead, children, id, className }: HeroToolProps) {
+export function HeroTool({ title, intro, lead, children, id, className, examples }: HeroToolProps) {
   const titleId = id ? `${id}-title` : undefined;
   const below = [lead, intro].filter((node) => node !== undefined && node !== null && node !== false && node !== "");
   return (
@@ -102,6 +104,7 @@ export function HeroTool({ title, intro, lead, children, id, className }: HeroTo
         <h1 id={titleId}>{title}</h1>
       </div>
       <div className="ss-hero-tool">{children}</div>
+      {examples ? <div className="ss-tool-examples">{examples}</div> : null}
       {below.length ? <div className="ss-hero-intro">{below.map((node, index) => <Fragment key={index}>{paragraph(node)}</Fragment>)}</div> : null}
     </section>
   );
@@ -124,7 +127,7 @@ type ToolFrameBase = {
   label?: string;
   /** What the visitor gives the tool (a Dropzone, Fields, a text box). With `result`, the two share the frame. */
   input?: ReactNode;
-  /** What the tool gives back (its working state on the visitor's input, the result, the download). */
+  /** A live preview or result. Pass null before there is output, or mark its hint data-state="empty". */
   result?: ReactNode;
   /** Anything else the tool shows, below input and result (or the whole tool when it has no such split). */
   children?: ReactNode;
@@ -141,7 +144,7 @@ type ToolFrameBase = {
 
 /** The tool: one bounded frame; input and result side by side or stacked by the frame's own width, options folded. */
 export function ToolFrame({ id, label, input, result, options, optionsLabel, children, state, error, className }: ToolFrameProps) {
-  const split = Boolean(input && result);
+  const split = Boolean(input && result && typeof result !== "string" && typeof result !== "number");
   return (
     <section id={id} aria-label={label} className={join("ss-tool", className)} data-operation="" data-state={state} data-error={state === "error" ? error : undefined}>
       <SiteEvents />
@@ -162,9 +165,9 @@ export function ToolFrame({ id, label, input, result, options, optionsLabel, chi
   );
 }
 
-/** Rows of fields on one grid: every label, control and value lines up with the rows above and below. */
-export function Fields({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={join("ss-fields", className)}>{children}</div>;
+/** Use columns for two or three short settings with labels above. Keep long inputs and sliders on aligned rows. */
+export function Fields({ children, className, columns }: { children: ReactNode; className?: string; columns?: 2 | 3 }) {
+  return <div className={join("ss-fields", className)} data-columns={columns}>{children}</div>;
 }
 
 /** One label | control | value row of Fields (a slider and its reading, a select, an input). */
@@ -239,8 +242,14 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
   const titleId = id && title ? `${id}-title` : undefined;
   const body = Children.toArray(children);
   const reading = !aside && body.length > 0 && body.every(readsInColumn);
+  // A single React child may contain a whole FAQ. Only split a short, known
+  // paragraph from its heading. Nested content keeps the full reading column.
+  const only = body.length === 1 ? body[0] : null;
+  const text = isValidElement<{ children?: ReactNode }>(only) && only.type === "p" ? only.props.children : only;
+  const brief = reading && level !== 1 && typeof title === "string" && title.trim().length > 0 && title.length <= 64 && !lead &&
+    typeof text === "string" && text.length <= 320 && !text.includes("\n");
   return (
-    <section id={id} aria-labelledby={titleId} className={join("ss-section ss-lines", band && "ss-band", className)} data-reading={reading ? "" : undefined}>
+    <section id={id} aria-labelledby={titleId} className={join("ss-section ss-lines", band && "ss-band", className)} data-reading={reading ? "" : undefined} data-brief={brief ? "" : undefined}>
       <div className="ss-container">
         {title || lead ? (
           <div className="ss-head">
@@ -268,13 +277,28 @@ export function pointColumns(count: number): number {
   return count === 2 || count === 4 ? 2 : 3;
 }
 
-/** A list whose markers sit on their item's first line, in two or three columns by its own width. */
+// At three columns a description has room for roughly 35 Latin characters
+// per line. Avoid a column of seven or more lines beside one half its depth.
+// Count the visible label of an inline link, never its URL.
+function pointTrio(items: readonly Point[]) {
+  if (items.length !== 3) return undefined;
+  const lengths = items.map(({ title, text }) => {
+    if (!textOf(title).trim()) return 0;
+    return textOf(inline(text)).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
+  });
+  const shortest = Math.min(...lengths);
+  const longest = Math.max(...lengths);
+  if (!shortest) return undefined;
+  return longest >= 240 && longest >= shortest * 1.5 ? "rows" : "columns";
+}
+
+/** A list whose markers sit on their item's first line. */
 export function Points({ items, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
   return (
     <div className="ss-set">
-      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))}>
+      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)}>
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
@@ -339,13 +363,16 @@ export function Faq({ items, className }: { items: readonly FaqEntry[]; classNam
 /**
  * The pricing plans side by side, filling their row by their own width; put it in a Section. `periods`: the
  * monthly / yearly switch's two labels in the page's language, which shows the cards whose `billing` matches (a card
- * without `billing` shows under both); `defaultPeriod` is the one checked first.
+ * without `billing` shows under both); `defaultPeriod` is the one checked first. Keep both recurring variants inside
+ * this one Plans, with billing="month" and billing="year" on the respective PlanCard. Render a shared card only once.
+ * For complex labels, pass the group's accessible name in the page's language as `periods.label`.
  */
-export function Plans({ children, periods, defaultPeriod = "month", className }: { children: ReactNode; periods?: { month: ReactNode; year: ReactNode }; defaultPeriod?: "month" | "year"; className?: string }) {
+export function Plans({ children, periods, defaultPeriod = "month", className }: { children: ReactNode; periods?: { month: ReactNode; year: ReactNode; label?: string }; defaultPeriod?: "month" | "year"; className?: string }) {
+  const label = periods?.label ?? (typeof periods?.month === "string" && typeof periods.year === "string" ? `${periods.month} / ${periods.year}` : undefined);
   return (
     <div className={join("ss-plans-wrap", className)}>
       {periods ? (
-        <fieldset className="ss-plan-periods">
+        <fieldset className="ss-plan-periods" aria-label={label}>
           {(["month", "year"] as const).map((period) => (
             <label key={period}><input type="radio" name="ss-billing" value={period} defaultChecked={period === defaultPeriod} />{periods[period]}</label>
           ))}
@@ -375,9 +402,12 @@ export function PlanCard({ name, price, period, terms, features, action, feature
 
 /** The site's name with its mark on one line, linking home: Header's `brand`. */
 export function Brand({ name, logo, href = "/", className }: { name: ReactNode; logo?: ReactNode; href?: string; className?: string }) {
+  // siteConfig.brandLogo is the builder's public path. Other strings may be initials.
+  // ReactNode includes iterables, so the path has to be a string before it is an img src.
+  const mark = typeof logo === "string" && logo === "/brand/logo.svg" ? <img src={logo} alt="" width={32} height={32} /> : logo;
   return (
     <a className={join("ss-brand", className)} href={href}>
-      {logo ? <span className="ss-brand-mark" aria-hidden="true">{logo}</span> : null}
+      {mark ? <span className="ss-brand-mark" aria-hidden="true">{mark}</span> : null}
       <span className="ss-brand-name">{name}</span>
     </a>
   );
