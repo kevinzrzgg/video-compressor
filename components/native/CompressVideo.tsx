@@ -361,16 +361,19 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
             <input aria-invalid={targetBad || undefined} aria-describedby={targetBad ? `${idp}-target-err` : undefined} id={`${idp}-target`} className="vc-input" type="number" inputMode="decimal" min={1} max={4000} step={1} placeholder="20" data-tool-input="target-size" name="target-size" value={target} onChange={(e) => { setTarget(Number(e.target.value)); setPreset("custom"); }} />
           </div>
           {targetBad ? <p className="vc-error" id={`${idp}-target-err`} role="alert">{t.errTargetMin}</p> : null}
-          <div className="vc-field vc-field-inline">
-            <input id={`${idp}-format`} className="vc-radio" type="radio" name="format" value="mp4" checked={format === "mp4"} onChange={() => setFormat("mp4")} data-tool-input="format" />
-            <label htmlFor={`${idp}-format`}>{t.formatMp4}</label>
-            <input id={`${idp}-format-webm`} className="vc-radio" type="radio" name="format" value="webm" checked={format === "webm"} onChange={() => setFormat("webm")} data-tool-input="format" />
-            <label htmlFor={`${idp}-format-webm`}>{t.formatWebM}</label>
-          </div>
-          <div className="vc-field vc-field-inline">
-            <input id={`${idp}-noaudio`} className="vc-check" type="checkbox" checked={dropAudio} onChange={(e) => setDropAudio(e.target.checked)} data-tool-input="drop-audio" name="drop-audio" />
-            <label htmlFor={`${idp}-noaudio`}>{t.dropAudio}</label>
-          </div>
+          <details className="vc-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="vc-field vc-field-inline">
+              <input id={`${idp}-format`} className="vc-radio" type="radio" name="format" value="mp4" checked={format === "mp4"} onChange={() => setFormat("mp4")} data-tool-input="format" />
+              <label htmlFor={`${idp}-format`}>{t.formatMp4}</label>
+              <input id={`${idp}-format-webm`} className="vc-radio" type="radio" name="format" value="webm" checked={format === "webm"} onChange={() => setFormat("webm")} data-tool-input="format" />
+              <label htmlFor={`${idp}-format-webm`}>{t.formatWebM}</label>
+            </div>
+            <div className="vc-field vc-field-inline">
+              <input id={`${idp}-noaudio`} className="vc-check" type="checkbox" checked={dropAudio} onChange={(e) => setDropAudio(e.target.checked)} data-tool-input="drop-audio" name="drop-audio" />
+              <label htmlFor={`${idp}-noaudio`}>{t.dropAudio}</label>
+            </div>
+          </details>
         </div>
         <div className="vc-gauge" aria-hidden="true">
           <span className="vc-gauge-mark" style={{ left: `${Math.min(100, ((rows[0]?.before ?? 0) / targetBytes) * 50 + 50)}%` }} />
@@ -404,7 +407,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
             />
           </>
         ) : null}
-        {needsInput ? <p className="vc-fine vc-fine-center">{t.errEmpty}</p> : null}
+        {needsInput ? <p className="vc-fine">{t.errEmpty}</p> : null}
       </div>
 
       <div className="vc-col vc-col-result" data-tool-output data-state={state} aria-live="polite">

@@ -2,11 +2,11 @@
   "title": "Compress Video to 20MB – Free, No Upload, In Your Browser",
   "description": "Compress a video to under 20 MB online for free. Pick 20 MB as the target, compress in your browser with no upload or sign-up, and get a file verified under the limit.",
   "h1": "Compress a Video to 20 MB",
-  "heroText": "The tool below is already set to a 20 MB target. Pick your file, compress, and get an MP4 verified under the limit. No upload, no sign-up, no watermark — encoded in your browser with WebCodecs, the file never leaves your device.",
+  "heroText": "This page explains how to hit a 20 MB target. The compressor itself lives on the home page and is preset to 20 MB — open it from there, pick your file, and get an MP4 verified under the limit, with no upload or sign-up.",
   "ctas": [
     {
       "label": "Compress a video to 20 MB",
-      "href": "/compress-video-to-20mb/",
+      "href": "/",
       "primary": true
     },
     {
@@ -18,7 +18,7 @@
     {
       "id": "steps",
       "title": "Three steps to a file under 20 MB",
-      "body": "The whole run happens on this page, in your browser.",
+      "body": "The whole run happens in the tool on the home page, entirely in your browser — nothing uploads.",
       "items": [
         {
           "title": "1. Pick your video",
@@ -26,7 +26,7 @@
         },
         {
           "title": "2. Confirm the 20 MB target",
-          "body": "The target size is already preset for this page. Keep it, or type your own number if you need a different ceiling."
+          "body": "The target size is already preset to 20 MB when you open the tool from this page. Keep it, or type your own number if you need a different ceiling."
         },
         {
           "title": "3. Compress and download",
@@ -66,7 +66,7 @@
     {
       "id": "compress-now",
       "title": "Ready when your file is",
-      "body": "The compressor above is set to 20 MB and waiting. Compress your video now and download a file verified under the limit. Last updated: see the date shown on this page."
+      "body": "The compressor on the home page is set to 20 MB and waiting. Open it, compress your video, and download a file verified under the limit."
     }
   ],
   "faq": [

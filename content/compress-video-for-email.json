@@ -2,7 +2,7 @@
   "title": "Compress a Video for Email – Under the Attachment Limit",
   "description": "Shrink a video below your email attachment limit in your browser, with no upload and no sign-in. Steps, real before-and-after results and answers to common questions.",
   "h1": "Compress a Video for Email",
-  "heroText": "Your video is too big to attach. The tool below is already set to an email-friendly target size: pick the file, compress, and get a file small enough to send. No upload, no sign-in, no watermark — the file never leaves your device.",
+  "heroText": "Your video is too big to attach. The home-page compressor has an email-friendly target size ready: pick the file, compress, and get a file small enough to send. No upload, no sign-in, no watermark — the file never leaves your device.",
   "ctas": [
     {
       "label": "Compress a video for email",
@@ -23,7 +23,7 @@
     {
       "id": "steps",
       "title": "Three steps to a file your email will accept",
-      "body": "The whole run happens on this page, in your browser.",
+      "body": "The whole run happens in the tool on the home page, entirely in your browser — nothing uploads.",
       "items": [
         {
           "title": "1. Pick your video",
@@ -31,7 +31,7 @@
         },
         {
           "title": "2. Choose the email target size",
-          "body": "The email preset is already selected here. Pick the target that sits below the lowest limit you must meet — or use a round number like 20 MB to be safe with any provider ([compress your video to 20 MB](/compress-video-to-20mb/))."
+          "body": "The email preset is already selected when you open the tool from this page. Pick the target that sits below the lowest limit you must meet — or use a round number like 20 MB to be safe with any provider ([compress your video to 20 MB](/compress-video-to-20mb/))."
         },
         {
           "title": "3. Compress and download",

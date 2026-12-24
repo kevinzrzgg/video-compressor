@@ -55,6 +55,21 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
   const write = byId("what-to-write");
   const expect = byId("what-to-expect");
 
+  const sideBlock = (s?: Sec) =>
+    s ? (
+      <section id={s.id}>
+        <h2>{s.title}</h2>
+        {s.body ? <div className="vc-prose">{renderCopy(s.body)}</div> : null}
+        {s.items ? (
+          <ul className="vc-legal-list">
+            {s.items.map((it) => (
+              <li key={it}>{renderCopy(it)}</li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+    ) : null;
+
   return (
     <PageShell config={config} route={route}>
       <Container>
@@ -87,45 +102,13 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
               {status?.text ?? ""}
             </p>
           </form>
-          {cannot ? (
-            <aside className="vc-contact-side">
-              <h2>{cannot.title}</h2>
-              {cannot.body ? <div className="vc-prose">{renderCopy(cannot.body)}</div> : null}
-              {cannot.items ? (
-                <ul className="vc-legal-list">
-                  {cannot.items.map((it) => (
-                    <li key={it}>{renderCopy(it)}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </aside>
-          ) : null}
+          <aside className="vc-contact-side">
+            {sideBlock(cannot)}
+            {sideBlock(write)}
+            {sideBlock(expect)}
+          </aside>
         </div>
       </Section>
-      {write ? (
-        <Section id={write.id} title={write.title}>
-          {write.body ? <div className="vc-prose">{renderCopy(write.body)}</div> : null}
-          {write.items ? (
-            <ul className="vc-legal-list">
-              {write.items.map((it) => (
-                <li key={it}>{renderCopy(it)}</li>
-              ))}
-            </ul>
-          ) : null}
-        </Section>
-      ) : null}
-      {expect ? (
-        <Section id={expect.id} title={expect.title}>
-          {expect.body ? <div className="vc-prose">{renderCopy(expect.body)}</div> : null}
-          {expect.items ? (
-            <ul className="vc-legal-list">
-              {expect.items.map((it) => (
-                <li key={it}>{renderCopy(it)}</li>
-              ))}
-            </ul>
-          ) : null}
-        </Section>
-      ) : null}
     </PageShell>
   );
 }

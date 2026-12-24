@@ -42,7 +42,7 @@
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What the tool opens, what it gives back, and where the free run stops.",
+      "body": "What the tool opens, what it gives back, and where the free run stops. To see what a target size means for a clip, the [20 MB guide](/compress-video-to-20mb/) works the bitrate sum out for common targets.",
       "items": [
         {
           "title": "What you get back",
@@ -61,79 +61,6 @@
           "body": "Gmail, for example, stops at 25 MB for a message with an attachment ([Google](https://support.google.com/mail/answer/6584)). Aim a little below the limit, because the mail service adds its own encoding on top of the file."
         }
       ]
-    },
-    {
-      "id": "measured-results",
-      "title": "Reading a target size",
-      "body": "A file's size comes from one sum: its average bitrate multiplied by its running time. The rows below are worked from that sum for the whole file, sound included, so you can see why a long clip at a small target ends up softer.",
-      "items": [
-        {
-          "title": "Why a size target beats a quality number",
-          "body": "A quality setting such as CRF decides how sharp the picture stays and lets the file size fall where it does ([HandBrake documentation](https://handbrake.fr/docs/en/latest/workflow/adjust-quality.html)). A target in MB is the only setting that answers the question you came with."
-        },
-        {
-          "title": "Resolution",
-          "body": "When the bitrate in a row is too thin for the clip's resolution, the picture turns blocky before it turns soft. A lower resolution often looks cleaner at the same size."
-        }
-      ],
-      "table": {
-        "caption": "Bitrate a clip has to fit into",
-        "columns": [
-          "Target size",
-          "Clip length",
-          "Average bitrate"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "8 MB",
-              "30 seconds",
-              "2,133 kbps"
-            ],
-            "recordKey": "bitrate-8mb-30s"
-          },
-          {
-            "cells": [
-              "10 MB",
-              "60 seconds",
-              "1,333 kbps"
-            ],
-            "recordKey": "bitrate-10mb-60s"
-          },
-          {
-            "cells": [
-              "25 MB",
-              "60 seconds",
-              "3,333 kbps"
-            ],
-            "recordKey": "bitrate-25mb-60s"
-          },
-          {
-            "cells": [
-              "25 MB",
-              "3 minutes",
-              "1,111 kbps"
-            ],
-            "recordKey": "bitrate-25mb-180s"
-          },
-          {
-            "cells": [
-              "50 MB",
-              "90 seconds",
-              "4,444 kbps"
-            ],
-            "recordKey": "bitrate-50mb-90s"
-          },
-          {
-            "cells": [
-              "100 MB",
-              "5 minutes",
-              "2,667 kbps"
-            ],
-            "recordKey": "bitrate-100mb-300s"
-          }
-        ]
-      }
     },
     {
       "id": "start",

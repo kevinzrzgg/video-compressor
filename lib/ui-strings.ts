@@ -34,7 +34,7 @@ const primary = {
   targetLabel: "Target size in MB",
   dropAudio: "Remove audio",
   dropAudioHint: "Halves the size for clips with sound you do not need.",
-  maxFile: "Files up to 4 GB each, 10 at a time. Free, no sign-in.",
+  maxFile: "Up to 4 GB a file, 10 at a time — nothing leaves your device.",
 
   // Tool: primary
   addVideo: "Add a video",
@@ -102,6 +102,7 @@ const primary = {
   errUnsupportedBrowser: "This browser cannot run the compressor. Use a current Chrome, Edge, Firefox or Safari.",
   formatMp4: "MP4",
   formatWebM: "WebM",
+  moreOptions: "More options",
   errEmpty: "Add a video first.",
 
   // Chrome

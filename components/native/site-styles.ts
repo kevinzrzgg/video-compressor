@@ -103,6 +103,8 @@ main .ss-section .is-featured h2,main .ss-section .vc-contact-side h2{color:#fff
 .vc-hero{display:grid;gap:${sp(1.5)};padding-block:${sp(5)} ${sp(3)}}
 .vc-hero h1{font-size:clamp(36px,4.4vw,60px);max-width:20ch}
 .vc-hero .lead{margin:0;max-width:62ch;font-size:20px;color:#E3F3EE}
+.vc-hero-tail{margin-top:${sp(3)}}
+.vc-hero-tail .lead{margin:0}
 .vc-trust{list-style:none;margin:${sp(0.5)} 0 0;padding:0;display:flex;flex-wrap:wrap;gap:${sp(1)} ${sp(2.5)};font-size:var(--step-small);color:#CFEDE4}
 .vc-trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:${sp(1)}}
 #compress{padding-bottom:clamp(40px,6vw,${sp(8)})}
@@ -134,6 +136,7 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-stage{display:flex;justify-content:space-between;gap:${sp(2)};flex-wrap:wrap;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .vc-progress[role=progressbar]{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .vc-actions{display:flex;flex-wrap:wrap;gap:${sp(1.5)};align-items:center;margin-top:${sp(1)}}
+.vc-actions .vc-btn{flex:1 1 auto;min-width:180px}
 .vc-fields{display:grid;gap:${sp(2)}}
 @media(min-width:600px){.vc-fields{grid-template-columns:repeat(2,1fr)}}
 .vc-field{display:flex;flex-direction:column;gap:${sp(0.5)};font-weight:600}
@@ -147,7 +150,7 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-select:focus-visible,.vc-input:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--ink)}
 .vc-radio{display:inline-flex;align-items:center;gap:${sp(1)};min-height:44px;cursor:pointer;font-weight:600}
 .vc-check,.vc-radio input{width:22px;height:22px;accent-color:var(--pine-2);cursor:pointer}
-.vc-col-limit{background:var(--surface-alt);border-radius:var(--radius-control);padding:${sp(3)};display:flex;flex-direction:column;gap:${sp(2)}}
+.vc-col-limit{background:var(--surface-alt);border-radius:var(--radius-control);padding:${sp(3)};display:flex;flex-direction:column;gap:${sp(2)};text-align:left}
 .vc-col-result{background:#fff;border-radius:var(--radius-control);padding:${sp(3)};min-height:120px}
 .vc-col-result[data-state=working],.vc-col-result[data-state=done]{background:var(--surface-alt)}
 .vc-result{background:#fff;border-radius:var(--radius-control);padding:${sp(2.5)};display:flex;flex-direction:column;gap:${sp(1.5)};animation:vc-in .35s ease-out}
@@ -173,7 +176,13 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-error{color:#8A1C14;background:#FBE3DF;border-radius:var(--radius-control);padding:${sp(1.5)} ${sp(2)};margin:0}
 .vc-notice{color:#5A4100;background:#FFF3DD;border-radius:var(--radius-control);padding:${sp(1.5)} ${sp(2)};margin:0}
 .vc-fitnote{margin:0;font-weight:600;color:#8A1C14}
-.vc-fine-center{text-align:center}
+.vc-more{display:flex;flex-direction:column;gap:${sp(1)}}
+.vc-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 17px var(--font-display);color:var(--pine-2);list-style:none}
+.vc-more summary::-webkit-details-marker{display:none}
+.vc-more summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vc-more[open] summary::before{transform:rotate(-135deg)}
+.vc-more summary:hover{color:var(--accent)}
+.vc-contact-side section+section{margin-top:${sp(3)}}
 .vc-fail-text{color:#8A1C14}
 .vc-file-input{font:700 15px/1.2 var(--font-display);color:var(--pine-2);max-width:100%;margin-top:${sp(2)}}
 .vc-file-input::file-selector-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 ${sp(3)};margin:0 ${sp(2)} 0 0;border-radius:var(--radius-control);border:2px solid var(--pine-2);background:#fff;color:var(--ink);font:700 17px/1.2 var(--font-display);cursor:pointer}
@@ -241,9 +250,11 @@ main .vc-lede{color:var(--text-muted)}
 .vc-contact-status{margin:0;min-height:1.5em;font-weight:600}
 .vc-contact-status[data-ok=true]{color:#1E5D40}
 .vc-contact-status[data-ok=false]{color:#8A1C14}
-.vc-contact-side{background:var(--background);color:#fff;border-radius:var(--radius);padding:${sp(4)};align-self:start}
+.vc-contact-side{background:var(--background);color:#fff;border-radius:var(--radius);padding:${sp(4)};align-self:start;display:flex;flex-direction:column;gap:${sp(3)}}
 .vc-contact-side h2{color:#fff}
 .vc-contact-side li{margin-bottom:${sp(1)}}
+.vc-contact-side a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.vc-contact-side a:hover{color:#FFC768}
 .vc-prose{max-width:70ch}
 .vc-prose p{margin:0 0 ${sp(1.5)}}
 

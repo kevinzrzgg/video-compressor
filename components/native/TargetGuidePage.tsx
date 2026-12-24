@@ -6,17 +6,15 @@ import { PageShell, Container } from "../site/SiteChrome";
 import { Section } from "../Layout";
 import { RichText, renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
-import CompressVideo from "./CompressVideo";
 
 type Item = { title: string; body: string };
 type Sec = { id: string; title: string; body?: string; items?: Item[]; table?: any };
 
-/** A fixed-target page (e.g. /compress-video-to-20mb/): the home page's tool, opened already set to that target, then the guide below. */
+/** A fixed-target guide (e.g. /compress-video-to-20mb/): it teaches the task and hands the reader to the tool on the home page. */
 export default function TargetGuidePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const c = (content ?? {}) as { h1?: string; heroText?: string; ctas?: { label: string; href: string; primary?: boolean }[]; sections?: Sec[]; faq?: { question: string; answer: string }[] };
   const sections = c.sections ?? [];
-  const targetMb = Number((/^\/compress-video-to-(\d+)mb\/$/.exec(route.path) ?? [])[1]) || 20;
   const rail = [...sections.map((s) => ({ id: s.id, title: s.title })), ...(c.faq?.length ? [{ id: "faq", title: t.faqTitle }] : [])];
 
   return (
@@ -28,17 +26,10 @@ export default function TargetGuidePage({ content, config, route }: NativeRouteP
           {c.ctas?.length ? (
             <p className="vc-guide-ctas">
               {c.ctas.map((cta) => (
-                cta.href === route.path || cta.href === "/" ? (
-                  <a key={cta.href} href="#compress" className={"vc-btn " + (cta.primary ? "vc-btn-primary" : "vc-btn-secondary")}>{cta.label}</a>
-                ) : (
-                  <Link key={cta.href} href={cta.href} className={"vc-btn " + (cta.primary ? "vc-btn-primary" : "vc-btn-secondary")}>{cta.label}</Link>
-                )
+                <Link key={cta.href} href={cta.href} className={"vc-btn " + (cta.primary ? "vc-btn-primary" : "vc-btn-secondary")}>{cta.label}</Link>
               ))}
             </p>
           ) : null}
-        </Container>
-        <Container>
-          <CompressVideo strings={t} initialTargetMb={targetMb} />
         </Container>
       </div>
 

@@ -27,7 +27,6 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <div className="ss-band" id="compress">
         <Container className="vc-hero">
           <h1>{content.h1}</h1>
-          <p className="lead">{content.description}</p>
           <ul className="vc-trust" aria-label="What to expect">
             <li>Free, no sign-in</li>
             <li>Nothing uploaded</li>
@@ -37,6 +36,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         </Container>
         <Container>
           <CompressVideo strings={t} />
+        </Container>
+        <Container className="vc-hero-tail">
+          <p className="lead">{content.description}</p>
         </Container>
       </div>
 
