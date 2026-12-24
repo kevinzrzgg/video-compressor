@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Pro monthly starts at $1 for the first month, then $5.99 a month. Studio is $12.99 a month. Checkout is not open yet.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month. Checkout is not open yet.",
       "items": [
         {
           "title": "Free",
@@ -111,12 +111,45 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers about paying, cancelling and refunds. Checkout is not connected yet, so nothing can be bought today."
+      "body": "Answers about paying, cancelling and refunds. Checkout is not connected yet, so nothing can be bought today.",
+      "table": {
+        "caption": "Billing at a glance",
+        "columns": [
+          "",
+          "How it works"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "How you pay",
+              "Cards, Apple Pay and Google Pay on a hosted payment page; card details never reach this site"
+            ]
+          },
+          {
+            "cells": [
+              "Renewal",
+              "Monthly plans renew each month, yearly plans every twelve months, until you cancel"
+            ]
+          },
+          {
+            "cells": [
+              "Cancelling",
+              "Any time from the billing portal once checkout opens; the plan runs to the end of the period you paid for"
+            ]
+          },
+          {
+            "cells": [
+              "Refunds",
+              "The refunds and cancellation page sets out who qualifies and how long the money takes"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
     {
-      "question": "What happens after the $1 first month?",
+      "question": "What happens after the first month?",
       "answer": "The monthly Pro plan renews at $5.99 a month from the second month on. The first-month price is for new customers on the monthly plan only."
     },
     {
@@ -158,7 +191,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What happens after the $1 first month?",
+            "name": "What happens after the first month?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The monthly Pro plan renews at $5.99 a month from the second month on. The first-month price is for new customers on the monthly plan only."

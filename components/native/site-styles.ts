@@ -49,18 +49,22 @@ main .ss-section>.ss-container{display:flex;flex-direction:column;gap:${sp(3)}}
 main .ss-section h2{color:var(--ink);max-width:22ch}
 main .ss-band{background:var(--background);color:#fff}
 main .ss-band h2,main .ss-band h3{color:#fff}
-.ss-band p{max-width:70ch}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:${sp(3)};counter-reset:s}
-@media(min-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
-.steps li{background:var(--surface-alt);padding:${sp(3)};border-radius:var(--radius)}
-.steps li>b{display:block;width:32px;height:32px;border-radius:50%;background:var(--pine-2);color:#fff;font:800 16px/32px var(--font-display);text-align:center;margin-bottom:${sp(1.5)}}
-.steps li>p{margin:${sp(0.5)} 0 0}
+.ss-band p{max-inline-size:var(--ss-lead)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:${sp(2.5)};counter-reset:s}
+.steps li{background:var(--surface-alt);padding:${sp(3)};border-radius:var(--radius);display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:${sp(2)};align-items:start}
+.steps li>b{grid-row:1;grid-column:1;width:36px;height:36px;border-radius:50%;background:var(--pine-2);color:#fff;font:800 16px/36px var(--font-display);text-align:center}
+.steps li>h3{grid-row:1;grid-column:2;margin:0;align-self:center}
+.steps li>p{grid-column:2;margin:${sp(1)} 0 0;max-inline-size:var(--ss-lead)}
 /* A code-drawn figure of the whole path, so scanning visitors see the shape of the job without reading the steps. */
-.vc-flow{margin:${sp(3)} 0 0;display:flex;align-items:center;gap:${sp(1.5)};flex-wrap:wrap}
-.vc-flow-stage{display:flex;align-items:center;gap:${sp(1.5)};background:#fff;border:1px solid var(--pine-2);border-radius:var(--radius-control);padding:${sp(1.5)} ${sp(2.5)};font-size:15px;flex:1 1 200px}
-.vc-flow-stage b{width:24px;height:24px;border-radius:50%;background:var(--pine-2);color:#fff;font:800 13px/24px var(--font-display);text-align:center;flex:none}
-.vc-flow-arrow{color:var(--text-muted);font-size:20px;flex:none}
-.vc-flow figcaption{flex-basis:100%;color:var(--text-muted);font-size:15px}
+.vc-flow{margin:${sp(3)} 0 0;display:grid;gap:${sp(1.5)}}
+.vc-flow svg{width:100%;height:auto;display:block}
+.vc-flow-box{fill:#fff;stroke:var(--pine-2)}
+.vc-flow-num circle{fill:var(--pine-2)}
+.vc-flow-num text{fill:#fff;font:800 11px var(--font-display);text-anchor:middle}
+.vc-flow-label{fill:var(--ink);font:600 13px var(--font-body);text-anchor:middle}
+.vc-flow-arrow line{stroke:var(--text-muted);stroke-width:2}
+.vc-flow-arrow polygon{fill:var(--text-muted)}
+.vc-flow figcaption{color:var(--text-muted);font-size:15px}
 .band-facts{display:grid;gap:${sp(3)}}
 @media(min-width:720px){.band-facts{grid-template-columns:repeat(4,1fr)}}
 .band-facts strong{display:block;font:800 clamp(28px,3.4vw,40px)/1.1 var(--font-display);color:var(--accent)}
@@ -72,13 +76,13 @@ main .ss-band h2,main .ss-band h3{color:#fff}
 .tbl thead th,.vc-table thead th{font-family:var(--font-display);font-weight:700;background:var(--surface-alt)}
 .tbl .yes{color:var(--pine-2);font-weight:700}
 .tbl .no{color:#8A3A35;font-weight:700}
-.qa{display:grid;gap:${sp(1)};max-width:80ch}
+.qa{display:grid;gap:${sp(1)};max-inline-size:var(--ss-lead)}
 .qa details{background:var(--surface-alt);border-radius:var(--radius-control);padding:0 ${sp(3)}}
 .qa summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;list-style:none}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary::after{content:"+";margin-left:auto;font:700 22px/1 var(--font-display);color:var(--pine-2)}
 .qa details[open] summary::after{content:"–"}
-.qa p{margin:0 0 ${sp(2)};max-width:72ch}
+.qa p{margin:0 0 ${sp(2)}}
 .photo{margin:0}.photo img{width:100%;height:auto;border-radius:var(--radius);display:block}
 .photo figcaption{font-size:var(--step-small);color:var(--text-muted);margin-top:${sp(1)}}
 .ss-points{gap:${sp(3)}}
@@ -108,9 +112,9 @@ main .ss-section .is-featured h2,main .ss-section .vc-contact-side h2{color:#fff
 /* home first screen */
 .vc-hero{display:grid;gap:${sp(1.5)};padding-block:${sp(5)} ${sp(3)}}
 .vc-hero h1{font-size:clamp(36px,4.4vw,60px);max-width:20ch}
-.vc-hero .lead{margin:0;max-width:62ch;font-size:20px;color:#E3F3EE}
+.vc-hero .lead{margin:0;max-inline-size:var(--ss-lead);font-size:20px;color:#E3F3EE}
 .vc-hero-tail{margin-top:${sp(3)}}
-.vc-hero-tail .lead{margin:0}
+.vc-hero-tail .lead{margin:0;max-inline-size:var(--ss-lead)}
 .vc-trust{list-style:none;margin:${sp(0.5)} 0 0;padding:0;display:flex;flex-wrap:wrap;gap:${sp(1)} ${sp(2.5)};font-size:var(--step-small);color:#CFEDE4}
 .vc-trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:${sp(1)}}
 #compress{padding-bottom:clamp(40px,6vw,${sp(8)})}
@@ -201,7 +205,7 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-page-head{padding-block:clamp(${sp(5)},7vw,${sp(9)});padding-inline:0;background:var(--background);color:#fff}
 		.vc-page-head > .ss-container{display:flex;flex-direction:column;gap:${sp(2)}}
 .vc-page-head h1{max-width:20ch}
-.vc-lede{margin:0;max-width:66ch;font-size:20px;line-height:1.55;color:#E3F3EE}
+.vc-lede{margin:0;max-inline-size:var(--ss-lead);font-size:20px;line-height:1.55;color:#E3F3EE}
 main .vc-lede{color:var(--text-muted)}
 .vc-guide-ctas{display:flex;flex-wrap:wrap;gap:${sp(2)};margin:0}
 @media(max-width:599px){.vc-guide-ctas{flex-direction:column}.vc-guide-ctas .vc-btn{width:100%}}
@@ -242,7 +246,7 @@ main .vc-lede{color:var(--text-muted)}
 /* On a phone the label column keeps its words on one line: the table scrolls
    inside its frame instead of wrapping "Largest file" onto two lines. */
 .tbl th[scope=row],.vc-table th[scope=row]{min-width:9rem}
-.vc-legal-section{max-width:80ch}
+.vc-legal-section{max-inline-size:var(--ss-lead)}
 .vc-legal-list{margin:0;padding-left:1.2em;display:grid;gap:${sp(1)}}
 
 /* contact */
@@ -264,7 +268,7 @@ main .vc-lede{color:var(--text-muted)}
 .vc-contact-side li{margin-bottom:${sp(1)}}
 .vc-contact-side a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .vc-contact-side a:hover{color:#FFC768}
-.vc-prose{max-width:70ch}
+.vc-prose{max-inline-size:var(--ss-lead)}
 .vc-prose p{margin:0 0 ${sp(1.5)}}
 
 /* legal */

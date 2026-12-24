@@ -43,6 +43,16 @@
       "id": "formats-and-limits",
       "title": "Formats and limits",
       "body": "What the tool opens, what it gives back, and where the free run stops. To see what a target size means for a clip, the [20 MB guide](/compress-video-to-20mb/) works the bitrate sum out for common targets.",
+      "table": {
+        "caption": "Formats and limits at a glance",
+        "columns": ["", "What it means for your clip"],
+        "rows": [
+          ["Output format", "MP4 — plays on phones, computers and messaging apps without extra software"],
+          ["Largest file, free run", "One video up to 4 GB"],
+          ["Browser", "A recent desktop browser such as Chrome or Edge; a phone browser is not supported"],
+          ["Email attachment limit", "Gmail stops at 25 MB for a message with an attachment; aim a little below it"]
+        ]
+      },
       "items": [
         {
           "title": "What you get back",

@@ -145,14 +145,39 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <Container>
         <Section id="faq" title={faqSection?.title} className="vc-legal-section">
           {faqSection?.body ? <p className="vc-lede">{faqSection.body}</p> : null}
-          <ul className="vc-guide-faq">
+          {faqSection?.table ? (
+            <div className="vc-table-wrap">
+              <table className="vc-table">
+                {faqSection.table.caption ? <caption>{faqSection.table.caption}</caption> : null}
+                <thead>
+                  <tr>
+                    <th scope="col">{faqSection.table.columns?.[0] ?? ""}</th>
+                    {(faqSection.table.columns ?? []).slice(1).map((c: string) => (
+                      <th scope="col" key={c}>{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {(faqSection.table.rows ?? []).map((r: any) => (
+                    <tr key={r.cells?.[0] ?? String(r)}>
+                      <th scope="row">{r.cells?.[0]}</th>
+                      {(r.cells ?? []).slice(1).map((c: string, j: number) => (
+                        <td key={j}>{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+          <div className="qa">
             {(content.faq as { question: string; answer: string }[])?.map((f) => (
-              <li key={f.question}>
-                <h3>{f.question}</h3>
-                <RichText text={f.answer} />
-              </li>
+              <details key={f.question}>
+                <summary>{f.question}</summary>
+                <p><RichText text={f.answer} /></p>
+              </details>
             ))}
-          </ul>
+          </div>
         </Section>
       </Container>
     </PageShell>

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { renderCopy } from "@/components/site/RichText";
 import type { NativeRouteProps } from "./registry";
 import { PageShell, Container } from "../site/SiteChrome";
@@ -15,6 +14,19 @@ type Sec = {
   steps?: { title?: string; body?: string }[];
   table?: { caption?: string; columns?: string[]; rows?: (string | { text?: string; ok?: boolean })[][] };
   image?: { src: string; alt?: string; caption?: string };
+};
+
+/* The flow figure is drawn as inline SVG so scanning visitors get a picture of the
+   job; stage titles come from the content and wrap to two lines at most. */
+const wrapTitle = (t: string): string[] => {
+  const words = t.split(/\s+/);
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    if (cur && (cur + " " + w).length > 22) { lines.push(cur); cur = w; } else { cur = cur ? cur + " " + w : w; }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
 };
 
 export default function HomePage({ content, config, route }: NativeRouteProps) {
@@ -57,12 +69,31 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 ))}
               </ol>
               <figure className="vc-flow" aria-label="The path from your original file to the finished MP4">
-                {(s.steps ?? s.items ?? []).map((st, i) => (
-                  <Fragment key={i}>
-                    {i > 0 ? <span className="vc-flow-arrow" aria-hidden="true">→</span> : null}
-                    <span className="vc-flow-stage"><b>{i + 1}</b>{st.title}</span>
-                  </Fragment>
-                ))}
+                <svg viewBox="0 0 772 96" aria-hidden="true" focusable="false">
+                  {(s.steps ?? s.items ?? []).map((st, i) => {
+                    const x = 4 + i * 196;
+                    const lines = wrapTitle(st.title ?? "");
+                    const lineY = (j: number) => 58 - (lines.length - 1) * 8 + j * 16;
+                    return (
+                      <g key={i}>
+                        {i > 0 ? (
+                          <g className="vc-flow-arrow" aria-hidden="true">
+                            <line x1={x - 17} y1={48} x2={x - 8} y2={48} />
+                            <polygon points={`${x - 3},48 ${x - 9},44 ${x - 9},52`} />
+                          </g>
+                        ) : null}
+                        <rect className="vc-flow-box" x={x} y={18} width={176} height={60} rx={14} />
+                        <g className="vc-flow-num">
+                          <circle cx={x + 22} cy={34} r={11} />
+                          <text x={x + 22} y={34} dy="0.35em">{i + 1}</text>
+                        </g>
+                        {lines.map((ln, j) => (
+                          <text key={j} className="vc-flow-label" x={x + 88} y={lineY(j)}>{ln}</text>
+                        ))}
+                      </g>
+                    );
+                  })}
+                </svg>
                 <figcaption>Every stage runs on your machine; the file never leaves the browser tab.</figcaption>
               </figure>
             </Section>
