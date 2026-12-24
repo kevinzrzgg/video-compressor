@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { renderCopy } from "@/components/site/RichText";
 import type { NativeRouteProps } from "./registry";
 import { PageShell, Container } from "../site/SiteChrome";
@@ -55,6 +56,15 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </li>
                 ))}
               </ol>
+              <figure className="vc-flow" aria-label="The path from your original file to the finished MP4">
+                {(s.steps ?? s.items ?? []).map((st, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? <span className="vc-flow-arrow" aria-hidden="true">→</span> : null}
+                    <span className="vc-flow-stage"><b>{i + 1}</b>{st.title}</span>
+                  </Fragment>
+                ))}
+                <figcaption>Every stage runs on your machine; the file never leaves the browser tab.</figcaption>
+              </figure>
             </Section>
           );
         }
@@ -89,6 +99,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   </tbody>
                 </table>
               </div>
+              {s.items && <Points items={s.items.map((i) => ({ title: i.title ?? "", body: i.body ?? i.text ?? "" }))} />}
             </Section>
           );
         }

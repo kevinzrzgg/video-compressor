@@ -51,10 +51,16 @@ main .ss-band{background:var(--background);color:#fff}
 main .ss-band h2,main .ss-band h3{color:#fff}
 .ss-band p{max-width:70ch}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:${sp(3)};counter-reset:s}
-@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
 .steps li{background:var(--surface-alt);padding:${sp(3)};border-radius:var(--radius)}
 .steps li>b{display:block;width:32px;height:32px;border-radius:50%;background:var(--pine-2);color:#fff;font:800 16px/32px var(--font-display);text-align:center;margin-bottom:${sp(1.5)}}
 .steps li>p{margin:${sp(0.5)} 0 0}
+/* A code-drawn figure of the whole path, so scanning visitors see the shape of the job without reading the steps. */
+.vc-flow{margin:${sp(3)} 0 0;display:flex;align-items:center;gap:${sp(1.5)};flex-wrap:wrap}
+.vc-flow-stage{display:flex;align-items:center;gap:${sp(1.5)};background:#fff;border:1px solid var(--pine-2);border-radius:var(--radius-control);padding:${sp(1.5)} ${sp(2.5)};font-size:15px;flex:1 1 200px}
+.vc-flow-stage b{width:24px;height:24px;border-radius:50%;background:var(--pine-2);color:#fff;font:800 13px/24px var(--font-display);text-align:center;flex:none}
+.vc-flow-arrow{color:var(--text-muted);font-size:20px;flex:none}
+.vc-flow figcaption{flex-basis:100%;color:var(--text-muted);font-size:15px}
 .band-facts{display:grid;gap:${sp(3)}}
 @media(min-width:720px){.band-facts{grid-template-columns:repeat(4,1fr)}}
 .band-facts strong{display:block;font:800 clamp(28px,3.4vw,40px)/1.1 var(--font-display);color:var(--accent)}
@@ -233,6 +239,9 @@ main .vc-lede{color:var(--text-muted)}
 .vc-plan .vc-btn{margin-top:auto;width:100%}
 .vc-plan-grid[hidden]{display:none}
 .vc-table th[scope=row]{font-family:var(--font-body);font-weight:600}
+/* On a phone the label column keeps its words on one line: the table scrolls
+   inside its frame instead of wrapping "Largest file" onto two lines. */
+.tbl th[scope=row],.vc-table th[scope=row]{min-width:9rem}
 .vc-legal-section{max-width:80ch}
 .vc-legal-list{margin:0;padding-left:1.2em;display:grid;gap:${sp(1)}}
 

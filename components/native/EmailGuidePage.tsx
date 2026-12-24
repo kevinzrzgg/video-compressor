@@ -19,10 +19,9 @@ export default function EmailGuidePage({ content, config, route }: NativeRoutePr
 
   return (
     <PageShell config={config} route={route}>
-      <Container>
-        <section className="ss-lines vc-page-head vc-guide-head">
-          <Container>
-            <h1>{c.h1 ?? route.title}</h1>
+      <section className="ss-lines vc-page-head vc-guide-head">
+        <Container>
+          <h1>{c.h1 ?? route.title}</h1>
             {c.heroText ? <p className="vc-lede">{renderCopy(c.heroText)}</p> : null}
             {c.ctas?.length ? (
               <p className="vc-guide-ctas">
@@ -33,9 +32,8 @@ export default function EmailGuidePage({ content, config, route }: NativeRoutePr
                 ))}
               </p>
             ) : null}
-          </Container>
+        </Container>
         </section>
-      </Container>
 
       <Container>
         <article className="vc-legal vc-guide">
