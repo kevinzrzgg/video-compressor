@@ -1737,6 +1737,8 @@
   },
   "analyticsTags": {
     "ga4": "G-W2VT2NYRNN",
+    "clarity": "zxzv0sup9b",
+    "gtm": "GTM-5H74X7CV",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "videocompressortool.com"

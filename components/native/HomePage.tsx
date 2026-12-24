@@ -31,7 +31,6 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <li>Free, no sign-in</li>
             <li>Nothing uploaded</li>
             <li>No watermark</li>
-            <li>Files up to 4 GB</li>
           </ul>
         </Container>
         <Container>

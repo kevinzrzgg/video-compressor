@@ -6,7 +6,7 @@ import { Section } from "../Layout";
 import { renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type Sec = { id: string; title: string; body?: string; items?: string[] };
+type Sec = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[] };
 
 export default function ContactPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -62,8 +62,11 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
         {s.body ? <div className="vc-prose">{renderCopy(s.body)}</div> : null}
         {s.items ? (
           <ul className="vc-legal-list">
-            {s.items.map((it) => (
-              <li key={it}>{renderCopy(it)}</li>
+            {s.items.map((it, i) => (
+              <li key={it.title ?? i}>
+                {it.title ? <strong>{it.title}</strong> : null}
+                {it.body ? <div className="vc-prose">{renderCopy(it.body)}</div> : null}
+              </li>
             ))}
           </ul>
         ) : null}
