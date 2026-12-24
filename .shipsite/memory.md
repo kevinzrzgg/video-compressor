@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-24 · Cloudflare zone videocompressortool.com added (id 9e7bcfd83b5af924448534d9614d487e, pending, NS aleena/alex.ns.cloudflare.com; SSL strict, Always Use HTTPS, min TLS 1.2). No Workers route, DNS record, Email Routing or co — why: Repair task asked only to create the zone if missing and name the nameservers; nothing else until the zone is active. The domain is already registered (original NS launch1/launch2.spaceship.net), so the owner only needs to switch NS at the registrar. (from run_731d2941-a9e)
 - 2026-12-14 · Site domain is compressvideotool.com (Cloudflare zone 72ceb92aecb832fa31144d3b52dcbf14, pending, NS aleena/alex.ns.cloudflare.com). It replaces the earlier pick videocompressortool.com at the owner's request. — why: Owner asked 换一个域名: RDAP (Verisign .com) 404 + no NS records confirm compressvideotool.com is unregistered; zone created and set to SSL strict / Always Use HTTPS / min TLS 1.2. Owner still must register the domain and set those nameservers at the registrar; the (from run_a23c15d0-086)
 - 2026-12-10 · 首页工作台在运行和完成时，结果只出现在右栏（手机上排到最前）；未达标时目标框旁红字提示，结果栏给「仍高于上限」判定和照样下载。 — why: 首次渲染实测：结果在队列和结果栏重复、手机上下载键落在首屏外（1251px/844）。 (from run_270a4cc8-66e-design)
 
