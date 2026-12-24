@@ -46,8 +46,8 @@
     },
     {
       "id": "check-and-download",
-      "title": "Step 4 — check the result, then download",
-      "body": "When the encoding finishes, the page doesn't just hand you a file and hope. It measures the finished file and tells you plainly whether it sits under your target. This matters because encoder output is an estimate: if the run misses, the free run gets one automatic re-encode at a tighter setting before it reports back. Only download once the page has reported the result — that report is the whole point of the tool, and the moment you can be confident the file will actually go through. The file you download is an MP4, ready to attach, send or upload wherever the size limit was blocking you."
+      "title": "Step 4 — measure the finished file against your limit",
+      "body": "When the encoding finishes, the page doesn't just hand you a file and hope. It measures the finished file and tells you plainly whether it sits under your target. This matters because encoder output is an estimate: if the run misses, the free run gets one automatic re-encode at a tighter setting before it reports back. Only download once the page has reported the result. That report names the judgment in plain terms: the page states e.g. \"19.7 MB — under your 20 MB target, safe to download\" or \"21.2 MB — over, re-encoding at a tighter setting\". The report is the whole point of the tool, and the moment you can be confident the file will actually go through. The file you download is an MP4, ready to attach, send or upload wherever the size limit was blocking you."
     },
     {
       "id": "worked-example",
@@ -102,8 +102,8 @@
       "answer": "Because the encoder itself runs inside your browser — WebCodecs where your browser has it, FFmpeg compiled to WebAssembly where it doesn't. There is no server on the other end doing the work, so there is no upload to make. Once the page has loaded, the whole job completes on your own computer."
     },
     {
-      "question": "What happens if the finished file misses my target?",
-      "answer": "The page measures the result and says so honestly instead of letting you download an oversized file. The free run automatically re-encodes once at a tighter setting; if the second attempt still misses, pick a lower target, or use a shorter clip — a very long recording may not reach a small limit at a quality worth watching."
+      "question": "My file measured over the target even after the automatic retry — now what?",
+      "answer": "The report line tells you the measured size, so you know exactly how far over you are. The page measures the result and says so honestly instead of letting you download an oversized file. The free run automatically re-encodes once at a tighter setting; if the second attempt still misses, pick a lower target, or use a shorter clip — a very long recording may not reach a small limit at a quality worth watching."
     },
     {
       "question": "When is a phone browser not supported?",
