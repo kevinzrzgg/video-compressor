@@ -75,7 +75,13 @@ export function SiteAnalytics({ routePath }: { routePath: string }) {
       load(`https://www.clarity.ms/tag/${clarity}`);
     }
     if (cloudflare) load("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: cloudflare }) });
-    if (plausible?.src) load(plausible.src, plausible.domain ? { "data-domain": plausible.domain } : {});
+    if (plausible?.src) {
+      // A config value is data, not code: skip anything that is not an https URL
+      // rather than hand it to the browser as a script address.
+      try {
+        if (new URL(plausible.src).protocol === "https:") load(plausible.src, plausible.domain ? { "data-domain": plausible.domain } : {});
+      } catch { /* an unparseable address loads nothing */ }
+    }
 
     return () => { for (const s of added) s.remove(); };
   }, [preview, ga4, clarity, gtm, cloudflare, plausible]);
