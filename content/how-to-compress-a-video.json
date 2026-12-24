@@ -1,0 +1,117 @@
+{
+  "title": "How to Compress a Video – Step-by-Step Browser Guide",
+  "description": "Compress a video step by step in your browser: set a target file size, encode locally with no upload, check the result and download an MP4 that fits.",
+  "h1": "How to Compress a Video",
+  "heroText": "Compressing a video means re-encoding it with a lower bitrate so the file shrinks below the limit you need to meet. This guide walks you through doing it in the browser tool: pick a target size in megabytes, compress on your own computer with no upload, and download only once the page confirms the result fits. A desktop alternative with Handbrake is included if that's how you prefer to work.",
+  "ctas": [
+    {
+      "label": "Compress a video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Aim for exactly 20 MB",
+      "href": "/compress-video-to-20mb/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Step 1 — get your video into the browser",
+      "body": "Everything happens on one page in your browser, on your own computer. The tool does the encoding, the checking and the handing-back of the finished file; no copy of your video travels anywhere while you work.",
+      "items": [
+        {
+          "title": "Open the tool and add your file",
+          "body": "Open the [compressor](/) and either click to pick a file or drag the video straight onto the page. MP4, MOV and WebM all work as inputs — whatever your camera, phone or screen recorder handed you will usually open fine."
+        },
+        {
+          "title": "Read what the tool tells you",
+          "body": "Before anything starts, the tool shows the file's name, size, duration and resolution. These four facts are your briefing: the size tells you how far over your limit you are, and the duration and resolution hint at how much picture the compressor has to work with."
+        },
+        {
+          "title": "That's the whole setup",
+          "body": "There is no account to create and no settings screen to fight through. Once you can see your file's details, the one decision left is the target size — which is the next step."
+        }
+      ]
+    },
+    {
+      "id": "choose-target-size",
+      "title": "Step 2 — decide the size before you compress",
+      "body": "This is the step most tools skip, and it's the one that decides whether the result is actually sendable. Type a target file size in MB, or pick one of the ready-made sending limits if you know which limit you're aiming at — an email attachment, a chat app, a specific platform. For a safe round number that works almost everywhere, aim for [20 MB](/compress-video-to-20mb/). As you set the target, the tool shows an estimate line — for a 86.4 MB source with a 20 MB target it reads \"86.4 MB → about 20 MB\". Treat it as an estimate, not a promise: the encoder aims at the target, and the real number is only known once the file is finished and measured."
+    },
+    {
+      "id": "how-encoding-works",
+      "title": "Step 3 — what happens while it compresses",
+      "body": "The compression runs on your computer, not on a server. The tool uses your browser's built-in WebCodecs encoder where it's available, with an FFmpeg WebAssembly fallback for browsers that lack it — either way, the picture and sound are rewritten locally, on your own machine. While it works, a progress line shows the current stage, the percentage done and an estimated time remaining, so you're never staring at a spinning wheel. If you picked the wrong target or the wrong file, you can cancel the run partway through and start over — nothing is wasted but the minutes already spent."
+    },
+    {
+      "id": "check-and-download",
+      "title": "Step 4 — check the result, then download",
+      "body": "When the encoding finishes, the page doesn't just hand you a file and hope. It measures the finished file and tells you plainly whether it sits under your target. This matters because encoder output is an estimate: if the run misses, the free run gets one automatic re-encode at a tighter setting before it reports back. Only download once the page has reported the result — that report is the whole point of the tool, and the moment you can be confident the file will actually go through. The file you download is an MP4, ready to attach, send or upload wherever the size limit was blocking you."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked run, input to checked output",
+      "body": "Here is the site's own sample file taken through the four steps, so you can see what a complete run looks like.",
+      "items": [
+        {
+          "title": "In",
+          "body": "A sample clip, MP4, 86.4 MB at 1080p. The tool reads the name, size, duration and resolution as soon as it's added."
+        },
+        {
+          "title": "Target",
+          "body": "20 MB, chosen with the ready sending limit. The estimate line reads \"86.4 MB → about 20 MB\"."
+        },
+        {
+          "title": "Encoding",
+          "body": "The encoder scales the picture to 720p, lowers the video bitrate to about 1.6 Mbps and the audio to 96 kbps, with the progress line tracking each stage."
+        },
+        {
+          "title": "Out, checked",
+          "body": "The finished file measures 19.7 MB — under the target, so the page reports it fits and the download unlocks. It plays in any mail client or phone."
+        }
+      ]
+    },
+    {
+      "id": "handbrake",
+      "title": "The desktop alternative: Handbrake",
+      "body": "If you'd rather work on the desktop, Handbrake — a free, open-source encoder for Windows, Mac and Linux — does the same job with a target-size approach. Download it from handbrake.fr, open your video, and set the output format to MP4. The setting that matters is on the Video tab: choose Average Bitrate rather than Constant Quality, tick 2-Pass Encoding, and enter a bitrate worked backward from your target size. The arithmetic is simple: target size in MB × 8,192 ÷ duration in seconds gives the total kilobits per second you can afford. For a 20 MB target on a three-minute clip, that's roughly 900 kbps in total, so set the video bitrate a little below that to leave room for the audio track, which you can cap on the Audio tab. Then press Start Encode. One thing Handbrake will not do for you is verify: when it finishes, check the output file's size yourself against your limit, and lower the bitrate and try again if it came out over. That verify-and-report loop is exactly what the browser tool automates, which is why this site exists — but if you already live in Handbrake, the average-bitrate method gets you to the same place."
+    },
+    {
+      "id": "quality-tradeoffs",
+      "title": "What compression costs the picture",
+      "body": "Compression always trades something for size — any tool that claims otherwise is not being honest. Three dials do the work. Bitrate is the data budget each second of video gets; lower it too far and fast motion or busy detail breaks into blocky patches. Resolution is the pixel count; drop from 1080p to 720p and the image looks slightly softer watched full-screen, though hardly at all in a small chat-window player. Frame rate is the number of still frames per second; cutting it saves size but makes sport, action and panning shots stutter. Why aim at a target size rather than a quality number? Because your problem is stated in megabytes — the limit that rejected your file — and a quality setting gives you no idea what the finished file will weigh until it's done. A target works backward from the limit you must meet, and the page measures the output to confirm. If the result looks worse than you can accept, aim for the highest target your limit allows rather than the smallest, and prefer lowering bitrate over resolution for clips watched in a small window."
+    },
+    {
+      "id": "next-steps",
+      "title": "Ready to compress, or aiming at a specific limit?",
+      "body": "The [compressor on the homepage](/) is set up and waiting — drop in a file and follow the four steps above. If you already know the limit you're fighting, go straight to the page for it: [compressing a video for email](/compress-video-for-email/) covers attachment limits, and [compressing to 20 MB](/compress-video-to-20mb/) is the safe round target for nearly any chat app or mail provider."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does compressing a video actually do?",
+      "answer": "It re-encodes the video — rewrites the picture and sound with a lower bitrate and often a lower resolution — so the same duration takes up less space. The content stays the same and the file stays playable, but it carries less data per second, which is what brings it under a size limit."
+    },
+    {
+      "question": "Which formats work?",
+      "answer": "MP4, MOV and WebM are accepted as source files. Whatever you put in, the finished download is an MP4 — the one container every mail client, chat app and phone plays without argument."
+    },
+    {
+      "question": "Why does the file never upload anywhere?",
+      "answer": "Because the encoder itself runs inside your browser — WebCodecs where your browser has it, FFmpeg compiled to WebAssembly where it doesn't. There is no server on the other end doing the work, so there is no upload to make. Once the page has loaded, the whole job completes on your own computer."
+    },
+    {
+      "question": "What happens if the finished file misses my target?",
+      "answer": "The page measures the result and says so honestly instead of letting you download an oversized file. The free run automatically re-encodes once at a tighter setting; if the second attempt still misses, pick a lower target, or use a shorter clip — a very long recording may not reach a small limit at a quality worth watching."
+    },
+    {
+      "question": "When is a phone browser not supported?",
+      "answer": "Compression needs modern browser encoding APIs. Older phones, and mobile browsers that haven't implemented WebCodecs or WebAssembly well, either can't run the encoder or take impractically long. If the page tells you your browser can't do the job, switch to a current desktop browser, where the same steps take a fraction of the time."
+    },
+    {
+      "question": "Can I stop a compression once it starts?",
+      "answer": "Yes. The progress line can be cancelled partway through — useful if you realize you set the wrong target or dropped in the wrong file. Cancelling wastes nothing but the minutes already spent; just set things up again and restart."
+    }
+  ]
+}

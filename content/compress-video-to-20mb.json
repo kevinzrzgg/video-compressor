@@ -37,7 +37,7 @@
     {
       "id": "when-20mb-matters",
       "title": "When a 20 MB target matters",
-      "body": "Some uploads and sends simply refuse anything over a fixed ceiling: attachment fields, form uploads, chat apps and forums that cap file size, and messages that must land on the first try. In those situations a rough guess at the output size is not good enough — a file that comes out at 20.4 MB is rejected exactly like the original. That is why the tool measures the finished file against your target and gives you an under-target verdict instead of an estimate, so you know the file will pass before you try to send it. If you need a different ceiling, the same approach works for email limits too — see the email page at /compress-video-for-email/."
+      "body": "Some uploads and sends simply refuse anything over a fixed ceiling: attachment fields, form uploads, chat apps and forums that cap file size, and messages that must land on the first try. In those situations a rough guess at the output size is not good enough — a file that comes out at 20.4 MB is rejected exactly like the original. That is why the tool measures the finished file against your target and gives you an under-target verdict instead of an estimate, so you know the file will pass before you try to send it. If you need a different ceiling, the same approach works for email limits too — see the email page at /compress-video-for-email/. And if you want the reasoning behind every choice, the step-by-step guide to [how to compress a video](/how-to-compress-a-video/) explains bitrate, resolution and target size in depth."
     },
     {
       "id": "before-after",

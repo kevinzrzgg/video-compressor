@@ -245,6 +245,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-13",
       "canonical": "/about/"
+    },
+    {
+      "path": "/how-to-compress-a-video/",
+      "contentKey": "how-to-compress-a-video",
+      "role": "guide",
+      "title": "How to Compress a Video – Step-by-Step Browser Guide",
+      "description": "Compress a video step by step in your browser: set a target file size, encode locally with no upload, check the result and download an MP4 that fits.",
+      "index": true,
+      "navLabel": "How to compress",
+      "lastModified": "2026-12-24",
+      "canonical": "/how-to-compress-a-video/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "20MB",
       "href": "/compress-video-to-20mb/"
+    },
+    {
+      "label": "How to compress",
+      "href": "/how-to-compress-a-video/"
     },
     {
       "label": "About",
