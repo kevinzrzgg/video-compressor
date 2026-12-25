@@ -1,25 +1,25 @@
 {
-  "title": "Cookie Policy – Video Compressor",
-  "description": "What Video Compressor stores on your device: the session cookie for signed-in accounts, your in-browser tool preferences, and no advertising or tracking cookies.",
+  "title": "Cookie Policy — Video Compressor",
+  "description": "Cookie Policy for Video Compressor: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
+  "heroText": "This page states the cookie policy for Video Compressor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores on your device",
-      "body": "This site sets only the cookies it needs to work. If you sign in, a session cookie keeps you logged in between visits. The compressor itself saves your preferences, such as your last target file size, in your browser's local storage, on your device only. The site sets no advertising cookies and runs no third-party trackers, so nothing about your clips or your visits is shared with advertisers."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clearing",
-      "title": "Clearing cookies",
-      "body": "Deleting the site's cookies or local storage in your browser settings signs you out and resets your tool preferences to their defaults. Your saved clips are never stored by us either way, because the tool works on your device. What we collect when you write to us, and how long a message is kept, is set out in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://videocompressortool.com/cookies/"
+    "dateModified": "2026-12-25"
   }
 }

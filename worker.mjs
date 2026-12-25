@@ -116,6 +116,12 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // API routes: answered by the site's own backend (sign-in, payments, contact).
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      // Platform auth-bridge kit first: it answers when the tenant's bridge
+      // bindings are present and returns null otherwise, so the site's own
+      // handlers keep serving (owner-accounts.md, sign-in).
+      const { handleShipsiteAuth } = await import("./lib/shipsite-auth.mjs");
+      const bridge = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (bridge) return bridge;
       const { handleApi } = await import("./backend/index.mjs");
       const api = await handleApi(request, env);
       if (api) return api;

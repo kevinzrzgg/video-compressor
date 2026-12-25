@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { Container, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 type LinkItem = { label: string; href: string };
@@ -41,6 +42,7 @@ export function SiteHeader({ config, route, currentPath, children }: { config: S
       actions={
         <>
           {children}
+          <AccountArea />
         </>
       }
     />

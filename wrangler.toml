@@ -20,7 +20,8 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_34ba2a10-bd8"
-NEXT_PUBLIC_SITE_URL = "https://prj-34ba2a10-bd8-video-compresso.shipsite-preview.dev"
+WAFFO_STORE_ID = "STO_2fswr0bjXjU37J9YPSBDLO"
+NEXT_PUBLIC_SITE_URL = "https://videocompressortool.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -46,6 +47,12 @@ database_id = "4222156e-68c4-42af-ab1d-2526910046dc"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_34ba2a10-bd8"
+WAFFO_STORE_ID = "STO_2fswr0bjXjU37J9YPSBDLO"
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_0Ugxt8nkqOOfUeVtS1GcTI"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_78SHdapRSRUJf3VwSJDhpu"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_5iSoyAT4mvLCnYto682xaw"
+WAFFO_PRODUCT_STUDIO_YEARLY = "PROD_2EO98FpDLnC6niAhQujGRu"
+WAFFO_PRODUCT_CREDIT_PACK = "PROD_2FieQQmREodhPXPFqSwVEX"
 NEXT_PUBLIC_SITE_URL = "https://prj-34ba2a10-bd8-video-compresso.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -72,5 +79,11 @@ database_id = "e3f36780-eec1-4232-8785-2445e293bff4"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_34ba2a10-bd8"
-NEXT_PUBLIC_SITE_URL = "https://prj-34ba2a10-bd8-video-compresso.shipsite-preview.dev"
+WAFFO_STORE_ID = "STO_2fswr0bjXjU37J9YPSBDLO"
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_0Ugxt8nkqOOfUeVtS1GcTI"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_78SHdapRSRUJf3VwSJDhpu"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_5iSoyAT4mvLCnYto682xaw"
+WAFFO_PRODUCT_STUDIO_YEARLY = "PROD_2EO98FpDLnC6niAhQujGRu"
+WAFFO_PRODUCT_CREDIT_PACK = "PROD_2FieQQmREodhPXPFqSwVEX"
+NEXT_PUBLIC_SITE_URL = "https://videocompressortool.com"
 SHIPSITE_ENVIRONMENT = "production"

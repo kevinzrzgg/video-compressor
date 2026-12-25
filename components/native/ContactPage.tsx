@@ -51,9 +51,9 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
     }
   }
 
-  const cannot = byId("what-we-cannot-help-with");
+  const cannot = byId("what-we-cannot-help");
   const write = byId("what-to-write");
-  const expect = byId("what-to-expect");
+  const expect = byId("response-time");
 
   const sideBlock = (s?: Sec) =>
     s ? (

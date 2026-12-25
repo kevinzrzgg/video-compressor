@@ -34,7 +34,7 @@ const primary = {
   targetLabel: "Target size in MB",
   dropAudio: "Remove audio",
   dropAudioHint: "Halves the size for clips with sound you do not need.",
-  maxFile: "Up to 4 GB a file, 10 at a time — nothing leaves your device.",
+  maxFile: "One file per task, up to 500 MB — nothing leaves your device.",
 
   // Tool: primary
   addVideo: "Add a video",
@@ -74,20 +74,20 @@ const primary = {
   previewPause: "Pause preview",
   retry: "Try again",
   fitFailedNote: "One free check could not get under {limit}. Pick a smaller target, lower the resolution or remove the audio, then run it again.",
-  limitTitle: "This file is over the free 4 GB limit",
+  limitTitle: "This file is over the free 500 MB limit",
   limitFree: "Free",
   limitPaid: "Pro",
-  limitFreeValue: "4 GB a file",
-  limitPaidValue: "16 GB a file",
-  limitFreePath: "Trim the file under 4 GB and compress it free, no account.",
+  limitFreeValue: "500 MB a file",
+  limitPaidValue: "2,000 MB a file",
+  limitFreePath: "Trim the file under 500 MB and compress it free, no account.",
   resultOfferTitle: "Still over your limit after the free pass",
   resultOfferFreePath: "Download this file as it is, or try a lower target, free.",
   exportOfferTitle: "A second export version is a Pro feature",
   exportOfferFreePath: "Keep this one free export. A second version needs Pro.",
-  proCta: "Get Pro — $1 first month, then $5.99/month",
+  proCta: "Get Pro — $2 first month, then $9/month",
   proTerms: "Cancel any time: cancelling stops the next charge. A paid month is not refunded.",
-  limitGain: "Pro takes files up to 16 GB, not 4 GB.",
-  resultOfferGain: "Pro gets 5 fit passes a file, not the free 1.",
+  limitGain: "Pro takes files up to 2,000 MB, not 500 MB.",
+  resultOfferGain: "Pro gets 3 fit passes a file, not the free 1.",
   exportOfferGain: "Pro gets 3 export versions a file, not the free 1.",
 
   // Tool: errors
@@ -95,7 +95,7 @@ const primary = {
   fitNoEncode: "Already under {limit}, so it was not re-encoded.",
   minOutput: "Smallest size the encoder makes: 160 px wide.",
   errType: "This is not a video file this browser can open. Choose an MP4, MOV, WebM or MKV file.",
-  errSize: "This file is over 4 GB, the free limit. Try a shorter clip or upgrade to Pro for files up to 16 GB.",
+  errSize: "This file is over 500 MB, the free limit. Try a shorter clip, or get Pro for files up to 2 GB.",
   errEncode: "This browser could not encode the video. Try Chrome or Edge for best results.",
   errGeneric: "Something went wrong while compressing. Run it again, or try another browser.",
   errNoOutput: "The run finished without a file. Run it again.",
@@ -121,9 +121,11 @@ const primary = {
   thenPrice: "then {price} a month",
   billedYearly: "Billed {price} a year",
   freeCta: "Compress a video free",
-  proYearlyCta: "Get Pro yearly — $4 a month, billed $48",
-  studioCta: "Get Studio — $12.99/month, 8 versions per file",
-  studioYearlyCta: "Get Studio yearly — $10 a month, billed $120",
+  proYearlyCta: "Get Pro yearly — $2 first month, then $90 a year",
+  studioCta: "Get Studio — $19/month",
+  studioYearlyCta: "Get Studio yearly — $15.83 a month, billed $190",
+  packCta: "Buy the Credit Pack — $6 once",
+  packTerms: "One payment, no subscription: 20 credits at Pro limits, a credit covers one file.",
   paidSoon: "Payments are not open yet. The button shows the price; checkout is not live.",
   cancelNote: "Cancel any time: cancelling stops the next charge. Refund requests are read case by case and answered by email.",
   refundLink: "Refund and cancellation terms",
@@ -153,9 +155,9 @@ const primary = {
 
 /** Paid gains in the contract's numbers. Kept off the string map so a list is not typed as one line. */
 export const PAYWALL_BULLETS = {
-  limit: ["Files up to 16 GB, not 4 GB", "10 files at a time on the free plan", "1 free fit pass a file"],
-  result: ["5 fit passes a file, not 1", "3 export versions a file, not 1", "Files up to 16 GB, not 4 GB"],
-  export: ["3 export versions a file, not 1", "5 fit passes a file, not 1", "Files up to 16 GB, not 4 GB"],
+  limit: ["Files up to 2,000 MB, not 500 MB", "10 files per task, not 1", "Keeps re-compressing until it fits"],
+  result: ["Files up to 2,000 MB, not 500 MB", "10 files per task, not 1", "3 fit passes a file, not 1"],
+  export: ["3 export versions a file, not 1", "Files up to 2,000 MB, not 500 MB", "10 files per task, not 1"],
 } as const;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Video Compressor Pro & Studio Plans",
-  "description": "Pro and Studio plans: bigger files, batch compression and a quality preview. $1 first month for new customers, cancel anytime.",
+  "description": "Pro and Studio plans: bigger files, batch compression and a quality preview. Pro's first month is $1 for new customers, and Pro's first year is $1 on annual billing. Cancel anytime.",
   "h1": "Plans for bigger files and batch jobs",
   "heroText": "Video Compressor's paid plans are for people who compress clips regularly: a higher per-file ceiling, more videos per task, and a result that lands at the size you asked for. Every plan works on your device: the encoding happens locally rather than on a server.",
   "ctas": [
@@ -9,32 +9,28 @@
       "href": "/",
       "primary": true,
       "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "product": "pro"
     },
     {
       "label": "Start Studio",
       "href": "/",
       "primary": false,
       "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "product": "studio"
     },
     {
       "label": "Get Pro yearly",
       "href": "/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "product": "pro-yearly"
     },
     {
       "label": "Get Studio yearly",
       "href": "/",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "product": "studio-yearly"
     },
     {
       "label": "Use the free tool",
@@ -51,11 +47,11 @@
     {
       "id": "plans",
       "title": "Choose a plan",
-      "body": "Prices are what you pay today. Both Pro plans carry a $1 first month for new customers.",
+      "body": "Prices are what you pay today. Both Pro plans carry a $1 first period for new customers.",
       "items": [
         {
           "title": "Pro",
-          "body": "Recommended for everyday clips. **$1** for your first month, then $9/mo (~~$9/mo~~ regular). For new customers only. Includes files up to 2,000 MB, 10 files per task, recalibration to your target size, and a quality preview before you download."
+          "body": "Recommended for everyday clips. **$1** for your first month, then $9/mo. For new customers only. Includes files up to 2,000 MB, 10 files per task, recalibration to your target size, and a quality preview before you download."
         },
         {
           "title": "Studio",
@@ -63,7 +59,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "The same Pro limits on annual billing. **$1** for your first month, then ~~$7.50/mo~~ $90/year — save about 17% against monthly. For new customers only."
+          "body": "The same Pro limits on annual billing. **$1** for your first year, then $90/year — $7.50 a month, save about 17% against monthly. For new customers only."
         },
         {
           "title": "Studio yearly",
@@ -95,34 +91,39 @@
           {
             "cells": [
               "Price",
-              "$1 first month, then $9/mo"
+              "$1 first month, then $9/mo",
+              "$19/mo"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Annual billing",
-              "$1 first month, then $90/year"
+              "$1 first year, then $90/year",
+              "$190/year"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Max file size",
-              "2,000 MB"
+              "2,000 MB",
+              "5,000 MB"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Files per task",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Recalibrates to your target size",
+              "Yes",
               "Yes"
             ],
             "status": "working"
@@ -130,6 +131,7 @@
           {
             "cells": [
               "Quality preview before download",
+              "Yes",
               "Yes"
             ],
             "status": "working"
@@ -141,7 +143,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Payments are processed by Stripe. Verified payment methods below the plans; cancel anytime."
+      "body": "Payments are taken by a hosted payment provider on a verified checkout; this site never sees your card details. Cancel anytime."
     }
   ],
   "faq": [
@@ -163,7 +165,7 @@
     },
     {
       "question": "What payment methods can I use?",
-      "answer": "Card payments are handled by Stripe, so major credit and debit cards work. Your card details go to Stripe, not to this site."
+      "answer": "Card payments are handled by our payment provider, so major credit and debit cards work. Your card details go to the provider, not to this site."
     },
     {
       "question": "Where do the plan limits apply?",
@@ -213,7 +215,7 @@
             "name": "What payment methods can I use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Card payments are handled by Stripe, so major credit and debit cards work. Your card details go to Stripe, not to this site."
+              "text": "Card payments are handled by our payment provider, so major credit and debit cards work. Your card details go to the provider, not to this site."
             }
           },
           {

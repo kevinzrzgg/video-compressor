@@ -1,0 +1,25 @@
+:root{--background:#12151C;--surface:#1D2430;--text:#F1F3F8;--text-quiet:#B9C0CE;--accent:#FFB23F;--on-accent:#22160A;--mint:#6FE0A8;--on-mint:#0B2317;--line:#3A4354;--radius:16px;--radius-control:10px;--tool-ink:#14181F;--tool-surface:#F5F6FA}
+html{background:var(--background);color:var(--text)}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.brand{font-family:'Gabarito',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em}
+a{color:var(--accent)}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-control);min-height:48px;font-family:'Gabarito',sans-serif;font-weight:700}
+button.ss-primary:hover{background:#FFC264}
+button.ss-primary:active{background:#E89B2B}
+button.ss-primary[aria-disabled='true']{background:color-mix(in srgb,var(--accent) 32%,var(--surface));border-color:color-mix(in srgb,var(--accent) 32%,var(--surface));color:var(--text-quiet);cursor:not-allowed}
+.ss-secondary{background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:44px}
+.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.ss-drop{border:2px dashed var(--line);border-radius:var(--radius);transition:border-color .15s,background-color .15s}
+.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.ss-field,.ss-select{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:44px}
+.ss-field:hover,.ss-select:hover{border-color:#5A6377}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ 
+.gauge{position:relative;height:26px;background:color-mix(in srgb,var(--surface) 70%,var(--background));border-radius:6px}
+.gauge .bar{position:absolute;inset:0 auto 0 0;background:var(--text-quiet);border-radius:6px 2px 2px 6px;transition:width .4s ease-out}
+.gauge .target{position:absolute;top:-7px;bottom:-7px;width:5px;background:var(--accent);border-radius:3px}
+.gauge .bar.under{background:var(--mint)}
+.gauge .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--text-quiet);margin-top:7px;font-variant-numeric:tabular-nums}
+.verdict{color:var(--mint);font-weight:700}
+.verdict.over{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

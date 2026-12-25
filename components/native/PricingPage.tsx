@@ -1,185 +1,300 @@
 "use client";
 import { useEffect, useState } from "react";
-import { track } from "@/lib/track";
 import type { NativeRouteProps } from "./registry";
 import { PageShell, Container } from "../site/SiteChrome";
 import { Section } from "../Layout";
 import { RichText, renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { RecentResults } from "../site/RecentResults";
+import { track } from "@/lib/track";
 
-const TIERS = [
-  { id: "free", monthly: null as number | null, yearly: null as number | null, introMonthly: null as number | null, offer: null as string | null, planId: null as string | null },
-  { id: "pro", monthly: 5.99, yearly: 48, introMonthly: 1, offer: "pro-intro", planId: "pro" },
-  { id: "studio", monthly: 12.99, yearly: 120, introMonthly: null, offer: "studio", planId: "studio" },
-];
-const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+type Cta = { label?: string; href?: string; primary?: boolean; action?: string; product?: string };
+type Item = { title?: string; body?: string };
+type Sec = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: Item[];
+  image?: { src: string; alt?: string; credit?: string; sourceUrl?: string; caption?: string };
+  table?: { caption?: string; columns?: string[]; rows?: { cells?: string[] }[]; lastCheckedAt?: string };
+};
+
+/** The checkout each paid tier's control leads to. The click is this link, so the browser leaves at once. */
+function checkoutHref(product?: string): string {
+  switch (product) {
+    case "pro": return "/api/pay/checkout?plan=pro&period=monthly&offer=pro-intro&moment=page";
+    case "pro-yearly": return "/api/pay/checkout?plan=pro&period=yearly&offer=pro-intro&moment=page";
+    case "studio": return "/api/pay/checkout?plan=studio&period=monthly&moment=page";
+    case "studio-yearly": return "/api/pay/checkout?plan=studio&period=yearly&moment=page";
+    case "credit-pack": return "/api/pay/checkout?plan=credit-pack&period=onetime&moment=page";
+    default: return "/pricing/";
+  }
+}
+
+/** Funnel attributes every paid call to action carries. */
+function checkoutAttrs(cta: Cta) {
+  if (cta.action !== "checkout") return {};
+  const product = cta.product ?? "";
+  const offer = product === "pro" || product === "pro-yearly" ? "pro-intro" : product;
+  return {
+    "data-shipsite-checkout": "",
+    "data-product": product,
+    "data-shipsite-cta": "",
+    "data-shipsite-moment": "page",
+    "data-shipsite-offer": offer,
+  };
+}
 
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
-  /* Free-first launch: paid plans are listed as coming soon; checkout is off until the owner connects Stripe. */
-  const t = uiStringsFor("en");
-  const [yearly, setYearly] = useState(false);
-  useEffect(() => { track("price_view", { path: "/pricing/" }); }, []);
-  const plansSection = content.sections?.find((s: any) => s.id === "plans");
-  const comparisonSection = content.sections?.find((s: any) => s.id === "comparison");
-  const other = content.sections?.filter((s: any) => s.id !== "plans" && s.id !== "comparison" && s.id !== "faq") ?? [];
-  const faqSection = content.sections?.find((s: any) => s.id === "faq");
-  const plans: any[] = (plansSection?.items as any[]) ?? [];
+  const t = uiStringsFor(config.language);
+  const c = (content ?? {}) as {
+    h1?: string;
+    heroText?: string;
+    ctas?: Cta[];
+    sections?: Sec[];
+    faq?: { question: string; answer: string }[];
+  };
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+
+  useEffect(() => {
+    track("price_view", { page: route.path });
+  }, [route.path]);
+
+  const sections = c.sections ?? [];
+  const byId = (id: string) => sections.find((s) => s.id === id);
+  const opening = byId("opening");
+  const plans = byId("plans");
+  const comparison = byId("comparison");
+  const trust = byId("trust");
+  const item = (title: string) => (plans?.items ?? []).find((i) => i.title === title);
+  const free = item("Free");
+  const pro = item("Pro");
+  const proYearly = item("Pro yearly");
+  const studio = item("Studio");
+  const studioYearly = item("Studio yearly");
+  const pack = item("Credit Pack");
+
+  const ctas = c.ctas ?? [];
+  const heroCta = (cta: Cta, i: number) => {
+    const className = cta.primary || i === 0 ? "vc-btn vc-btn-primary" : "vc-btn";
+    if (cta.action === "checkout") {
+      return (
+        <a key={cta.label} className={className} href={checkoutHref(cta.product)} {...checkoutAttrs(cta)}>
+          {cta.label}
+        </a>
+      );
+    }
+    return (
+      <a key={cta.label} className={className} href={cta.href ?? "/"}>
+        {cta.label}
+      </a>
+    );
+  };
+
+  const billed = (which: "monthly" | "yearly") => which === billing;
 
   return (
     <PageShell config={config} route={route}>
       <Container>
-        <section className="ss-lines vc-page-head vc-pricing-head">
+        <section className="ss-lines vc-page-head">
           <Container>
-            <h1>{content.h1}</h1>
-            <p className="vc-lede">{renderCopy(content.heroText)}</p>
+            <h1>{c.h1 ?? route.title}</h1>
+            {c.heroText ? <p className="vc-lede">{renderCopy(c.heroText)}</p> : null}
+            <div className="vc-guide-ctas">{ctas.map((cta, i) => heroCta(cta, i))}</div>
           </Container>
         </section>
       </Container>
 
-      <Container>
-        <Section id="plans" title={plansSection?.title} className="vc-pricing-plans">
-          <div className="vc-billing-toggle" role="group" aria-label={t.billMonthly + " / " + t.billYearly}>
-            <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{t.billMonthly}</button>
-            <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>{t.billYearly}</button>
-          </div>
-          <p className="vc-lede">{plansSection?.body}</p>
-          <div className="vc-plan-grid">
-            {TIERS.map((tier) => {
-              const name = tier.id === "pro" ? (yearly ? "Pro, billed yearly" : "Pro") : tier.id === "studio" ? (yearly ? "Studio, billed yearly" : "Studio") : "Free";
-              const plan = plans.find((p: any) => p.title === name);
-              if (!plan) return null;
-              const paid = tier.monthly !== null;
-              const big = paid ? (yearly ? tier.yearly! / 12 : tier.introMonthly ?? tier.monthly!) : 0;
-              const cta = !paid ? null : tier.id === "studio"
-                ? (yearly ? t.studioYearlyCta : t.studioCta)
-                : (yearly ? t.proYearlyCta : t.proCta);
-              return (
-                <article key={plan.id} className={"vc-plan" + (tier.id === "pro" ? " is-featured" : "")} data-shipsite-plan-option={paid ? tier.id : undefined}>
-                  {tier.id === "pro" ? <p className="vc-plan-flag">{t.mostPopular}</p> : null}
-                  <h2>{plan.title}</h2>
-                  <p className="vc-plan-price">
-                    <strong>{paid ? money(big) : t.free}</strong>
-                    {paid ? <span>{t.perMonth}</span> : null}
-                  </p>
-                  {paid && !yearly && tier.introMonthly ? (
-                    <p className="vc-plan-terms"><s>{money(tier.monthly!)}</s> · {t.thenPrice.replace("{price}", money(tier.monthly!))}</p>
-                  ) : null}
-                  {paid && yearly ? (
-                    <p className="vc-plan-terms">{t.billedYearly.replace("{price}", money(tier.yearly!))}</p>
-                  ) : null}
-                  <p className="vc-plan-body">{renderCopy(plan.body)}</p>
-                  <ul className="vc-plan-items">
-                    {(plan.items as string[])?.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
-                  {paid && cta ? (
-                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined} onClick={() => track("upgrade_click", { plan: tier.planId ?? tier.id, period: yearly ? "yearly" : "monthly" })}>{cta}</span>
-                  ) : (
-                    <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-          <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
-          <RecentResults />
+      {opening ? (
+        <Section id={opening.id} title={opening.title} lead={renderCopy(opening.body)}>
+          {null}
         </Section>
-      </Container>
+      ) : null}
 
-      <Container>
-        <Section id="comparison" title={comparisonSection?.title} className="vc-pricing-compare">
-          {comparisonSection?.body ? <p className="vc-lede">{comparisonSection.body}</p> : null}
-          {comparisonSection?.table ? (
-            <div className="vc-table-wrap">
-              <table className="vc-table">
-                {comparisonSection.table.caption ? <caption>{comparisonSection.table.caption}</caption> : null}
-                <thead>
-                  <tr>
-                    <th scope="col">{comparisonSection.table.columns?.[0] ?? ""}</th>
-                    {(comparisonSection.table.columns ?? []).slice(1).map((c: string) => (
-                      <th scope="col" key={c}>{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {(comparisonSection.table.rows ?? []).map((r: any) => (
-                    <tr key={r.cells?.[0] ?? r}>
-                      <th scope="row">{r.cells?.[0]}</th>
-                      {(r.cells ?? []).slice(1).map((c: string, j: number) => (
-                        <td key={j}>{c}</td>
-                      ))}
-                    </tr>
+      {plans ? (
+        <Section id={plans.id} title={plans.title} lead={renderCopy(plans.body)}>
+          <div className="vc-billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" aria-pressed={billed("monthly")} onClick={() => setBilling("monthly")}>
+              {t.billMonthly}
+            </button>
+            <button type="button" aria-pressed={billed("yearly")} onClick={() => setBilling("yearly")}>
+              {t.billYearly}
+            </button>
+          </div>
+
+          <div className="vc-plan-grid vc-plan-grid-4">
+            <article className="vc-plan">
+              <h2>Free</h2>
+              <p className="vc-plan-price">
+                <strong>$0</strong>
+                <span>{t.free}</span>
+              </p>
+              <p className="vc-plan-body">{free ? <RichText text={free.body ?? ""} /> : null}</p>
+              <a className="vc-btn" href="/">
+                {t.freeCta}
+              </a>
+            </article>
+
+            <article className="vc-plan is-featured">
+              <p className="vc-plan-flag">{t.mostPopular}</p>
+              <h2>Pro</h2>
+              <div className="vc-plan-set" hidden={!billed("monthly")}>
+                <p className="vc-plan-price">
+                  <strong>$2</strong>
+                  <span>/mo for your first month</span>
+                </p>
+                <p className="vc-plan-terms">
+                  <s>$9</s> then $9/mo
+                </p>
+                <p className="vc-plan-body">{pro ? <RichText text={pro.body ?? ""} /> : null}</p>
+                <a
+                  className="vc-btn vc-btn-primary"
+                  href={checkoutHref("pro")}
+                  {...checkoutAttrs({ action: "checkout", product: "pro" })}
+                >
+                  {t.proCta}
+                </a>
+              </div>
+              <div className="vc-plan-set" hidden={!billed("yearly")}>
+                <p className="vc-plan-price">
+                  <strong>$7.50</strong>
+                  <span>/mo, billed yearly</span>
+                </p>
+                <p className="vc-plan-terms">$2 first month, then $90 a year · {t.save.replace("{pct}", "17")}</p>
+                <p className="vc-plan-body">{proYearly ? <RichText text={proYearly.body ?? ""} /> : null}</p>
+                <a
+                  className="vc-btn vc-btn-primary"
+                  href={checkoutHref("pro-yearly")}
+                  {...checkoutAttrs({ action: "checkout", product: "pro-yearly" })}
+                >
+                  {t.proYearlyCta}
+                </a>
+              </div>
+            </article>
+
+            <article className="vc-plan">
+              <h2>Studio</h2>
+              <div className="vc-plan-set" hidden={!billed("monthly")}>
+                <p className="vc-plan-price">
+                  <strong>$19</strong>
+                  <span>{t.perMonth}</span>
+                </p>
+                <p className="vc-plan-body">{studio ? <RichText text={studio.body ?? ""} /> : null}</p>
+                <a
+                  className="vc-btn"
+                  href={checkoutHref("studio")}
+                  {...checkoutAttrs({ action: "checkout", product: "studio" })}
+                >
+                  {t.studioCta}
+                </a>
+              </div>
+              <div className="vc-plan-set" hidden={!billed("yearly")}>
+                <p className="vc-plan-price">
+                  <strong>$15.83</strong>
+                  <span>/mo, billed yearly</span>
+                </p>
+                <p className="vc-plan-terms">
+                  {t.billedYearly.replace("{price}", "$190")} · {t.save.replace("{pct}", "17")}
+                </p>
+                <p className="vc-plan-body">{studioYearly ? <RichText text={studioYearly.body ?? ""} /> : null}</p>
+                <a
+                  className="vc-btn"
+                  href={checkoutHref("studio-yearly")}
+                  {...checkoutAttrs({ action: "checkout", product: "studio-yearly" })}
+                >
+                  {t.studioYearlyCta}
+                </a>
+              </div>
+            </article>
+
+            <article className="vc-plan">
+              <h2>Credit Pack</h2>
+              <p className="vc-plan-price">
+                <strong>$6</strong>
+                <span>once</span>
+              </p>
+              <p className="vc-plan-terms">{t.packTerms}</p>
+              <p className="vc-plan-body">{pack ? <RichText text={pack.body ?? ""} /> : null}</p>
+              <a
+                className="vc-btn"
+                href={checkoutHref("credit-pack")}
+                {...checkoutAttrs({ action: "checkout", product: "credit-pack" })}
+              >
+                {t.packCta}
+              </a>
+            </article>
+          </div>
+
+          <p className="vc-fine">
+            {t.plansNote} {t.cancelNote} <a href="/refund/">{t.refundLink}</a>
+          </p>
+        </Section>
+      ) : null}
+
+      {comparison?.table ? (
+        <Section id={comparison.id} title={comparison.title} lead={renderCopy(comparison.body)}>
+          <div className="tbl-wrap">
+            <table className="tbl">
+              {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="vc-visually-hidden">Plan</span>
+                  </th>
+                  {(comparison.table.columns ?? []).map((col) => (
+                    <th key={col} scope="col">
+                      {col}
+                    </th>
                   ))}
-                </tbody>
-                {comparisonSection.table.columns?.[0] === "Pro" ? null : null}
-              </table>
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                {(comparison.table.rows ?? []).map((r, i) => {
+                  const cells = r.cells ?? [];
+                  return (
+                    <tr key={i}>
+                      {cells.map((cell, j) =>
+                        j === 0 ? (
+                          <th key={j} scope="row">
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={j}>{cell}</td>
+                        ),
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {comparison.table.lastCheckedAt ? (
+            <p className="vc-fine">
+              <time dateTime={comparison.table.lastCheckedAt}>{t.lastUpdated.replace("{date}", comparison.table.lastCheckedAt)}</time>
+            </p>
           ) : null}
         </Section>
-      </Container>
+      ) : null}
 
-      <Container>
-        {other.map((s: any) => (
-          <Section key={s.id} id={s.id} title={s.title} className="vc-legal-section">
-            {s.body ? <p className="vc-lede">{s.body}</p> : null}
-            {s.items ? (
-              <ul className="vc-legal-list">
-                {s.items.map((it: any, i: number) => (
-                  <li key={i}>{typeof it === "string" ? it : <RichText text={it.text ?? it.body ?? ""} />}</li>
-                ))}
-              </ul>
-            ) : null}
-            {s.steps ? (
-              <ol className="vc-legal-list">
-                {s.steps.map((it: any, i: number) => (
-                  <li key={i}>{typeof it === "string" ? it : <RichText text={it.text ?? it.body ?? ""} />}</li>
-                ))}
-              </ol>
-            ) : null}
-          </Section>
-        ))}
-      </Container>
+      {trust ? (
+        <Section id={trust.id} title={trust.title} lead={renderCopy(trust.body)}>
+          {null}
+        </Section>
+      ) : null}
 
-      <Container>
-        <Section id="faq" title={faqSection?.title} className="vc-legal-section">
-          {faqSection?.body ? <p className="vc-lede">{faqSection.body}</p> : null}
-          {faqSection?.table ? (
-            <div className="vc-table-wrap">
-              <table className="vc-table">
-                {faqSection.table.caption ? <caption>{faqSection.table.caption}</caption> : null}
-                <thead>
-                  <tr>
-                    <th scope="col">{faqSection.table.columns?.[0] ?? ""}</th>
-                    {(faqSection.table.columns ?? []).slice(1).map((c: string) => (
-                      <th scope="col" key={c}>{c}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {(faqSection.table.rows ?? []).map((r: any) => (
-                    <tr key={r.cells?.[0] ?? String(r)}>
-                      <th scope="row">{r.cells?.[0]}</th>
-                      {(r.cells ?? []).slice(1).map((c: string, j: number) => (
-                        <td key={j}>{c}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
+      {(c.faq ?? []).length > 0 ? (
+        <Section id="faq" title={t.faqTitle}>
           <div className="qa">
-            {(content.faq as { question: string; answer: string }[])?.map((f) => (
-              <details key={f.question}>
-                <summary>{f.question}</summary>
-                <p><RichText text={f.answer} /></p>
+            {(c.faq ?? []).map((q) => (
+              <details key={q.question}>
+                <summary>{q.question}</summary>
+                <p>
+                  <RichText text={q.answer} />
+                </p>
               </details>
             ))}
           </div>
         </Section>
-      </Container>
+      ) : null}
     </PageShell>
   );
 }

@@ -25,7 +25,7 @@
         },
         {
           "title": "Billing status",
-          "body": "Payments run through Stripe. We see the payment result and the plan on your account, never your card details."
+          "body": "Payments run through our payment provider. We see the payment result and the plan on your account, never your card details."
         }
       ]
     },

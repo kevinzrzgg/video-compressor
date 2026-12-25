@@ -27,7 +27,7 @@ const PRESETS: Record<string, number | null> = { "25": 25, "10": 10, custom: nul
 
 /** The contract's entry offer. Checkout is not open yet, so the button states the price and does not charge. */
 function proOffer(t: UiStrings): PaywallOffer {
-  return { id: "pro-intro", tierId: "pro", button: t.proCta, terms: t.proTerms, href: "/pricing/" };
+  return { id: "pro-intro", tierId: "pro", button: t.proCta, terms: t.proTerms, href: "/api/pay/checkout?plan=pro&period=monthly&offer=pro-intro&moment=result" };
 }
 
 export function fmtBytes(n: number) {
@@ -320,7 +320,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
                         title={t.limitTitle}
                         freeLabel={t.limitFree}
                         paidLabel={t.limitPaid}
-                        limit={{ free: 4, paid: 16, unit: "gigabyte" }}
+                        limit={{ free: 500, paid: 2000, unit: "megabyte" }}
                         paidGain={t.limitGain}
                         workaround={t.limitFreePath}
                         offer={proOffer(t)}

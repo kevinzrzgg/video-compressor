@@ -1,25 +1,25 @@
 {
-  "title": "Refund Policy – Video Compressor",
-  "description": "How to ask for a refund on a Video Compressor subscription: write through the contact form with your account email and the charge date, and refunds are returned through Stripe to your original payment method.",
+  "title": "Refund Policy — Video Compressor",
+  "description": "Refund Policy for Video Compressor: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "",
+  "heroText": "This page states the refund policy for Video Compressor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "how-to-request",
-      "title": "How to ask for a refund",
-      "body": "Write to us through the form on the [contact page](/contact/) with the email on your account and the date of the charge in question. If the subscription did not work for you, say what went wrong — a file the tool could not handle, or a charge you did not expect — so we can fix it or return the payment. Each request is answered individually."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "what-happens",
-      "title": "What happens next",
-      "body": "Approved refunds are processed through Stripe and returned to the card or payment method the charge was made on; your bank may take a few days to show it. Cancelling a subscription stops future charges and takes effect at the end of the period you have already paid for. Prices and what each plan includes are on the [pricing page](/pricing/); this page covers only how money is returned."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://videocompressortool.com/refund/"
+    "dateModified": "2026-12-25"
   }
 }
