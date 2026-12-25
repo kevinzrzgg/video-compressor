@@ -271,7 +271,7 @@ main .vc-lede{color:var(--text-muted)}
 
 /* legal */
 .vc-legal{display:grid;gap:40px;padding-block:0 48px}
-@media(min-width:1000px){.vc-legal{grid-template-columns:15rem minmax(0,1fr)}}
+@media(min-width:1000px){.vc-legal:has(.vc-legal-rail){grid-template-columns:15rem minmax(0,1fr)}}
 .vc-legal-rail{position:sticky;top:96px;align-self:start;font-size:15px}
 .vc-legal-rail ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .vc-legal-rail a{display:block;padding:6px 0 4px;text-decoration:none;color:var(--text-muted)}
