@@ -256,6 +256,17 @@
       "navLabel": "How to compress",
       "lastModified": "2026-12-24",
       "canonical": "/how-to-compress-a-video/"
+    },
+    {
+      "path": "/ai-dance-video/",
+      "contentKey": "ai-dance-video",
+      "role": "guide",
+      "title": "AI Dance Video – Compress Yours to Fit Any Platform",
+      "description": "Made an AI dance video and the export is too big to send or post? Shrink it to a target size in your browser, no upload or sign-in, and get an MP4 that fits.",
+      "index": true,
+      "navLabel": "AI dance video",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-dance-video/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "How to compress",
       "href": "/how-to-compress-a-video/"
+    },
+    {
+      "label": "AI dance video",
+      "href": "/ai-dance-video/"
     },
     {
       "label": "About",

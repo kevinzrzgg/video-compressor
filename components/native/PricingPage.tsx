@@ -9,9 +9,12 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { RecentResults } from "../site/RecentResults";
 
 const TIERS = [
-  { id: "free", monthly: null as number | null, yearly: null as number | null, introMonthly: null as number | null, offer: null as string | null, planId: null as string | null },
-  { id: "pro", monthly: 5.99, yearly: 48, introMonthly: 1, offer: "pro-intro", planId: "pro" },
-  { id: "studio", monthly: 12.99, yearly: 120, introMonthly: null, offer: "studio", planId: "studio" },
+  { id: "free", monthly: null as number | null, yearly: null as number | null, once: null as number | null, introMonthly: null as number | null, offer: null as string | null, planId: null as string | null },
+  { id: "pro", monthly: 5.99, yearly: 48, once: null as number | null, introMonthly: 2, offer: "pro-intro", planId: "pro" },
+  { id: "studio", monthly: 12.99, yearly: 120, once: null as number | null, introMonthly: null, offer: "studio", planId: "studio" },
+  // Owner decision (2026-12-25): a one-time credit pack alongside the subscriptions —
+  // no monthly/yearly terms of its own, so both toggle states show the same card.
+  { id: "credit-pack", monthly: null as number | null, yearly: null as number | null, once: 9.99, introMonthly: null, offer: "credit-pack", planId: "credit-pack" },
 ];
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 
@@ -46,26 +49,28 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           <p className="vc-lede">{plansSection?.body}</p>
           <div className="vc-plan-grid">
             {TIERS.map((tier) => {
-              const name = tier.id === "pro" ? (yearly ? "Pro, billed yearly" : "Pro") : tier.id === "studio" ? (yearly ? "Studio, billed yearly" : "Studio") : "Free";
+              const name = tier.id === "pro" ? (yearly ? "Pro, billed yearly" : "Pro") : tier.id === "studio" ? (yearly ? "Studio, billed yearly" : "Studio") : tier.id === "credit-pack" ? "Credit Pack" : "Free";
               const plan = plans.find((p: any) => p.title === name);
               if (!plan) return null;
-              const paid = tier.monthly !== null;
-              const big = paid ? (yearly ? tier.yearly! / 12 : tier.introMonthly ?? tier.monthly!) : 0;
-              const cta = !paid ? null : tier.id === "studio"
-                ? (yearly ? t.studioYearlyCta : t.studioCta)
-                : (yearly ? t.proYearlyCta : t.proCta);
+              const paid = tier.monthly !== null || tier.once !== null;
+              const subscription = tier.monthly !== null;
+              const big = subscription ? (yearly ? tier.yearly! / 12 : tier.introMonthly ?? tier.monthly!) : tier.once!;
+              const cta = !paid ? null : subscription
+                ? (tier.id === "studio" ? (yearly ? t.studioYearlyCta : t.studioCta) : (yearly ? t.proYearlyCta : t.proCta))
+                : t.creditPackCta;
               return (
                 <article key={plan.id} className={"vc-plan" + (tier.id === "pro" ? " is-featured" : "")} data-shipsite-plan-option={paid ? tier.id : undefined}>
                   {tier.id === "pro" ? <p className="vc-plan-flag">{t.mostPopular}</p> : null}
                   <h2>{plan.title}</h2>
                   <p className="vc-plan-price">
                     <strong>{paid ? money(big) : t.free}</strong>
-                    {paid ? <span>{t.perMonth}</span> : null}
+                    {subscription ? <span>{t.perMonth}</span> : null}
+                    {tier.once !== null ? <span>{t.creditPackOnce}</span> : null}
                   </p>
-                  {paid && !yearly && tier.introMonthly ? (
+                  {paid && subscription && !yearly && tier.introMonthly ? (
                     <p className="vc-plan-terms"><s>{money(tier.monthly!)}</s> · {t.thenPrice.replace("{price}", money(tier.monthly!))}</p>
                   ) : null}
-                  {paid && yearly ? (
+                  {paid && subscription && yearly ? (
                     <p className="vc-plan-terms">{t.billedYearly.replace("{price}", money(tier.yearly!))}</p>
                   ) : null}
                   <p className="vc-plan-body">{renderCopy(plan.body)}</p>

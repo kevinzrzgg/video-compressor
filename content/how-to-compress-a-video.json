@@ -85,7 +85,7 @@
     {
       "id": "next-steps",
       "title": "Ready to compress, or aiming at a specific limit?",
-      "body": "The [compressor on the homepage](/) is set up and waiting — drop in a file and follow the four steps above. If you already know the limit you're fighting, go straight to the page for it: [compressing a video for email](/compress-video-for-email/) covers attachment limits, and [compressing to 20 MB](/compress-video-to-20mb/) is the safe round target for nearly any chat app or mail provider."
+      "body": "The [compressor on the homepage](/) is set up and waiting — drop in a file and follow the four steps above. If you already know the limit you're fighting, go straight to the page for it: [compressing a video for email](/compress-video-for-email/) covers attachment limits, and [compressing to 20 MB](/compress-video-to-20mb/) is the safe round target for nearly any chat app or mail provider. And if the clip you're shrinking came out of an AI video generator, [compressing an AI dance video](/ai-dance-video/) walks through the same job with the targets the big platforms expect."
     }
   ],
   "faq": [

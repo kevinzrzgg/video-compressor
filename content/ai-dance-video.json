@@ -1,0 +1,105 @@
+{
+  "title": "AI Dance Video – Compress Yours to Fit Any Platform",
+  "description": "Made an AI dance video and the export is too big to send or post? Shrink it to a target size in your browser, no upload or sign-in, and get an MP4 that fits.",
+  "h1": "Compress Your AI Dance Video to Fit Any Platform",
+  "heroText": "Your AI dance video generator made the clip — now the export is too large to post or send. The compressor on the home page shrinks it to a target size you choose, entirely in your browser. No upload, no sign-in, and the tool only tells you it worked when the file is genuinely under your target.",
+  "ctas": [
+    {
+      "label": "Compress your dance video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full walkthrough",
+      "href": "/how-to-compress-a-video/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-this-is-for",
+      "title": "You made the video — now it won't go anywhere",
+      "body": "This page is for a specific moment: you typed a prompt into an AI dance video generator, watched it render something fun, hit export — and then the platform or chat app rejected the file as too large. You don't need editing advice or generator tips. You need the file you already have to be smaller, right now, without installing software or handing the clip to some uploader. That is exactly what the rest of this page walks you through, ending with the compressor itself."
+    },
+    {
+      "id": "why-exports-get-big",
+      "title": "Why a 15-second dance clip can weigh more than a movie trailer",
+      "body": "A video file's size comes down to one relationship: average bitrate × running time. Bitrate is how much data each second of video gets, and AI video generators render at very high bitrates to keep every frame sharp — they have no reason to economize, because the export is meant for editing, not for sending. Multiply a heavy bitrate by even a short running time and the file blows past upload caps that are often a few dozen megabytes. Motion makes it worse: a dance video is nearly constant movement, which is the most expensive kind of footage to encode. So a clip shorter than a TV ad can easily be heavier than the platform you want to post it to accepts. Nothing is wrong with your video — it simply was never built to fit an upload limit."
+    },
+    {
+      "id": "runs-in-your-browser",
+      "title": "The fix runs on your own device",
+      "body": "The compressor on this site works entirely in your browser. Your dance video is never uploaded — the encoding happens on your own device, so the file stays where it is from start to finish, and there is no sign-in standing between you and the result. That matters for two reasons beyond privacy: an AI dance clip is personal enough that you may not want it on a stranger's server, and skipping the upload skips the slowest step entirely. You open the page, open the file, and the work begins immediately."
+    },
+    {
+      "id": "steps",
+      "title": "Four steps to a file that fits",
+      "body": "Compressing an AI dance export works the same way as compressing any video — the steps below are the whole process.",
+      "items": [
+        {
+          "title": "1. Open the file",
+          "body": "Pick your exported clip. The tool reads its size and duration before anything runs, so you can see exactly how far over your limit you are."
+        },
+        {
+          "title": "2. Name a target size — or pick a preset",
+          "body": "Type the size you need in MB, or choose a platform preset if your destination has a known cap. Aim at or below the lowest limit you must clear, not at the limit itself."
+        },
+        {
+          "title": "3. Let the browser encode it",
+          "body": "Compression runs with real progress shown as it goes — no fake bar that jumps to the end. Heavy-motion footage takes a little longer to encode than a static scene, so give it a moment."
+        },
+        {
+          "title": "4. Check the verdict and download",
+          "body": "When encoding finishes, the tool checks the finished file against your target and tells you plainly whether it is under. Then you download the MP4 and send or post it."
+        }
+      ]
+    },
+    {
+      "id": "if-it-misses",
+      "title": "If the first run lands just over the target",
+      "body": "Compression output size is an estimate, and occasionally a first run finishes a little above the number you asked for. On the free run, the tool does not leave you to guess: it automatically compresses the video once more, working toward your target. And the success message means what it says — the result only claims to be under your target when the finished file genuinely is. You are not asked to trust an estimate; you are shown a checked outcome."
+    },
+    {
+      "id": "worked-example",
+      "title": "A run from input to checked output",
+      "body": "Here is how a run looks in practice, using the site's own sample clip compressed with a 20 MB target — the same flow your dance export goes through.",
+      "items": [
+        {
+          "title": "The input",
+          "body": "A sample clip weighing 86.4 MB — too large to attach or post anywhere with a typical cap. The tool reads the size before starting, so the oversize is visible from the first screen."
+        },
+        {
+          "title": "The target and settings",
+          "body": "Target: 20 MB. The tool lowered the resolution from 1080p to 720p, brought the video bitrate down to about 1.6 Mbps, and set audio at 96 kbps — the levers it adjusts to fit a target."
+        },
+        {
+          "title": "The checked result",
+          "body": "Output: 19.7 MB — verified under the 20 MB target before the success message appeared. The MP4 downloads and is ready to send or post immediately."
+        }
+      ]
+    },
+    {
+      "id": "where-youre-sending-it",
+      "title": "Match the target to where the clip is going",
+      "body": "The right target size depends on the destination. If your dance video is headed out as an email attachment, the [email attachment guide](/compress-video-for-email/) covers provider and recipient limits in detail. If you need a deliberately small file that will clear almost any cap, the [20 MB page](/compress-video-to-20mb/) explains what a target that small means for a clip's picture. And for the general method behind all of this — including the desktop route — the [full walkthrough of compressing a video](/how-to-compress-a-video/) takes it step by step."
+    },
+    {
+      "id": "honest-scope",
+      "title": "What this page does not do",
+      "body": "Stated plainly: this site does not generate AI dance videos. There is no prompt box, no rendering, no avatar. What it does is take the video your generator already produced and make it small enough to actually send — which, if you are reading this, is the part that is currently broken."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my generator's export format work as an input?",
+      "answer": "Common export formats work as source files as long as your browser can decode them. The file you download at the end is always an MP4, which every major platform and chat app can play."
+    },
+    {
+      "question": "The motion looks softer after compression. Is that avoidable?",
+      "answer": "Movement is the most expensive thing to encode, so fast dance motion is where compression shows first — usually as slight softening during the quickest moves. Picking the highest target your destination allows keeps more of it; if the result still bothers you, trim the clip to the section you actually want to share and compress that."
+    },
+    {
+      "question": "Is there a watermark on the compressed file?",
+      "answer": "No. The output is your video, compressed — nothing is added to it."
+    }
+  ]
+}

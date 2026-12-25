@@ -1,8 +1,8 @@
 {
-  "title": "Video Compressor Pricing – Free, Pro and Studio Plans",
-  "description": "Video Compressor pricing: Free for one clip now, Pro to land under your limit first time, Studio to make every version of one video. First month of Pro $1.",
+  "title": "Video Compressor Pricing – Free, Pro, Studio and Credit Pack",
+  "description": "Video Compressor pricing: Free for one clip now, Pro to land under your limit first time, Studio to make every version of one video, or a one-time Credit Pack. First month of Pro $2.",
   "h1": "Video Compressor pricing",
-  "heroText": "The free tool is for anyone with one clip to shrink right now. Pro is for people who send videos every week and need each one under its limit without retrying. Studio is for anyone who posts the same video to several places and wants every version from one run.",
+  "heroText": "The free tool is for anyone with one clip to shrink right now. Pro is for people who send videos every week and need each one under its limit without retrying. Studio is for anyone who posts the same video to several places and wants every version from one run. And the Credit Pack is a one-time purchase with no subscription.",
   "ctas": [
     {
       "label": "Start free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month. Checkout is not open yet.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month, and the Credit Pack is a one-time $9.99 with no subscription. Checkout is not open yet.",
       "items": [
         {
           "title": "Free",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month as a new customer, then $5.99 a month. It lands under your limit instead of stopping one attempt short, and opens larger files."
+          "body": "$2 for your first month as a new customer, then $5.99 a month. It lands under your limit instead of stopping one attempt short, and opens larger files."
         },
         {
           "title": "Pro, billed yearly",
@@ -35,6 +35,10 @@
         {
           "title": "Studio, billed yearly",
           "body": "$10 a month, save 23% against paying monthly. Billed $120 a year."
+        },
+        {
+          "title": "Credit Pack",
+          "body": "$9.99 once. 50 compressions at the Pro limits — files up to 16 GB, up to 5 attempts to reach your target per file and 3 export versions per file. The pack never expires."
         }
       ]
     },
@@ -169,6 +173,10 @@
       "answer": "Checkout takes the usual cards together with Apple Pay and Google Pay through a hosted payment page. The card details go to the payment provider, never to this site, and checkout shows any tax before you confirm."
     },
     {
+      "question": "What is the Credit Pack?",
+      "answer": "A one-time $9.99 purchase with no subscription: 50 compressions at the Pro limits — files up to 16 GB, up to 5 attempts to reach your target per file and 3 export versions per file. The pack never expires, so what's left of it stays until you've used all 50."
+    },
+    {
       "question": "Which target should I pick for a video I want to email?",
       "answer": "Pick Email attachment (25 MB): it sits under the usual Gmail and Outlook limit and leaves room for your message. The [guide to compressing a video for email](/compress-video-for-email/) lists the limits of the common providers and the steps."
     }
@@ -179,8 +187,8 @@
       {
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
-        "name": "Video Compressor Pricing – Free, Pro and Studio Plans",
-        "description": "Video Compressor pricing: Free for one clip now, Pro to land under your limit first time, Studio to make every version of one video. First month of Pro $1.",
+        "name": "Video Compressor Pricing – Free, Pro, Studio and Credit Pack",
+        "description": "Video Compressor pricing: Free for one clip now, Pro to land under your limit first time, Studio to make every version of one video, or a one-time Credit Pack. First month of Pro $2.",
         "publisher": {
           "@id": "https://site.example/#site"
         }
@@ -195,6 +203,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The monthly Pro plan renews at $5.99 a month from the second month on. The first-month price is for new customers on the monthly plan only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Credit Pack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A one-time $9.99 purchase with no subscription: 50 compressions at the Pro limits — files up to 16 GB, up to 5 attempts to reach your target per file and 3 export versions per file. The pack never expires."
             }
           },
           {

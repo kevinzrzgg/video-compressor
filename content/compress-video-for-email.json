@@ -66,7 +66,7 @@
     {
       "id": "when-its-far-too-big",
       "title": "When one email still can't carry it",
-      "body": "A very long recording may not compress to any email limit at a quality you'd accept. In that case a share link beats an attachment, or trim the clip first and send the part that matters. The [full walkthrough of compressing a video](/how-to-compress-a-video/) covers each step in more depth, including the desktop Handbrake route."
+      "body": "A very long recording may not compress to any email limit at a quality you'd accept. In that case a share link beats an attachment, or trim the clip first and send the part that matters. The [full walkthrough of compressing a video](/how-to-compress-a-video/) covers each step in more depth, including the desktop Handbrake route. If the clip you're trying to send came out of an AI video generator, [compressing an AI dance video](/ai-dance-video/) covers its export sizes and the target each platform expects."
     }
   ],
   "faq": [

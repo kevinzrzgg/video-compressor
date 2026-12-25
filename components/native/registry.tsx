@@ -34,6 +34,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   // sticky rail + RichText sections + step cards): same design family as
   // /compress-video-for-email/, content only.
   "/how-to-compress-a-video/": EmailGuidePage,
+  // /ai-dance-video/ shares the guide-page composition (head + sticky rail +
+  // RichText sections + step cards): same design family as
+  // /compress-video-for-email/, content only.
+  "/ai-dance-video/": EmailGuidePage,
   "/about/": EmailGuidePage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
