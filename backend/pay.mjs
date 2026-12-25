@@ -13,10 +13,10 @@ async function stripe(env, path, params) {
   return { status: response.status, body: await response.json().catch(() => ({})) };
 }
 
-// The entry offer: Pro monthly's first month at $1, one billing period, first purchase only.
+// The entry offer: Pro monthly first month at $2, $5.99 - $2 = $3.99 off, one billing period, first purchase only.
 async function introCoupon(env) {
   if (!env.STRIPE_INTRO_COUPON) {
-    const coupon = await stripe(env, "coupons", { duration: "repeating", duration_in_months: "1", amount_off: "499", currency: "usd", name: "First month $1", "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "" });
+    const coupon = await stripe(env, "coupons", { duration: "repeating", duration_in_months: "1", amount_off: "399", currency: "usd", name: "First month $2", "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "" });
     if (!coupon.body.id) return null;
     const promo = await stripe(env, "promotion_codes", { coupon: coupon.body.id, max_redemptions: "1", "restrictions[first_time_transaction]": "true" });
     return promo.body.code ?? null;
@@ -60,7 +60,7 @@ export async function payCheckout(request, env) {
   params["metadata][shipsite_period]"] = period;
   params["client_reference_id"] = user.id;
   const paidBefore = await env.DB.prepare("SELECT id FROM shipsite_orders WHERE user_id = ? AND status IN ('paid','canceled') LIMIT 1").bind(user.id).first();
-  if (tier === "pro" && period === "monthly" && url.searchParams.get("intro") === "1usd_first_month" && !paidBefore) {
+  if (tier === "pro" && period === "monthly" && url.searchParams.get("intro") === "2usd_first_month" && !paidBefore) {
     const code = await introCoupon(env);
     if (code) params["discounts[0][promotion_code]"] = code;
   }

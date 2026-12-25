@@ -40,6 +40,10 @@
           "body": "Checkout is handled by Stripe. The site receives confirmation of the plan and its status, never your card details."
         },
         {
+          "title": "Sharing with processors",
+          "body": "The site does not sell or share your data. It uses a payment processor (Stripe) to take payments and a Google sign-in service to confirm your email; each receives only what is needed for that task. Anonymous job summaries may be sent to the site's analytics provider."
+        },
+        {
           "title": "Messages you send",
           "body": "What you type into the [contact form](/contact/) is kept in the site's own storage so it can be read and answered."
         },

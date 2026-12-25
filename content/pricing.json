@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month, and the Credit Pack is a one-time $9.99 with no subscription. Checkout is not open yet.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month, and the Credit Pack is a one-time $9.99 with no subscription.",
       "items": [
         {
           "title": "Free",
@@ -138,7 +138,7 @@
           {
             "cells": [
               "Cancelling",
-              "Any time from the billing portal once checkout opens; the plan runs to the end of the period you paid for"
+              "Any time from the billing portal linked on the pricing page and in your account; the plan runs to the end of the period you paid for"
             ]
           },
           {
@@ -158,7 +158,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel at any time: the billing portal link sits on the pricing page once checkout opens, and the [refunds and cancellation page](/refund/) explains how the paid period ends."
+      "answer": "Cancel at any time from the billing portal linked on the pricing page and in your account; the [refunds and cancellation page](/refund/) explains how the paid period ends."
     },
     {
       "question": "How does yearly billing work?",
