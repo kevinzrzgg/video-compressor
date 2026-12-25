@@ -419,8 +419,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-        {siteStyles ? <style data-shipsite-sheet="site" dangerouslySetInnerHTML={{ __html: siteStyles }} /> : null}
+        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
+        {siteStyles ? <style data-shipsite-sheet="site">{siteStyles}</style> : null}
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
