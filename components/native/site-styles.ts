@@ -121,7 +121,7 @@ main .ss-section .is-featured h2,main .ss-section .vc-contact-side h2{color:#fff
 
 /* tool. ToolFrame is the kit frame the measurement watcher reads; the work grid is the card. */
 .ss-tool:has(>.vc-work){display:block;width:100%;max-width:none;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
-.vc-work{--text-on-field-quiet:var(--text-muted);background:var(--card);color:var(--ink);border-radius:var(--radius);padding:clamp(${sp(3)},3vw,${sp(5)});display:grid;gap:${sp(4)}}
+.vc-work{--text-on-field-quiet:var(--text-muted);background:var(--card);color:var(--ink);border-radius:var(--radius);padding:clamp(${sp(3)},3vw,${sp(5)});display:grid;gap:${sp(4)};position:relative}
 @media(min-width:1000px){.vc-work{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .vc-col{display:flex;flex-direction:column;gap:${sp(2)};min-width:0}
 .vc-col-file{background:var(--surface-alt);border-radius:var(--radius-control);padding:${sp(3)}}
@@ -194,9 +194,8 @@ main .ss-band .vc-work :is(h2,h3){color:var(--ink)}
 .vc-more summary:hover{color:var(--accent)}
 .vc-contact-side section+section{margin-top:${sp(3)}}
 .vc-fail-text{color:#8A1C14}
-.vc-file-input{font:700 15px/1.2 var(--font-display);color:var(--pine-2);max-width:100%;margin-top:${sp(2)}}
-.vc-file-input::file-selector-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 ${sp(3)};margin:0 ${sp(2)} 0 0;border-radius:var(--radius-control);border:2px solid var(--pine-2);background:#fff;color:var(--ink);font:700 17px/1.2 var(--font-display);cursor:pointer}
-.vc-file-input::file-selector-button:hover{border-color:var(--accent);background:var(--surface-alt)}
+/* Keep the real file input usable (not display:none) but off-screen, so the browser's localized "Choose file / No file chosen" never shows. The English button calls fileInput.click(). */
+.vc-file-input{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .vc-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vc-working{display:flex;align-items:center;gap:${sp(1.5)}}
 .vc-bar-before>span{min-width:2px}
