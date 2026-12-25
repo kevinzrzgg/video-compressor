@@ -9,18 +9,15 @@
     "/images/measured-results-timeline.jpg",
     "/images/pricing-desk.jpg",
     "/images/vision-manifest.json",
-    "/images/entities/bitrate-8mb-30s.svg",
-    "/images/entities/bitrate-10mb-60s.svg",
-    "/images/entities/bitrate-25mb-60s.svg",
-    "/images/entities/bitrate-25mb-180s.svg",
-    "/images/entities/bitrate-50mb-90s.svg",
-    "/images/entities/bitrate-100mb-300s.svg",
-    "/images/entities/limit-max-file.svg",
-    "/images/entities/limit-batch.svg",
-    "/images/entities/limit-fit-passes.svg",
-    "/images/entities/limit-export-targets.svg",
-    "/images/entities/feature-preview.svg",
-    "/images/entities/feature-signin.svg"
+    "/images/entities/measured-screen-recording-10mb.svg",
+    "/images/entities/measured-portrait-15mb.svg",
+    "/images/entities/measured-motion-25mb.svg",
+    "/images/entities/price.svg",
+    "/images/entities/annual-billing.svg",
+    "/images/entities/max-file-size.svg",
+    "/images/entities/files-per-task.svg",
+    "/images/entities/recalibrates-to-your-target-size.svg",
+    "/images/entities/quality-preview-before-download.svg"
   ],
   "missing": []
 }

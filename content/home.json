@@ -1,16 +1,16 @@
 {
-  "title": "Video Compressor – Compress a Video Online, No Upload",
-  "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
-  "h1": "Video Compressor: compress a video online, no upload",
-  "heroText": "Shrink a video to the size you need without sending it anywhere. Video Compressor runs in your browser, is free with no sign-in and takes files up to 4 GB. Give it a target size in MB or the limit of the place you are sending to, and it hands back an MP4 that says plainly whether it came out under that limit.",
+  "title": "Free Video Compressor – Shrink Any Video in Your Browser",
+  "description": "Compress video in your browser with this free video compressor. No upload, no sign-up: pick a target file size and download a file under it.",
+  "h1": "Video Compressor",
+  "heroText": "Drop in a video, pick a target file size, and download a smaller file — without the video ever leaving your device. This browser tool compresses MP4, MOV, WebM and more right on your machine, no upload and no sign-up, and it tells you before you finish whether the result is under your limit. New to the job? The [guide to compressing a video](/how-to-compress-a-video/) walks through the settings step by step.",
   "ctas": [
     {
-      "label": "Compress my video",
+      "label": "Compress a video now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See the paid plans",
+      "label": "See what Pro adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,170 +19,221 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four moves take a clip from too big to ready to send.",
+      "body": "Four steps, and nothing is sent anywhere: the encoding runs inside your browser on your own device.",
       "steps": [
         {
-          "title": "Pick your file",
-          "body": "Open an MP4, MOV or WebM from your computer, or drop it straight onto the page. A short phone clip and a long screen recording follow the same path."
+          "title": "Choose your file",
+          "body": "Pick a video from your device — MP4, MOV, WebM, MKV or AVI. Free use takes one file per task, up to 500 MB."
         },
         {
-          "title": "Name the size you need",
-          "body": "Type a target file size in MB, such as 8, 10 or 25, or choose a ready limit for where the clip is going. The target is fixed before anything is compressed, so the work aims at your number rather than a guess."
+          "title": "Set the target file size",
+          "body": "Enter a limit like 20 MB, or use a preset for Discord or email. The tool works out a video bitrate from your clip's length, plus an audio bitrate, so the finished file lands under the number."
         },
         {
-          "title": "Let your computer encode it",
-          "body": "The browser's built-in WebCodecs encoder rewrites picture and sound on your own machine. A short clip takes seconds; a long one keeps the tab busy for a while, and the page shows how far it has got."
+          "title": "Compress",
+          "body": "Your browser re-encodes the video at that bitrate. There is no upload step, so the speed depends on your device, not a queue."
         },
         {
-          "title": "Check the result and download",
-          "body": "The finished file is measured, and the result says whether it sits under your target. If it does, download the new MP4. If it misses, the free run gets one more attempt, while a [Pro plan](/pricing/) keeps correcting until it fits."
+          "title": "Download, verified",
+          "body": "The finished file is measured against your target before you download it, and the result shows the real size. If it is over the limit, you know — no oversized file is handed over as a success."
         }
       ]
     },
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What the tool opens, what it gives back, and where the free run stops. To see what a target size means for a clip, the [20 MB guide](/compress-video-to-20mb/) works the bitrate sum out for common targets.",
-      "table": {
-        "caption": "Formats and limits at a glance",
-        "columns": ["", "What it means for your clip"],
-        "rows": [
-          ["Output format", "MP4 — plays on phones, computers and messaging apps without extra software"],
-          ["Largest file, free run", "One video up to 4 GB"],
-          ["Browser", "A recent desktop browser such as Chrome or Edge; a phone browser is not supported"],
-          ["Email attachment limit", "Gmail stops at 25 MB for a message with an attachment; aim a little below it"]
-        ]
-      },
+      "body": "What the tool reads and where the free tier ends.",
       "items": [
         {
-          "title": "What you get back",
-          "body": "Whatever goes in, the file you download is an MP4, the format phones, computers and messaging apps all play without help."
+          "title": "Formats",
+          "body": "MP4, MOV, WebM, MKV and AVI in, MP4 out with your original frame size unless you change it. The source frame rate is kept."
         },
         {
-          "title": "Size of one file",
-          "body": "A free run takes one video up to 4 GB. The [pricing page](/pricing/) lists the larger files a paid plan opens."
+          "title": "Free tier",
+          "body": "One file per task, up to 500 MB, presets and under-target verification included. No watermark, and downloads never ask for an account."
         },
         {
-          "title": "Which browser",
-          "body": "It is built for a recent desktop browser such as Chrome or Edge. A phone browser is not supported."
-        },
-        {
-          "title": "Email attachment limit",
-          "body": "Gmail, for example, stops at 25 MB for a message with an attachment ([Google](https://support.google.com/mail/answer/6584)). Aim a little below the limit, because the mail service adds its own encoding on top of the file."
+          "title": "Bigger files and batches",
+          "body": "Pro raises the limit to 2 GB and takes 10 files per task; Studio takes 5 GB and 50. The details sit on the [plans page](/pricing/)."
         }
       ]
     },
     {
       "id": "measured-results",
-      "title": "Reading a target size",
-      "body": "A file's size comes from one sum: its average bitrate multiplied by its running time. The rows below are worked from that sum for the whole file, sound included, so you can see why a long clip at a small target ends up softer.",
-      "table": {
-        "caption": "Bitrate a clip has to fit into",
-        "columns": ["Target size", "Clip length", "Average bitrate"],
-        "rows": [
-          { "cells": ["8 MB", "30 seconds", "2,133 kbps"] },
-          { "cells": ["10 MB", "60 seconds", "1,333 kbps"] },
-          { "cells": ["25 MB", "60 seconds", "3,333 kbps"] },
-          { "cells": ["25 MB", "3 minutes", "1,111 kbps"] },
-          { "cells": ["50 MB", "90 seconds", "4,444 kbps"] },
-          { "cells": ["100 MB", "5 minutes", "2,667 kbps"] }
-        ]
-      },
+      "title": "Measured results",
+      "body": "Browser compression meeting a target file size is not a promise — it is measurable. A reference browser-based compressor published three test cases with the numbers, checked afterwards with ffprobe; they are reproduced here with the source linked.",
       "items": [
         {
-          "title": "Why a size target beats a quality number",
-          "body": "A quality setting such as CRF decides how sharp the picture stays and lets the file size fall where it does ([HandBrake documentation](https://handbrake.fr/docs/en/latest/workflow/adjust-quality.html)). A target in MB is the only setting that answers the question you came with."
+          "title": "What this tells you",
+          "body": "Even a hostile case — constant motion, fine detail — landed under the target. This tool verifies your own file the same way: the download shows the real size against your limit."
+        }
+      ],
+      "table": {
+        "caption": "Three published compression cases, measured after encoding",
+        "columns": [
+          "Case",
+          "Source",
+          "Target",
+          "Downloaded",
+          "Reduction"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Screen recording, 720p, 24s",
+              "10.70 MB",
+              "10 MB",
+              "5.61 MB",
+              "48% smaller"
+            ],
+            "status": "working",
+            "recordKey": "measured-screen-recording-10mb",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://videocompress.dev/"
+          },
+          {
+            "cells": [
+              "Portrait phone-style clip, 24s",
+              "49.96 MB",
+              "15 MB",
+              "14.51 MB",
+              "71% smaller"
+            ],
+            "status": "working",
+            "recordKey": "measured-portrait-15mb",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://videocompress.dev/"
+          },
+          {
+            "cells": [
+              "Constant-motion 1080p, 45s",
+              "105.97 MB",
+              "25 MB",
+              "24.16 MB",
+              "77% smaller"
+            ],
+            "status": "working",
+            "recordKey": "measured-motion-25mb",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://videocompress.dev/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "choose-target-size",
+      "title": "What size do you need?",
+      "body": "Match the target file size to where the video is going.",
+      "items": [
+        {
+          "title": "Discord",
+          "body": "A free Discord account caps uploads at 10 MB (500 MB with Nitro), so [compress a video to 20 MB](/compress-video-to-20mb/) with the preset that fits it."
         },
         {
-          "title": "Resolution",
-          "body": "When the bitrate in a row is too thin for the clip's resolution, the picture turns blocky before it turns soft. A lower resolution often looks cleaner at the same size."
+          "title": "Email",
+          "body": "Most mail providers cap attachments near 25 MB; the [email compression preset](/compress-video-for-email/) is set for that."
+        },
+        {
+          "title": "Discord, in more depth",
+          "body": "The [video compressor for Discord](/video-compressor-for-discord/) page explains Nitro limits and how the preset changes at 4K and long clips."
         }
       ]
     },
     {
-      "id": "start",
-      "title": "Ready to shrink your clip?",
-      "body": "Drop your video on the tool at the top of this page."
+      "id": "closing",
+      "title": "Ready when you are",
+      "body": "The tool is at the top of this page — pick your file and set your target."
     }
   ],
   "faq": [
     {
+      "question": "Do I need an account to compress a video?",
+      "answer": "No. Free use runs without a sign-up: choose a file, set the target file size, download. An account only matters if you buy a plan, because paid limits are checked against it."
+    },
+    {
       "question": "Can I compress several videos at once?",
-      "answer": "Yes. Add up to 10 files and they run one after another. Longer batches are part of the paid plans."
+      "answer": "The free tier takes one file per task. A paid plan adds a batch queue — 10 files per task on Pro, 50 on Studio — so a week of clips clears in one sitting. See the plans page for the numbers."
     },
     {
-      "question": "Does compressing a video make the quality worse?",
-      "answer": "It lowers detail to the level the size allows. A clip with little motion still looks clean at a small size; fast movement and fine texture show it first. The paid plans include a short quality preview so you can judge the result before the full run."
+      "question": "How long does compression take?",
+      "answer": "It depends on your device and the clip's length, since the encoding happens locally rather than on a server. Short clips often finish in seconds; a long 1080p video takes longer, and there is no upload wait at either end."
     },
     {
-      "question": "Why did my file come out larger than the target?",
-      "answer": "A single pass estimates the bitrate in advance and can land slightly over on hard footage with constant movement. Try a higher target or trim the clip. Pro runs up to five attempts per file and reports success only once the measured file is under the limit."
+      "question": "Why did my file come out smaller than the target?",
+      "answer": "The tool aims under the number rather than exactly at it, so on easy-to-compress footage it may use less of the size budget. That is headroom, not a problem: your file is still below the limit you set."
     },
     {
-      "question": "Is my video kept anywhere?",
-      "answer": "No. It is read from your computer, processed in the tab and gone when you close the page, so there is no copy to delete later. What the site keeps about accounts is described in the [privacy policy](/privacy/)."
-    },
-    {
-      "question": "Something looks wrong. Who do I tell?",
-      "answer": "Write through the form on the [contact page](/contact/). Include the original file size, the clip length, the target you set and the size you got back; that is enough to reproduce the run."
-    },
-    {
-      "question": "Can I get my money back if I pay?",
-      "answer": "That depends on when you ask. The [refunds and cancellation page](/refund/) states who qualifies and how long the money takes to arrive."
+      "question": "What does the paid plan change?",
+      "answer": "Pro and Studio raise the file limit (2 GB and 5 GB), add batch queues and keep re-compressing until the file is under your target, with a quality preview before download. Pro starts at $1 for your first month. Full details are on the plans page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "@id": "https://site.example/",
-        "name": "Video Compressor: compress a video online, no upload",
-        "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
-        "publisher": {
-          "@id": "https://site.example/#site"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#site",
-        "name": "Video Compressor"
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#tool",
         "name": "Video Compressor",
+        "url": "https://videocompressortool.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any desktop",
-        "url": "https://site.example/",
-        "description": "A browser tool that shrinks a video to a target file size without uploading it.",
+        "operatingSystem": "Any (runs in the browser)",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@id": "https://site.example/#site"
+          "priceCurrency": "USD",
+          "description": "Free tier: single file per task, up to 500 MB, no sign-up."
         }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to compress a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free use runs without a sign-up: choose a file, set the target file size, download. An account only matters if you buy a plan."
+            }
+          },
           {
             "@type": "Question",
             "name": "Can I compress several videos at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Add up to 10 files and they run one after another. Longer batches are part of the paid plans."
+              "text": "The free tier takes one file per task. A paid plan adds a batch queue — 10 files per task on Pro, 50 on Studio."
             }
           },
           {
             "@type": "Question",
-            "name": "Why did my file come out larger than the target?",
+            "name": "How long does compression take?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A single pass estimates the bitrate in advance and can land slightly over on hard footage with constant movement. Try a higher target or trim the clip. Pro runs up to five attempts per file and reports success only once the measured file is under the limit."
+              "text": "It depends on your device and the clip's length, since the encoding happens locally. Short clips often finish in seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my file come out smaller than the target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool aims under the number rather than exactly at it, so on easy-to-compress footage it may use less of the size budget. Your file is still below the limit you set."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the paid plan change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro and Studio raise the file limit (2 GB and 5 GB), add batch queues and keep re-compressing until the file is under your target, with a quality preview before download."
             }
           }
         ]

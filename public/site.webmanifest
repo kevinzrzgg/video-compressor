@@ -1,11 +1,11 @@
 {
   "name": "Video Compressor",
   "short_name": "Video Compressor",
-  "description": "Compress a video in your browser to a target size or platform limit. No upload, no sign-up, no watermark. See the new size and download when it is under your limit.",
+  "description": "Shipsite generated site for Video Compressor",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0b3d36",
-  "theme_color": "#0b3d36",
+  "background_color": "#12151c",
+  "theme_color": "#12151c",
   "icons": [
     {
       "src": "/favicon.svg",

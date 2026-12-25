@@ -1,50 +1,25 @@
 {
-  "title": "Refunds and Cancellation | Video Compressor",
-  "description": "How to cancel a Video Compressor Pro or Studio plan, when the cancellation takes effect, and how refund requests are handled, including the first-month introductory price.",
-  "h1": "Video Compressor refunds and cancellation",
-  "heroText": "A paid plan can be cancelled at any time. Cancelling stops the next charge and does not remove the plan you have already paid for. Refund requests are read case by case and answered by email.",
-  "ctas": [
-    {
-      "label": "Ask for a refund or cancel",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy – Video Compressor",
+  "description": "How to ask for a refund on a Video Compressor subscription: write through the contact form with your account email and the charge date, and refunds are returned through Stripe to your original payment method.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "Write through the [contact form](/contact/) with the email on the account. The plan then stays active until the end of the period you paid for and is not renewed. If you are weighing up whether the plan is worth keeping, the [about page](/about/) sums up what the tool does and how it works."
+      "id": "how-to-request",
+      "title": "How to ask for a refund",
+      "body": "Write to us through the form on the [contact page](/contact/) with the email on your account and the date of the charge in question. If the subscription did not work for you, say what went wrong — a file the tool could not handle, or a charge you did not expect — so we can fix it or return the payment. Each request is answered individually."
     },
     {
-      "id": "what-you-are-charged",
-      "title": "What you are charged",
-      "body": "New Pro customers pay $1 for the first month, then $5.99 a month. Pro can also be paid $48 a year instead. Studio is $12.99 a month or $120 a year. These amounts are the same ones shown on the [pricing page](/pricing/)."
-    },
-    {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "If a charge was made in error, or a paid feature did not work for you, say so through the contact form within a reasonable time of the charge.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "The email on the account, the date and amount of the charge, and what went wrong."
-        },
-        {
-          "title": "How it is decided",
-          "body": "Each request is looked at on its own facts and answered by email. Where a refund is given it goes back to the original payment method."
-        },
-        {
-          "title": "Your statutory rights",
-          "body": "Rights to a refund given by the law of your country are not affected by anything on this page. Usage rules are in the [terms](/terms/)."
-        }
-      ]
+      "id": "what-happens",
+      "title": "What happens next",
+      "body": "Approved refunds are processed through Stripe and returned to the card or payment method the charge was made on; your bank may take a few days to show it. Cancelling a subscription stops future charges and takes effect at the end of the period you have already paid for. Prices and what each plan includes are on the [pricing page](/pricing/); this page covers only how money is returned."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and Cancellation | Video Compressor",
-    "url": "https://site.example/refund/"
+    "name": "Refund Policy",
+    "url": "https://videocompressortool.com/refund/"
   }
 }
