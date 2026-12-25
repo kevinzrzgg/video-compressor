@@ -22,9 +22,9 @@ type Sec = {
 function checkoutHref(product?: string): string {
   switch (product) {
     case "pro": return "/api/pay/checkout?plan=pro&period=monthly&offer=pro-intro&moment=page";
-    case "pro-yearly": return "/api/pay/checkout?plan=pro&period=yearly&offer=pro-intro&moment=page";
+    case "pro-annual": return "/api/pay/checkout?plan=pro-annual&period=yearly&offer=pro-intro&moment=page";
     case "studio": return "/api/pay/checkout?plan=studio&period=monthly&moment=page";
-    case "studio-yearly": return "/api/pay/checkout?plan=studio&period=yearly&moment=page";
+    case "studio-annual": return "/api/pay/checkout?plan=studio-annual&period=yearly&moment=page";
     default: return "/pricing/";
   }
 }
@@ -33,7 +33,7 @@ function checkoutHref(product?: string): string {
 function checkoutAttrs(cta: Cta) {
   if (cta.action !== "checkout") return {};
   const product = cta.product ?? "";
-  const offer = product === "pro" || product === "pro-yearly" ? "pro-intro" : product;
+  const offer = product === "pro" || product === "pro-annual" ? "pro-intro" : product;
   return {
     "data-shipsite-checkout": "",
     "data-product": product,
@@ -140,7 +140,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   <strong>$9</strong>
                   <span>{t.perMonth}</span>
                 </p>
-                <p className="vc-plan-terms">$1 first month for new customers, then $9/mo</p>
+                <p className="vc-plan-terms">$2 first month for new customers, then $9/mo</p>
                 <p className="vc-plan-body">{pro ? <RichText text={pro.body ?? ""} /> : null}</p>
                 <a
                   className="vc-btn vc-btn-primary"
@@ -155,12 +155,12 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   <strong>$90</strong>
                   <span>{t.perYear}</span>
                 </p>
-                <p className="vc-plan-terms">$1 first year for new customers, then $90/year · {t.save.replace("{pct}", "17")}</p>
+                <p className="vc-plan-terms">{t.billedYearly.replace("{price}", "$90")}</p>
                 <p className="vc-plan-body">{proYearly ? <RichText text={proYearly.body ?? ""} /> : null}</p>
                 <a
                   className="vc-btn vc-btn-primary"
-                  href={checkoutHref("pro-yearly")}
-                  {...checkoutAttrs({ action: "checkout", product: "pro-yearly" })}
+                  href={checkoutHref("pro-annual")}
+                  {...checkoutAttrs({ action: "checkout", product: "pro-annual" })}
                 >
                   {t.proYearlyCta}
                 </a>
@@ -192,8 +192,8 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                 <p className="vc-plan-body">{studioYearly ? <RichText text={studioYearly.body ?? ""} /> : null}</p>
                 <a
                   className="vc-btn vc-btn-secondary"
-                  href={checkoutHref("studio-yearly")}
-                  {...checkoutAttrs({ action: "checkout", product: "studio-yearly" })}
+                  href={checkoutHref("studio-annual")}
+                  {...checkoutAttrs({ action: "checkout", product: "studio-annual" })}
                 >
                   {t.studioYearlyCta}
                 </a>
@@ -255,7 +255,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
 
       {trust ? (
         <Section id={trust.id} title={trust.title} lead={renderCopy(trust.body)}>
-          {null}
+          <p className="vc-fine">
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription in the billing portal</a>
+          </p>
         </Section>
       ) : null}
 

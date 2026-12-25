@@ -81,10 +81,14 @@ export async function payCheckout(request, env) {
   if (!env.DB) return browser ? redirect(origin + backWith(back, "error"), 303) : json({ error: "db_unavailable" }, 503);
   if (rateLimited(`chk:${user.id}`, 10)) return browser ? redirect(origin + backWith(back, "slow_down"), 303) : json({ error: "rate_limited" }, 429);
 
-  const tier = String(url.searchParams.get("plan") ?? "");
+  // The yearly call to action names the tier's annual form (pro-annual, studio-annual); it buys the same tier, yearly.
+  const tierParam = String(url.searchParams.get("plan") ?? "");
+  const annual = tierParam.endsWith("-annual");
+  const tier = annual ? tierParam.slice(0, -"-annual".length) : tierParam;
   if (!PLANS[tier] || tier === "free") return json({ error: "unknown_plan" }, 400);
   let period = String(url.searchParams.get("period") ?? "") || (tier === "credit-pack" ? "onetime" : "monthly");
   if (tier === "credit-pack") period = "onetime";
+  if (annual) period = "yearly";
   if (!["monthly", "yearly", "onetime"].includes(period)) return json({ error: "unknown_period" }, 400);
   const productId = productFor(env, tier, period);
   if (!productId) {
@@ -330,6 +334,7 @@ export async function payPlan(request, env) {
     credits_left: credits?.remaining ?? 0,
     intro_eligible: tier !== "pro" ? undefined : !paidBefore,
     limits: PLANS[tier],
+    plans: PLANS,
   });
 }
 

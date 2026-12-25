@@ -2,7 +2,7 @@
   "title": "Terms of Service – Video Compressor",
   "description": "The terms for using Video Compressor: acceptable use, subscriptions, cancellation and refunds.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the use of videocompressortool.com: what the service does, what you may use it for, and how paid plans are billed.",
+  "heroText": "These terms cover the use of compressvideotool.com: what the service does, what you may use it for, and how paid plans are billed.",
   "ctas": [],
   "sections": [
     {
@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions",
-      "body": "Paid plans renew automatically at the regular price for the same billing period until cancelled. You can cancel any time from your account settings; cancellation takes effect at the end of the period you paid for, and nothing is charged after it."
+      "body": "Paid plans renew automatically at the regular price for the same billing period until cancelled. You can cancel any time in the billing portal, opened from the pricing page or your account area; cancellation takes effect at the end of the period you paid for, and nothing is charged after it."
     },
     {
       "id": "refunds",
