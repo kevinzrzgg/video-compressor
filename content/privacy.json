@@ -37,11 +37,11 @@
         },
         {
           "title": "Payment status",
-          "body": "Checkout is handled by Stripe. The site receives confirmation of the plan and its status, never your card details."
+          "body": "Paid checkout is not currently available. If payments become available, this policy will identify the payment processor and explain what information it receives."
         },
         {
           "title": "Sharing with processors",
-          "body": "The site does not sell or share your data. It uses a payment processor (Stripe) to take payments and a Google sign-in service to confirm your email; each receives only what is needed for that task. Anonymous job summaries may be sent to the site's analytics provider."
+          "body": "The site is hosted on Cloudflare, which processes requests to deliver and operate the service. Contact messages are stored using Cloudflare's database service. The site's own aggregate usage counts are stored there too. Video files processed in your browser are not sent to Cloudflare. Paid checkout and sign-in are not currently available."
         },
         {
           "title": "Messages you send",

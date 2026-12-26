@@ -7,7 +7,8 @@ import { Section } from "../Layout";
 import { RichText, renderCopy } from "../site/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type Sec = { id: string; title: string; body?: string; items?: string[] };
+type LegalItem = string | { title: string; body: string };
+type Sec = { id: string; title: string; body?: string; items?: LegalItem[] };
 
 export default function LegalPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -43,9 +44,9 @@ export default function LegalPage({ content, config, route }: NativeRouteProps) 
                 {s.body ? <RichText text={s.body} /> : null}
                 {s.items ? (
                   <ul className="vc-legal-list">
-                    {s.items.map((it) => (
-                      <li key={it}>
-                        <RichText text={it} />
+                    {s.items.map((it, index) => (
+                      <li key={index}>
+                        {typeof it === "string" ? <RichText text={it} /> : <><strong>{it.title}</strong>{" "}<RichText text={it.body} /></>}
                       </li>
                     ))}
                   </ul>
