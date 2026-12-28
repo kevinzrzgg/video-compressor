@@ -3,6 +3,7 @@
   "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
   "h1": "Video Compressor: compress a video online, no upload",
   "heroText": "Shrink a video to the size you need without sending it anywhere. Video Compressor runs in your browser, is free with no sign-in and takes files up to 4 GB. Give it a target size in MB or the limit of the place you are sending to, and it hands back an MP4 that says plainly whether it came out under that limit.",
+  "heroHint": "Sending it to Discord? This video compressor for Discord presets the 20 MB cap a free account accepts, and nothing uploads.",
   "ctas": [
     {
       "label": "Compress my video",
@@ -96,6 +97,78 @@
         {
           "title": "Resolution",
           "body": "When the bitrate in a row is too thin for the clip's resolution, the picture turns blocky before it turns soft. A lower resolution often looks cleaner at the same size."
+        }
+      ]
+    },
+    {
+      "id": "discord-cap",
+      "title": "Discord file cap, cited",
+      "body": "Discord caps every file upload by plan, and the cap most visitors face is 20 MB. The figures below come from Discord's own [File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ) and its [Nitro page](https://discord.com/nitro).",
+      "table": {
+        "caption": "Discord's per-file upload cap, by plan",
+        "columns": ["Discord plan", "Upload cap per file"],
+        "rows": [
+          { "cells": ["Free", "20 MB"] },
+          { "cells": ["Nitro Basic", "50 MB"] },
+          { "cells": ["Nitro", "1 GB"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "What the cap means for your file",
+          "body": "A video that weighs 20.4 MB is refused exactly like one that weighs 400 MB, so landing under the cap is the whole game. Compressing to it keeps the upload free — no Nitro subscription needed."
+        }
+      ]
+    },
+    {
+      "id": "discord-preset",
+      "title": "Pick the Discord preset",
+      "body": "The tool at the top of this page ships a Discord preset alongside its email and GitHub ones. Pick it and the target size is set to 20 MB for you.",
+      "items": [
+        {
+          "title": "Set the target once",
+          "body": "Pick the [Discord preset](#compress) and the target size locks to 20 MB — the cap a free Discord account accepts."
+        },
+        {
+          "title": "Compress video for Discord in three moves",
+          "body": "Pick the preset, drop your MP4, MOV or WebM in, and download the result. Everything runs in your browser, so the original never leaves your device."
+        },
+        {
+          "title": "Send it and move on",
+          "body": "The finished MP4 is measured against the 20 MB target, not estimated, so you know it will pass before you attach it. Mailing the file instead? The [25 MB email limit](/compress-video-for-email/) is the next ceiling up, and the [20 MB guide](/compress-video-to-20mb/) explains the target in depth."
+        }
+      ]
+    },
+    {
+      "id": "discord-example",
+      "title": "A checked size example",
+      "body": "Real outputs from this tool, compressed against the 20 MB target the Discord preset sets, and every row finished under it — the same checked examples the [20 MB page](/compress-video-to-20mb/) shows.",
+      "table": {
+        "caption": "Measured results against the 20 MB Discord cap",
+        "columns": ["Sample clip", "Compressed to", "Settings used"],
+        "rows": [
+          { "cells": ["86.4 MB, 1080p", "19.7 MB", "720p, video 1.6 Mbps, audio 96 kbps"] },
+          { "cells": ["148.9 MB, 1080p, longer recording", "19.4 MB", "480p, video 0.9 Mbps"] },
+          { "cells": ["24.3 MB, 720p", "12.1 MB", "720p, video 1.2 Mbps"] }
+        ]
+      }
+    },
+    {
+      "id": "discord-still-misses",
+      "title": "If the file still misses",
+      "body": "When a first pass lands over the target, the tool re-compresses with tighter settings automatically, and it tells you honestly when it cannot get there — no fake success.",
+      "items": [
+        {
+          "title": "Trim the clip",
+          "body": "Size scales with running time, so cutting a few seconds moves the number more than any setting change."
+        },
+        {
+          "title": "Drop the audio",
+          "body": "Tick **Remove audio** in the tool's options: it roughly halves the size for clips whose sound you do not need."
+        },
+        {
+          "title": "Check the ceiling you are actually facing",
+          "body": "Discord's cap covers file uploads; images and embedded media under 10 MB pass on a free account ([Discord's File Attachments FAQ](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)). If you are emailing the video instead, aim at the [25 MB attachment limit](/compress-video-for-email/)."
         }
       ]
     },

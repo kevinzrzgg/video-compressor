@@ -29,6 +29,7 @@ const primary = {
   removeFile: "Remove",
   presetLabel: "Where is it going",
   presetCustom: "A size you choose",
+  presetDiscord: "Discord upload (20 MB)",
   presetEmail: "Email attachment (25 MB)",
   presetGitHub: "GitHub release (10 MB)",
   targetLabel: "Target size in MB",

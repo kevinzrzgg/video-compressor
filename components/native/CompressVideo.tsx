@@ -23,7 +23,7 @@ type Row = {
 };
 type Props = { strings: UiStrings; /** Target in MB the page is about (e.g. 20 on /compress-video-to-20mb/); opens the tool already set to it. */ initialTargetMb?: number };
 
-const PRESETS: Record<string, number | null> = { "25": 25, "10": 10, custom: null };
+const PRESETS: Record<string, number | null> = { "20": 20, "25": 25, "10": 10, custom: null };
 
 /** The contract's entry offer. Checkout is not open yet, so the button states the price and does not charge. */
 function proOffer(t: UiStrings): PaywallOffer {
@@ -71,8 +71,8 @@ function outName(row: Row, format: SourceFormat) {
 export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
   const idp = useId();
   const [rows, setRows] = useState<Row[]>([]);
-  const [preset, setPreset] = useState(initialTargetMb ? "custom" : "25");
-  const [target, setTarget] = useState(initialTargetMb ?? 25);
+  const [preset, setPreset] = useState(initialTargetMb ? "custom" : "20");
+  const [target, setTarget] = useState(initialTargetMb ?? 20);
   const [format, setFormat] = useState<SourceFormat>("mp4");
   const [dropAudio, setDropAudio] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -350,6 +350,7 @@ export default function CompressVideo({ strings: t, initialTargetMb }: Props) {
             <label htmlFor={`${idp}-preset`}>{t.presetLabel}</label>
             <div className="vc-select-wrap">
               <select id={`${idp}-preset`} className="vc-select" data-tool-input="preset" name="preset" value={preset} onChange={(e) => { const v = e.target.value; setPreset(v); if (PRESETS[v]) setTarget(PRESETS[v] as number); }}>
+                <option value="20">{t.presetDiscord}</option>
                 <option value="25">{t.presetEmail}</option>
                 <option value="10">{t.presetGitHub}</option>
                 <option value="custom">{t.presetCustom}</option>
