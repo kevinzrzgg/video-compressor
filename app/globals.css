@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Titles break between phrases and reading text gets an even last line, so no
+   heading or paragraph ends on a dangling word or two (shared rule for every page). */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    design system here (the :root values, the base styles, anything else).
    The platform ships no values and no base styles. The block below only
