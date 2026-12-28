@@ -1,0 +1,90 @@
+{
+  "title": "Compress an AI Fashion Model Video for Platform Limits",
+  "description": "Turn an AI fashion model clip that is too big into an MP4 under your platform's limit. Export, check the size, compress in your browser, verify and download.",
+  "h1": "Compress an AI Fashion Model Video to Fit Platform Limits",
+  "heroText": "Your AI fashion model clip looks right in the generator — then the platform rejects it for being too big. The compressor on the home page takes that over-limit export and brings it under a target you choose, entirely in your browser: no upload, no sign-in, no watermark, and the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Compress an AI fashion model video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full walkthrough",
+      "href": "/how-to-compress-a-video/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What counts as an AI fashion model video",
+      "body": "An AI fashion model video is a short clip produced by an AI fashion or virtual try-on tool: a digital model wearing a garment, turning or walking so a shopper can see how the fabric hangs and moves. Shops and creators use these clips on product pages, in social feeds and in messaging apps instead of booking a studio shoot.\n\nAlmost every one of these tools exports an MP4, and the export is usually bigger than you expect. The generator renders at a high resolution and a generous bitrate because that is what keeps fabric looking convincing — so a clip that lasts seconds can arrive carrying more data than the platform you want to post it on will accept. That is a sizing problem, not a quality problem. The file already looks right; it simply holds more data than the upload limit allows, and the fix is to slim the data without visibly changing the garment."
+    },
+    {
+      "id": "platform-limits",
+      "title": "Find your platform's upload limit",
+      "body": "Every platform sets its own ceiling on uploaded video files, and the ceiling differs between a product page, a social feed and a messaging app — and between platforms. Rather than trusting a figure from a blog post or a forum thread, open the platform's own help centre or creator documentation and read the current limit for the exact placement you are uploading to.\n\nOnce you have the number from the source, aim a little below it rather than exactly at it. Platforms measure file size their own way, and a file that sits right on the line is the one that gets rejected. A target a step under the documented limit gives you room, and it is what you will set in the compressor."
+    },
+    {
+      "id": "steps",
+      "title": "Compress the clip in five steps",
+      "body": "The whole run happens in the tool on the home page, in your browser. Nothing uploads, and you do not need to install anything.",
+      "items": [
+        {
+          "title": "1. Export the clip from your AI tool",
+          "body": "Use the tool's MP4 export if it offers one, and pick its highest-quality setting. Compressing works from whatever the source gives you, so a clean, well-rendered export is the best starting point."
+        },
+        {
+          "title": "2. Check the file size",
+          "body": "Before doing anything, look at what you actually have: your file manager shows the export's size, and that is the number you are measuring against the platform's limit."
+        },
+        {
+          "title": "3. Open the compressor and set your target",
+          "body": "Open the tool and choose a target size just below the limit you found in the platform's documentation. The tool reads your clip's size and duration first, so you can see how far over the target you are starting."
+        },
+        {
+          "title": "4. Compress",
+          "body": "Compression runs in your browser, and the progress you see reflects the real encoding as it happens. For a short fashion clip this is usually quick; on a phone it takes longer than on a desktop."
+        },
+        {
+          "title": "5. Download and upload",
+          "body": "When the run finishes and the result passes the size check described below, download the file and upload it to the platform as you normally would."
+        }
+      ]
+    },
+    {
+      "id": "a-run",
+      "title": "A run, from export to checked file",
+      "body": "Here is what a full pass through the tool looks like, using its own output. Your try-on tool hands you an MP4, and your file manager shows it is over the platform's limit. You open the compressor and set the target a step below that limit; the tool reads the clip and shows its size and duration next to the target you picked. You start the compression, and the progress bar tracks real encoding rather than an animation. When it ends, the tool measures the finished file against your target and reports that the result sits under it. You download that file and the platform accepts the upload.\n\nOn the way, the tool adjusts bitrate and resolution together to land on the target. What those adjustments cost the picture — and why a fashion clip needs a slightly different judgement than, say, a talking-head video — is the next section."
+    },
+    {
+      "id": "garment-detail",
+      "title": "What compression does to fabric and garment detail",
+      "body": "Fashion clips are detail-heavy in a way most footage is not. The camera lingers on weave, seams, prints and sheen, and the model moves so the shopper can watch the fabric fold and flow. Compression touches exactly those things first, so it is worth knowing which knob does what.\n\nBitrate is how much data each second of video gets, and cutting it hits texture before anything else: a knit can lose its fibres, a print can smear while the model turns, and fast fabric movement gets blocky. Resolution is how many pixels the frame has, and cutting it softens the whole image evenly rather than specific details. For a clip that will mostly be watched on a phone screen or inside a messaging app, keeping the resolution and letting the bitrate carry more of the reduction usually preserves the garment better than shrinking the frame. The tool balances the two to reach your target; if the garment in the result looks worse than you can accept, raise the target to the highest your platform's limit allows and run it again.\n\nThe file you download is an MP4, which plays on phones, in messaging apps and on the web without any conversion step — so what you upload is what shoppers see."
+    },
+    {
+      "id": "verify",
+      "title": "Verify the size before you upload",
+      "body": "The tool does not just hope the file came out smaller — it measures the finished file against the target you set and tells you, in plain words, whether the result sits under it. You know the file will clear the platform's limit before you upload it, because the check happened against the actual compressed output, not an estimate.\n\nIf a run ever reports the file still over the target, nothing is lost: pick a lower target and compress again. The original export is untouched on your device, and you can run the clip through as many times as you need to find the best quality that still fits."
+    },
+    {
+      "id": "next",
+      "title": "Finish the job now",
+      "body": "If you have the export ready, the compressor on the home page will take it from over the limit to under it, checked before you download. For the general method behind these steps — including desktop tools and how bitrate maths works — the full walkthrough of how to compress a video covers it in depth. And if your over-limit clip came out of a general AI video generator rather than a fashion or try-on tool, compressing an AI dance video covers that neighbouring scenario, including what those exports tend to look like."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does compressing change the length of the clip?",
+      "answer": "No. The clip stays exactly as long as your export; compression lowers how much data each second carries, not how many seconds there are. What changes is the file size and, to a degree you control with the target, the picture detail."
+    },
+    {
+      "question": "My AI tool exports something other than MP4. Can I still compress it?",
+      "answer": "Yes. The tool accepts common video formats as input, as long as your browser can decode them — so an MOV or WebM export from a try-on tool works the same way. The verified size check and download behave identically whatever the source format."
+    },
+    {
+      "question": "Does this work on a phone?",
+      "answer": "Yes, in a current mobile browser. Compression is demanding on the device, so a run takes noticeably longer on a phone than on a desktop — the page shows genuine progress while you wait, and the finished file downloads straight to the phone for uploading."
+    }
+  ]
+}
