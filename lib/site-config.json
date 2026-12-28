@@ -267,6 +267,17 @@
       "navLabel": "AI dance video",
       "lastModified": "2026-12-25",
       "canonical": "/ai-dance-video/"
+    },
+    {
+      "path": "/ai-fashion-model-video/",
+      "contentKey": "ai-fashion-model-video",
+      "role": "guide",
+      "title": "Compress an AI Fashion Model Video for Platform Limits",
+      "description": "Turn an AI fashion model clip that is too big into an MP4 under your platform's limit. Export, check the size, compress in your browser, verify and download.",
+      "index": true,
+      "navLabel": "AI Fashion Video",
+      "lastModified": "2026-12-28",
+      "canonical": "/ai-fashion-model-video/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "AI dance video",
       "href": "/ai-dance-video/"
+    },
+    {
+      "label": "AI Fashion Video",
+      "href": "/ai-fashion-model-video/"
     },
     {
       "label": "About",
@@ -1715,6 +1730,10 @@
         {
           "label": "For Email",
           "href": "/compress-video-for-email/"
+        },
+        {
+          "label": "AI Fashion Video",
+          "href": "/ai-fashion-model-video/"
         }
       ]
     },
