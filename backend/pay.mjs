@@ -6,17 +6,18 @@ import { waffo, waffoCredentials, verifyWaffoWebhook, storeId, getCheckoutSessio
 const LIMITS = { free: { max_bytes: 4294967296, max_files: 10, attempts: 1 }, pro: { max_bytes: 4294967296, max_files: 10, attempts: 3 }, studio: { max_bytes: 4294967296, max_files: 50, attempts: 3 } };
 // The paid tiers the pages sell: id -> tier, period, approved USD price (pricing.md; never changed here).
 export const TIERS = {
-  pro: { tier: "pro", period: "monthly", amount: 5.99, var: "WAFFO_PRODUCT_PRO" },
-  "pro-annual": { tier: "pro", period: "yearly", amount: 48, var: "WAFFO_PRODUCT_PRO_ANNUAL" },
-  studio: { tier: "studio", period: "monthly", amount: 12.99, var: "WAFFO_PRODUCT_STUDIO" },
-  "studio-annual": { tier: "studio", period: "yearly", amount: 120, var: "WAFFO_PRODUCT_STUDIO_ANNUAL" },
+  pro: { tier: "pro", period: "monthly", amount: 5.99, var: "WAFFO_PRODUCT_PRO_MONTHLY" },
+  "pro-annual": { tier: "pro", period: "yearly", amount: 48, var: "WAFFO_PRODUCT_PRO_YEARLY" },
+  studio: { tier: "studio", period: "monthly", amount: 12.99, var: "WAFFO_PRODUCT_STUDIO_MONTHLY" },
+  "studio-annual": { tier: "studio", period: "yearly", amount: 120, var: "WAFFO_PRODUCT_STUDIO_YEARLY" },
 };
 const INTRO = { plan: "pro", firstAmount: 2, off: 3.99, code: "PROFIRST2" };
 const notConnected = () => json({ error: "payment_not_connected" }, 503);
 const productsOf = (env) => Object.fromEntries(Object.entries(TIERS).map(([id, t]) => [id, String(env[t.var] ?? "").trim()]));
 const projectOf = (env) => String(env.SHIPSITE_PROJECT_ID ?? "").trim();
 
-export function payStatus(env) {
+// Called as payStatus(request, env) from index.mjs: the Worker's whole env, passed on unchanged.
+export function payStatus(request, env) {
   const { mode, merchantId, privateKey } = waffoCredentials(env);
   const products = productsOf(env);
   return json({ ready: true, keysBound: Boolean(merchantId && privateKey), mode, provider: "waffo", project: projectOf(env), store: storeId(env), products });
@@ -38,7 +39,7 @@ async function introPromotion(env) {
   if (!store) return null;
   const saved = await env.DB.prepare("SELECT value FROM shipsite_waffo_config WHERE key = ?").bind(`intro_promo:${waffoCredentials(env).mode}`).first();
   if (saved?.value) return saved.value;
-  const coupon = await waffo(env, "POST", "/v1/actions/coupon/create-coupon", { storeId: store, name: "First month $2", code: INTRO.code, discount: { type: "fixed", value: INTRO.off, currency: "USD" }, duration: "once", durationInPeriods: 1, productIds: [String(env.WAFFO_PRODUCT_PRO ?? "")] });
+  const coupon = await waffo(env, "POST", "/v1/actions/coupon/create-coupon", { storeId: store, name: "First month $2", code: INTRO.code, discount: { type: "fixed", value: INTRO.off, currency: "USD" }, duration: "once", durationInPeriods: 1, productIds: [String(env.WAFFO_PRODUCT_PRO_MONTHLY ?? "")] });
   if (!coupon.body?.id && !coupon.body?.success) return null;
   const couponId = coupon.body.id ?? coupon.body.data?.id;
   if (!couponId) return null;
