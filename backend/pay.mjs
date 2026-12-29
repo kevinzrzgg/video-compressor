@@ -242,12 +242,25 @@ export async function payPlan(request, env) {
 }
 
 export async function payPortal(request, env) {
-  if (!waffoCredentials(env).privateKey) return notConnected();
+  if (!waffoCredentials(env).privateKey) {
+    // A person following the page's link is sent back to the plans; only a script gets the raw error.
+    if (String(request.headers.get("Accept") ?? "").includes("text/html")) return redirect("/pricing/", 302);
+    return notConnected();
+  }
   const user = await currentUser(request, env);
-  if (!user) return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${encodeURIComponent("/account/")}` }, 401);
+  // A browser that follows the page's billing-portal link signs in first and comes back here; a script gets JSON.
+  const browser = String(request.headers.get("Accept") ?? "").includes("text/html");
+  if (!user) {
+    if (browser) return Response.redirect(`${returnOrigin(request, env)}/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
+    return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}` }, 401);
+  }
   if (!env.DB) return json({ error: "db_unavailable" }, 503);
   const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE user_id = ? AND provider = 'waffo' AND status = 'paid' ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
-  if (!order) return json({ error: "no_subscription" }, 404);
+  if (!order) {
+    // Signed in with no paid plan: the browser is sent back to the plans instead of a raw error.
+    if (browser) return Response.redirect(`${returnOrigin(request, env)}/pricing/`, 302);
+    return json({ error: "no_subscription", pricing_url: "/pricing/" }, 404);
+  }
   const link = await waffo(env, "POST", "/v1/actions/customer-portal/create-link", { storeId: order.store_id, buyerIdentity: order.stripe_customer_id ?? user.email, redirectUrl: `${returnOrigin(request, env)}/account/` });
   const portalUrl = link.body?.url ?? link.body?.data?.url ?? null;
   if (!portalUrl) return json({ error: "payment_error", detail: link.body?.error ?? link.body?.message ?? "portal_unavailable" }, 502);

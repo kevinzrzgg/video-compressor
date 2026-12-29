@@ -113,7 +113,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               );
             })}
           </div>
-          <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
+          <p className="vc-plan-cancel">{t.cancelNote} <a href="/api/pay/portal" data-shipsite-billing-portal="true">{t.managePlan}</a> · <a href="/refund/">{t.refundLink}</a></p>
           <RecentResults />
         </Section>
       </Container>
