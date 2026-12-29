@@ -161,7 +161,7 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies | Video Compressor",
-      "description": "Which cookies Video Compressor sets: a sign-in session cookie for your account, and nothing for the tool itself. Payments happen on Stripe's own pages. No advertising cookies.",
+      "description": "Which cookies Video Compressor sets: a sign-in session cookie for your account, and nothing for the tool itself. Payments happen on Waffo's own pages. No advertising cookies.",
       "index": true,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -1303,9 +1303,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1762,13 +1762,6 @@
   "footerNote": "Video Compressor is an independent site run by its owner. Your videos are compressed in your browser and never uploaded. Questions: the form on the contact page.",
   "attribution": false,
   "contactEmail": "hello@videocompressortool.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-W2VT2NYRNN",
     "clarity": "zxzv0sup9b",

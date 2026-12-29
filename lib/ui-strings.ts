@@ -130,6 +130,7 @@ const primary = {
   paidSoon: "Payments are not open yet. The button shows the price; checkout is not live.",
   cancelNote: "Cancel any time: cancelling stops the next charge. Refund requests are read case by case and answered by email.",
   refundLink: "Refund and cancellation terms",
+  managePlan: "Manage or cancel your plan",
   plansNote: "Prices in USD. Cancel anytime.",
 
   // Contact form

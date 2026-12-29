@@ -12,7 +12,7 @@ export async function googleStart(request, env) {
   if (!ready(env)) return redirect("/?sign-in=unavailable");
   const url = new URL(request.url);
   const state = randomToken();
-  if (env.OAUTH_STATES) await env.OAUTH_STATES.put(state, cleanNext(url.searchParams.get("next")), { expirationTtl: 600 });
+  if (env.OAUTH_STATES) await env.OAUTH_STATES.put(state, cleanNext(url.searchParams.get("next") || url.searchParams.get("returnTo")), { expirationTtl: 600 });
   const params = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/api/auth/google/callback`, response_type: "code", scope: "openid email profile", state, prompt: "select_account" });
   return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
 }

@@ -19,7 +19,7 @@ const TIERS = [
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
-  /* Free-first launch: paid plans are listed as coming soon; checkout is off until the owner connects Stripe. */
+  /* Selling on Waffo: paid subscriptions carry checkout links; the credit pack has no checkout tier. */
   const t = uiStringsFor("en");
   const [yearly, setYearly] = useState(false);
   useEffect(() => { track("price_view", { path: "/pricing/" }); }, []);
@@ -80,7 +80,32 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                     ))}
                   </ul>
                   {paid && cta ? (
-                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined} onClick={() => track("upgrade_click", { plan: tier.planId ?? tier.id, period: yearly ? "yearly" : "monthly" })}>{cta}</span>
+                    subscription ? (
+                      <>
+                        {(["monthly", "yearly"] as const).map((period) => {
+                          const productId = period === "yearly" ? `${tier.planId}-annual` : tier.planId!;
+                          const current = (period === "yearly") === yearly;
+                          const label = tier.id === "studio" ? (period === "yearly" ? t.studioYearlyCta : t.studioCta) : (period === "yearly" ? t.proYearlyCta : t.proCta);
+                          return (
+                            <a
+                              key={productId}
+                              hidden={!current}
+                              className={"vc-btn vc-btn-primary" + (current ? "" : " vc-btn-soon")}
+                              href={`/api/pay/checkout?plan=${productId}`}
+                              data-shipsite-checkout=""
+                              data-product={productId}
+                              data-shipsite-cta=""
+                              data-shipsite-offer={tier.offer ?? undefined}
+                              onClick={() => track("upgrade_click", { plan: tier.planId ?? tier.id, period })}
+                            >
+                              {label}
+                            </a>
+                          );
+                        })}
+                      </>
+                    ) : (
+                      <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="">{cta}</span>
+                    )
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}
@@ -88,7 +113,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               );
             })}
           </div>
-          <p className="vc-plan-cancel">{t.cancelNote} <a href="/refund/">{t.refundLink}</a></p>
+          <p className="vc-plan-cancel">{t.cancelNote} <a href="/api/pay/portal" data-shipsite-billing-portal="true">{t.managePlan}</a> · <a href="/refund/">{t.refundLink}</a></p>
           <RecentResults />
         </Section>
       </Container>
