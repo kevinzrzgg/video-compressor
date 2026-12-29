@@ -1,5 +1,6 @@
 // The site's event record: POST /api/_site/events (owner-accounts.md, Events).
 import { json, rateLimited, clientIp, nowIso } from "./shared.mjs";
+import { settleFromPageEvent } from "./trial-task.mjs";
 
 // Events the page may report. purchase, refund, checkout_started and
 // checkout_completed are written by the Worker only (id "evs_"), never by a browser.
@@ -8,7 +9,8 @@ const PAGE_EVENTS = new Set([
   "export", "price_view", "upgrade_click", "checkout", "checkout_expired", "first_paid_use",
   "paywall_shown", "cta_click",
 ]);
-const REFUSED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// trial_task too: a production measurement row the Worker writes at settlement (backend/trial-task.mjs).
+const REFUSED = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 
 const hex16 = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -42,6 +44,14 @@ export async function postEvent(request, env) {
     await ensureEventsTable(env);
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(`evt_${hex16()}`, name, path, props, at, sid).run();
   }
+  // Production measurement for a job the page reports finished: reused only with server evidence.
+  await settleFromPageEvent(env, {
+    production: env.SHIPSITE_ENVIRONMENT === "production",
+    excluded: Boolean(qaVisit || sid === "" || !env.DB),
+    consented: sid !== "",
+    name,
+    props: body.props,
+  }).catch(() => undefined);
   return json({ ok: true }, 201);
 }
 
