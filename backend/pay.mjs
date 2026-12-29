@@ -43,8 +43,9 @@ async function introPromotion(env) {
   if (!coupon.body?.id && !coupon.body?.success) return null;
   const couponId = coupon.body.id ?? coupon.body.data?.id;
   if (!couponId) return null;
-  await env.DB.prepare("INSERT OR REPLACE INTO shipsite_waffo_config (key, value) VALUES (?, ?)").bind(`intro_promo:${waffoCredentials(env).mode}`, couponId).run();
-  return couponId;
+  // The checkout takes the coupon's code, never its id.
+  await env.DB.prepare("INSERT OR REPLACE INTO shipsite_waffo_config (key, value) VALUES (?, ?)").bind(`intro_promo:${waffoCredentials(env).mode}`, INTRO.code).run();
+  return INTRO.code;
 }
 
 export async function payCheckout(request, env) {
@@ -101,10 +102,10 @@ export async function payCheckout(request, env) {
 }
 
 // The remote facts of an order, read server-side with this environment's key: settled status, store, product, amount, currency, session and reference.
-async function remoteOrder(env, order) {
+async function remoteOrder(env, order, eventOrderId = null) {
   if (order.waffo_order_id) return getOrder(env, order.waffo_order_id);
   const session = order.waffo_session_id ? await getCheckoutSession(env, order.waffo_session_id) : null;
-  const waffoOrderId = session?.orderId ?? session?.order?.id ?? null;
+  const waffoOrderId = session?.orderId ?? session?.order?.id ?? (eventOrderId ? String(eventOrderId) : null);
   if (!waffoOrderId) return null;
   await env.DB.prepare("UPDATE shipsite_orders SET waffo_order_id = ?, updated_at = ? WHERE id = ?").bind(String(waffoOrderId), nowIso(), order.id).run();
   return getOrder(env, String(waffoOrderId));
@@ -140,9 +141,9 @@ export async function grantOrder(env, order, remote) {
   const customer = String(remote.buyerIdentity ?? remote.customerId ?? remote.buyerEmail ?? order.user_id);
   const periodEnd = remote.currentPeriodEnd ?? remote.currentPeriodEndAt ?? null;
   const dedupeKey = `${order.store_id}:${order.mode}:${waffoOrderId}`;
-  const already = await env.DB.prepare("SELECT id FROM shipsite_events WHERE id = ?").bind(`waffo:${dedupeKey}`).first();
-  await env.DB.prepare("INSERT INTO shipsite_orders (id, user_id, stripe_customer_id, stripe_subscription_id, tier, period, status, amount_usd, provider, store_id, mode, merchant_ref, waffo_order_id, waffo_session_id, currency, session_key, created_at, updated_at) SELECT ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?, ?, 'USD', ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM shipsite_events WHERE id = ?)").bind(randomToken(), order.user_id, customer, waffoOrderId, order.tier, order.period, amount, "waffo", order.store_id, order.mode, order.merchant_ref, waffoOrderId, order.waffo_session_id, order.session_key, nowIso(), nowIso(), `waffo:${dedupeKey}`).run();
-  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, created_at) VALUES (?, ?)").bind(`waffo:${dedupeKey}`, nowIso()).run();
+  const already = await env.DB.prepare("SELECT id FROM shipsite_pay_events WHERE id = ?").bind(`waffo:${dedupeKey}`).first();
+  await env.DB.prepare("INSERT INTO shipsite_orders (id, user_id, stripe_customer_id, stripe_subscription_id, tier, period, status, amount_usd, provider, store_id, mode, merchant_ref, waffo_order_id, waffo_session_id, currency, session_key, created_at, updated_at) SELECT ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?, ?, 'USD', ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM shipsite_pay_events WHERE id = ?)").bind(randomToken(), order.user_id, customer, waffoOrderId, order.tier, order.period, amount, "waffo", order.store_id, order.mode, order.merchant_ref, waffoOrderId, order.waffo_session_id, order.session_key, nowIso(), nowIso(), `waffo:${dedupeKey}`).run();
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_pay_events (id, created_at) VALUES (?, ?)").bind(`waffo:${dedupeKey}`, nowIso()).run();
   await env.DB.prepare("UPDATE shipsite_orders SET status = 'paid', waffo_order_id = ?, updated_at = ? WHERE id = ?").bind(waffoOrderId, nowIso(), order.id).run();
   await env.DB.prepare("INSERT INTO shipsite_plan (stripe_customer_id, tier, status, current_period_end, cancel_at_period_end, updated_at) VALUES (?, ?, 'active', ?, 0, ?) ON CONFLICT(stripe_customer_id) DO UPDATE SET tier = excluded.tier, status = 'active', current_period_end = excluded.current_period_end, updated_at = excluded.updated_at").bind(customer, order.tier, periodEnd ? new Date(periodEnd).toISOString() : null, nowIso()).run();
   if (!already) {
@@ -197,25 +198,26 @@ export async function payWebhook(request, env) {
   if (!type) return json({ error: "invalid_event" }, 400);
   const data = event.data ?? {};
   const dedupeId = `waffoevt:${event.eventId ?? event.id}:${type}`;
-  const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE id = ?").bind(dedupeId).first();
+  const seen = await env.DB.prepare("SELECT id FROM shipsite_pay_events WHERE id = ?").bind(dedupeId).first();
   if (seen) return json({ received: true, duplicate: true });
-  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_events (id, created_at) VALUES (?, ?)").bind(dedupeId, nowIso()).run();
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_pay_events (id, created_at) VALUES (?, ?)").bind(dedupeId, nowIso()).run();
   if (event.storeId && event.storeId !== storeId(env)) return json({ received: true, ignored: "store" });
   if (event.mode && event.mode !== mode) return json({ received: true, ignored: "mode" });
   const waffoOrderId = data.orderId ?? data.order?.id ?? data.subscription?.orderId ?? (data.id && String(data.id).startsWith("ord_") ? data.id : null);
   const ref = data.orderMerchantExternalId ?? data.order?.orderMerchantExternalId ?? null;
   // The order is found by its id or the merchant reference saved before checkout, never by the last pending row.
-  const order = waffoOrderId
+  const byId = waffoOrderId
     ? await env.DB.prepare("SELECT * FROM shipsite_orders WHERE provider = 'waffo' AND waffo_order_id = ?").bind(String(waffoOrderId)).first()
-    : ref ? await env.DB.prepare("SELECT * FROM shipsite_orders WHERE provider = 'waffo' AND merchant_ref = ?").bind(String(ref)).first() : null;
+    : null;
+  // An event for an order not yet joined to its row: the merchant reference saved before checkout still identifies it.
+  const order = byId ?? (ref ? await env.DB.prepare("SELECT * FROM shipsite_orders WHERE provider = 'waffo' AND merchant_ref = ?").bind(String(ref)).first() : null);
   const sessionId = data.sessionId ?? data.checkoutSessionId ?? null;
   if (!order && sessionId) {
     // The signed session alone proves nothing: the order it belongs to must already carry this exact session.
     const bySession = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE provider = 'waffo' AND waffo_session_id = ?").bind(String(sessionId)).first();
-    if (bySession) {
-      const remote = await remoteOrder(env, bySession);
-      if (remote && type !== "checkout.session.expired") await grantOrder(env, bySession, remote);
-    }
+    if (!bySession) return json({ received: true, ignored: "no_order" });
+    const remote = await remoteOrder(env, bySession, waffoOrderId);
+    if (remote && type !== "checkout.session.expired") await grantOrder(env, bySession, remote, waffoOrderId);
     return json({ received: true });
   }
   if (!order) return json({ received: true, ignored: "no_order" });
@@ -227,8 +229,8 @@ export async function payWebhook(request, env) {
     return json({ received: true });
   }
   // A purchase, renewal or status event: the order is re-read from Waffo and granted only when it settles with every binding intact.
-  const remote = await remoteOrder(env, order);
-  if (remote) await grantOrder(env, order, remote);
+  const remote = await remoteOrder(env, order, waffoOrderId);
+  if (remote) await grantOrder(env, order, remote, waffoOrderId);
   return json({ received: true });
 }
 
