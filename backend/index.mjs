@@ -2,7 +2,7 @@
 import { json, rateLimited, randomToken, clientIp, nowIso, cleanNext } from "./shared.mjs";
 import { authConfig, googleStart, googleCallback, authMe, logout } from "./auth.mjs";
 import { postEvent, recentResults } from "./events.mjs";
-import { payCheckout, payReturn, payWebhook, payPlan, payPortal } from "./pay.mjs";
+import { payCheckout, payReturn, payWebhook, payPlan, payPortal, payStatus } from "./pay.mjs";
 
 async function contact(request, env) {
   if (!env.DB) return json({ error: "db_unavailable" }, 503);
@@ -37,6 +37,7 @@ export async function handleApi(request, env) {
   else if (get && path === "/api/auth/google/callback") answer = googleCallback(request, env);
   else if (get && path === "/api/auth/me") answer = authMe(request, env);
   else if (post && path === "/api/auth/logout") answer = logout(request, env);
+  else if (get && path === "/api/pay/status") answer = payStatus(request, env);
   else if (get && path === "/api/pay/checkout") answer = payCheckout(request, env);
   else if (get && path === "/api/pay/return") answer = payReturn(request, env);
   else if (post && path === "/api/pay/webhook") answer = payWebhook(request, env);
