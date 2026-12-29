@@ -80,7 +80,15 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                     ))}
                   </ul>
                   {paid && cta ? (
-                    <span className="vc-btn vc-btn-primary vc-btn-soon" aria-disabled="true" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.planId ?? undefined} onClick={() => track("upgrade_click", { plan: tier.planId ?? tier.id, period: yearly ? "yearly" : "monthly" })}>{cta}</span>
+                    subscription ? (
+                      <>
+                        {/* Both billing periods are in the HTML; the toggle only switches which one shows. */}
+                        <a className="vc-btn vc-btn-primary" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout="" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={tier.id} hidden={yearly} onClick={() => track("upgrade_click", { plan: tier.id, period: "monthly" })}>{yearly ? null : cta ?? t.proCta}</a>
+                        <a className="vc-btn vc-btn-primary" href={`/api/pay/checkout?plan=${tier.id}-annual`} data-shipsite-checkout="" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product={`${tier.id}-annual`} hidden={!yearly} onClick={() => track("upgrade_click", { plan: tier.id, period: "yearly" })}>{yearly ? cta : t.proYearlyCta}</a>
+                      </>
+                    ) : (
+                      <a className="vc-btn vc-btn-primary" href="/api/pay/checkout?plan=credit-pack" data-shipsite-checkout="" data-shipsite-cta="" data-shipsite-offer={tier.offer ?? undefined} data-product="credit-pack" onClick={() => track("upgrade_click", { plan: "credit-pack", period: "once" })}>{cta}</a>
+                    )
                   ) : (
                     <a className="vc-btn vc-btn-secondary" href="/">{t.freeCta}</a>
                   )}

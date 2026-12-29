@@ -115,7 +115,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers about paying, cancelling and refunds. Checkout is not connected yet, so nothing can be bought today.",
+      "body": "Answers about paying, cancelling and refunds. Checkout is live now: every plan's buy link opens a hosted payment page, and cancel or plan changes stay in your account.",
       "table": {
         "caption": "Billing at a glance",
         "columns": [

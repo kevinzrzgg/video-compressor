@@ -27,7 +27,7 @@ const PRESETS: Record<string, number | null> = { "20": 20, "25": 25, "10": 10, c
 
 /** The contract's entry offer. Checkout is not open yet, so the button states the price and does not charge. */
 function proOffer(t: UiStrings): PaywallOffer {
-  return { id: "pro-intro", tierId: "pro", button: t.proCta, terms: t.proTerms, href: "/pricing/" };
+  return { id: "pro-intro", tierId: "pro", button: t.proCta, terms: t.proTerms, href: "/api/pay/checkout?plan=pro&period=monthly&intro=2usd_first_month" };
 }
 
 export function fmtBytes(n: number) {
