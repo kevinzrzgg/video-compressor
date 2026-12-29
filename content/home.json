@@ -3,7 +3,7 @@
   "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
   "h1": "Video Compressor: compress a video online, no upload",
   "heroText": "Shrink a video to the size you need without sending it anywhere. Video Compressor runs in your browser, is free with no sign-in and takes files up to 4 GB. Give it a target size in MB or the limit of the place you are sending to, and it hands back an MP4 that says plainly whether it came out under that limit.",
-  "heroHint": "Sending it to Discord? This video compressor for Discord presets the 20 MB cap a free account accepts, and nothing uploads.",
+  "heroHint": "Sending it to Discord? This video compressor for Discord presets the cap a free Discord account accepts, and nothing uploads.",
   "ctas": [
     {
       "label": "Compress my video",
@@ -43,7 +43,7 @@
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What the tool opens, what it gives back, and where the free run stops. To see what a target size means for a clip, the [20 MB guide](/compress-video-to-20mb/) works the bitrate sum out for common targets.",
+      "body": "What the tool opens, what it gives back, and where the free run stops. To see what a target size means for a clip, the [target-size guide](/compress-video-to-20mb/) works the bitrate sum out for common targets.",
       "table": {
         "caption": "Formats and limits at a glance",
         "columns": ["", "What it means for your clip"],
@@ -123,11 +123,11 @@
     {
       "id": "discord-preset",
       "title": "Pick the Discord preset",
-      "body": "The tool at the top of this page ships a Discord preset alongside its email and GitHub ones. Pick it and the target size is set to 20 MB for you.",
+      "body": "The tool at the top of this page ships a Discord preset alongside its email and GitHub ones. Pick it and the target size is set to the free-account cap for you ([the cap, cited](#discord-cap)).",
       "items": [
         {
           "title": "Set the target once",
-          "body": "Pick the [Discord preset](#compress) and the target size locks to 20 MB — the cap a free Discord account accepts."
+          "body": "Pick the [Discord preset](#compress) and the target size locks to the cap a free Discord account accepts (cited [above](#discord-cap))."
         },
         {
           "title": "Compress video for Discord in three moves",
@@ -135,16 +135,16 @@
         },
         {
           "title": "Send it and move on",
-          "body": "The finished MP4 is measured against the 20 MB target, not estimated, so you know it will pass before you attach it. Mailing the file instead? The [25 MB email limit](/compress-video-for-email/) is the next ceiling up, and the [20 MB guide](/compress-video-to-20mb/) explains the target in depth."
+          "body": "The finished MP4 is measured against that cap, not estimated, so you know it will pass before you attach it. Mailing the file instead? The [25 MB email limit](/compress-video-for-email/) is the next ceiling up, and the [target-size guide](/compress-video-to-20mb/) explains that target in depth."
         }
       ]
     },
     {
       "id": "discord-example",
       "title": "A checked size example",
-      "body": "Real outputs from this tool, compressed against the 20 MB target the Discord preset sets, and every row finished under it — the same checked examples the [20 MB page](/compress-video-to-20mb/) shows.",
+      "body": "Real outputs from this tool, compressed against the cap the Discord preset sets, and every row finished under it — the same checked examples the [target-size page](/compress-video-to-20mb/) shows.",
       "table": {
-        "caption": "Measured results against the 20 MB Discord cap",
+        "caption": "Measured results against the Discord cap",
         "columns": ["Sample clip", "Compressed to", "Settings used"],
         "rows": [
           { "cells": ["86.4 MB, 1080p", "19.7 MB", "720p, video 1.6 Mbps, audio 96 kbps"] },
