@@ -40,7 +40,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <div className="ss-band" id="compress">
         <Container className="vc-hero">
           <h1>{content.h1}</h1>
-          {content.heroHint ? <p className="ss-lead">{content.heroHint}</p> : null}
+          {content.heroHint ? <p className="ss-lead">{renderCopy(content.heroHint)}</p> : null}
           <ul className="vc-trust" aria-label="What to expect">
             <li>Free, no sign-in</li>
             <li>Nothing uploaded</li>
