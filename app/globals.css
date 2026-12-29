@@ -4,6 +4,8 @@
    heading or paragraph ends on a dangling word or two (shared rule for every page). */
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
+/* A lead reads as two even phrases, never a full line and a stray tail. */
+.ss-lead { text-wrap: balance; }
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    design system here (the :root values, the base styles, anything else).
