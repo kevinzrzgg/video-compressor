@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month, and the Credit Pack is a one-time $9.99 with no subscription.",
+      "body": "Pay monthly or yearly; the yearly price is shown per month. Studio is $12.99 a month or $10 a month billed yearly, and the Credit Pack is a one-time $9.99 with no subscription.",
       "items": [
         {
           "title": "Free",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro, billed yearly",
-          "body": "$4 a month, save 33% against paying monthly. Billed $48 a year."
+          "body": "$4 a month, save 29% against paying monthly for your first year ($67.89 with the $2 first month). Billed $48 a year."
         },
         {
           "title": "Studio",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio, billed yearly",
-          "body": "$10 a month, save 23% against paying monthly. Billed $120 a year."
+          "body": "$10 a month, save 23% against the regular monthly price of $12.99. Billed $120 a year."
         },
         {
           "title": "Credit Pack",
@@ -174,7 +174,7 @@
     },
     {
       "question": "What is the Credit Pack?",
-      "answer": "A one-time $9.99 purchase with no subscription: 50 compressions at the Pro limits — files up to 16 GB, up to 5 attempts to reach your target per file and 3 export versions per file. The pack never expires, so what's left of it stays until you've used all 50."
+      "answer": "A one-time $9.99 purchase with no subscription: nothing renews, so there is nothing to cancel. What's left of the pack never expires, so the 50 compressions stay until you've used all of them."
     },
     {
       "question": "Which target should I pick for a video I want to email?",
@@ -210,7 +210,7 @@
             "name": "What is the Credit Pack?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A one-time $9.99 purchase with no subscription: 50 compressions at the Pro limits — files up to 16 GB, up to 5 attempts to reach your target per file and 3 export versions per file. The pack never expires."
+              "text": "A one-time $9.99 purchase with no subscription: nothing renews, so there is nothing to cancel. What's left of the pack never expires, so the 50 compressions stay until you've used all of them."
             }
           },
           {
