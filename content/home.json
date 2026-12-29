@@ -3,7 +3,7 @@
   "description": "Shrink a video to the size you need without uploading it. Free, no sign-in, files up to 4 GB. Set a target size and get an MP4 that tells you if it fits.",
   "h1": "Video Compressor: compress a video online, no upload",
   "heroText": "Shrink a video to the size you need without sending it anywhere. Video Compressor runs in your browser, is free with no sign-in and takes files up to 4 GB. Give it a target size in MB or the limit of the place you are sending to, and it hands back an MP4 that says plainly whether it came out under that limit.",
-  "heroHint": "Sending it to Discord? This video compressor for Discord presets the cap a free Discord account accepts, and nothing uploads.",
+  "heroHint": "Sending it to Discord? This video compressor for Discord presets the [cap a free Discord account accepts](#discord-cap), and nothing uploads.",
   "ctas": [
     {
       "label": "Compress my video",
