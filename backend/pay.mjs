@@ -26,8 +26,12 @@ async function introCoupon(env) {
 
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
-  const tier = url.searchParams.get("plan");
-  const period = url.searchParams.get("period") === "yearly" ? "yearly" : "monthly";
+  // Tolerate the legacy "-annual" plan suffix: /api/pay/checkout?plan=pro-annual
+  // means the yearly period of the "pro" tier, not a plan of its own.
+  const rawPlan = url.searchParams.get("plan");
+  const annual = !!rawPlan && rawPlan.endsWith("-annual");
+  const tier = annual ? rawPlan.slice(0, -7) : rawPlan;
+  const period = annual || url.searchParams.get("period") === "yearly" ? "yearly" : "monthly";
   if (!mode(env)) return notConnected();
   if (!(tier in LIMITS) || tier === "free") return json({ error: "unknown_plan" }, 400);
   if (!price(env, tier, period)) return json({ error: "price_missing" }, 503);
