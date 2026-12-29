@@ -63,3 +63,13 @@ export function verifyWaffoWebhook(rawBody, signatureHeader, mode) {
 
 // The site's one store (owner-accounts.md): every product, order and webhook is bound to it.
 export const storeId = (env) => String(env.WAFFO_STORE_ID ?? "").trim();
+
+/** A checkout session of the site's store (api-reference/checkout/get-session). */
+export function getCheckoutSession(env, sessionId) {
+  return waffo(env, "GET", `/v1/checkout/sessions/${encodeURIComponent(String(sessionId))}?storeId=${encodeURIComponent(storeId(env))}`);
+}
+
+/** An order of the site's store (api-reference/orders/get-order). */
+export function getOrder(env, orderId) {
+  return waffo(env, "GET", `/v1/orders/${encodeURIComponent(String(orderId))}?storeId=${encodeURIComponent(storeId(env))}`);
+}
