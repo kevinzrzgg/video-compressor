@@ -103,12 +103,15 @@ export async function payCheckout(request, env) {
 
 // The remote facts of an order, read server-side with this environment's key: settled status, store, product, amount, currency, session and reference.
 async function remoteOrder(env, order, eventOrderId = null) {
-  if (order.waffo_order_id) return getOrder(env, order.waffo_order_id);
-  const session = order.waffo_session_id ? await getCheckoutSession(env, order.waffo_session_id) : null;
-  const waffoOrderId = session?.orderId ?? session?.order?.id ?? (eventOrderId ? String(eventOrderId) : null);
-  if (!waffoOrderId) return null;
-  await env.DB.prepare("UPDATE shipsite_orders SET waffo_order_id = ?, updated_at = ? WHERE id = ?").bind(String(waffoOrderId), nowIso(), order.id).run();
-  return getOrder(env, String(waffoOrderId));
+  // waffo() answers { status, body }: a failed or missing read is no fact at all.
+  const record = (res) => (res && res.status >= 200 && res.status < 300 ? (res.body?.data ?? res.body) : null);
+  if (!order.waffo_order_id) {
+    const session = order.waffo_session_id ? record(await getCheckoutSession(env, order.waffo_session_id)) : null;
+    const sessionId = session?.orderId ?? session?.order?.id ?? (eventOrderId ? String(eventOrderId) : null);
+    if (!sessionId) return null;
+    await env.DB.prepare("UPDATE shipsite_orders SET waffo_order_id = ?, updated_at = ? WHERE id = ?").bind(String(sessionId), nowIso(), order.id).run();
+  }
+  return record(await getOrder(env, String(order.waffo_order_id)));
 }
 
 // One grant for the signed webhook and the return: keyed by store, mode and Waffo order, only when every binding matches.
@@ -124,6 +127,13 @@ export async function grantOrder(env, order, remote) {
   const amount = Number(remote?.totalAmount ?? remote?.amount ?? remote?.price ?? NaN);
   const currency = String(remote?.currency ?? "").toUpperCase();
   const status = String(remote?.status ?? "").toLowerCase();
+  // A signed event that describes the order differently from what Waffo returns server-side is a conflict, never a grant.
+  const claim = remote?.__claim ?? null;
+  if (claim) {
+    if (claim.totalAmount != null && Math.abs(Number(claim.totalAmount) - amount) >= 0.005) mismatches.push("event_amount");
+    if (claim.currency && String(claim.currency).toUpperCase() !== currency) mismatches.push("event_currency");
+    if (claim.orderMerchantExternalId && claim.orderMerchantExternalId !== remoteRef) mismatches.push("event_merchant_ref");
+  }
   if (remoteStore !== order.store_id) mismatches.push("store");
   if (remoteMode && remoteMode !== order.mode) mismatches.push("mode");
   if (remoteRef !== order.merchant_ref) mismatches.push("merchant_ref");
@@ -142,9 +152,9 @@ export async function grantOrder(env, order, remote) {
   const periodEnd = remote.currentPeriodEnd ?? remote.currentPeriodEndAt ?? null;
   const dedupeKey = `${order.store_id}:${order.mode}:${waffoOrderId}`;
   const already = await env.DB.prepare("SELECT id FROM shipsite_pay_events WHERE id = ?").bind(`waffo:${dedupeKey}`).first();
-  await env.DB.prepare("INSERT INTO shipsite_orders (id, user_id, stripe_customer_id, stripe_subscription_id, tier, period, status, amount_usd, provider, store_id, mode, merchant_ref, waffo_order_id, waffo_session_id, currency, session_key, created_at, updated_at) SELECT ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?, ?, 'USD', ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM shipsite_pay_events WHERE id = ?)").bind(randomToken(), order.user_id, customer, waffoOrderId, order.tier, order.period, amount, "waffo", order.store_id, order.mode, order.merchant_ref, waffoOrderId, order.waffo_session_id, order.session_key, nowIso(), nowIso(), `waffo:${dedupeKey}`).run();
   await env.DB.prepare("INSERT OR IGNORE INTO shipsite_pay_events (id, created_at) VALUES (?, ?)").bind(`waffo:${dedupeKey}`, nowIso()).run();
-  await env.DB.prepare("UPDATE shipsite_orders SET status = 'paid', waffo_order_id = ?, updated_at = ? WHERE id = ?").bind(waffoOrderId, nowIso(), order.id).run();
+  // The buyer identity is saved on the order: the plan lookup, cancel and the customer portal all read it there.
+  await env.DB.prepare("UPDATE shipsite_orders SET status = 'paid', waffo_order_id = ?, stripe_customer_id = COALESCE(stripe_customer_id, ?), updated_at = ? WHERE id = ?").bind(waffoOrderId, customer, nowIso(), order.id).run();
   await env.DB.prepare("INSERT INTO shipsite_plan (stripe_customer_id, tier, status, current_period_end, cancel_at_period_end, updated_at) VALUES (?, ?, 'active', ?, 0, ?) ON CONFLICT(stripe_customer_id) DO UPDATE SET tier = excluded.tier, status = 'active', current_period_end = excluded.current_period_end, updated_at = excluded.updated_at").bind(customer, order.tier, periodEnd ? new Date(periodEnd).toISOString() : null, nowIso()).run();
   if (!already) {
     await recordWorkerEvent(env, "purchase", { tier: order.tier, period: order.period, amount_usd: amount });
@@ -229,7 +239,11 @@ export async function payWebhook(request, env) {
     return json({ received: true });
   }
   // A purchase, renewal or status event: the order is re-read from Waffo and granted only when it settles with every binding intact.
-  const remote = await remoteOrder(env, order, waffoOrderId);
+  let remote = await remoteOrder(env, order, waffoOrderId);
+  // The provider's own order decides; the event's own figures are only compared against it.
+  if (remote && (data.totalAmount != null || data.currency || data.orderMerchantExternalId)) {
+    remote = { ...remote, __claim: { totalAmount: data.totalAmount, currency: data.currency, orderMerchantExternalId: data.orderMerchantExternalId } };
+  }
   if (remote) await grantOrder(env, order, remote, waffoOrderId);
   return json({ received: true });
 }
