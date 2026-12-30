@@ -1,0 +1,145 @@
+{
+  "title": "AI Baby Dance Video Free – Make and Share Yours",
+  "description": "How to make an AI baby dance video, then compress it in your browser to fit WhatsApp, email and social limits. Free, no upload, no sign-up.",
+  "h1": "How to Make and Share an AI Baby Dance Video",
+  "heroText": "A short AI-generated baby dance clip — a few seconds of a dancing baby made with an AI video generator, sent to grandparents and posted to social — is easy to make. The file it produces is usually too big to send. This page walks through both halves: how to generate the clip, and how to shrink it until it fits where you want to send it. One thing to be clear about up front: the compressor on this site's home page compresses your video, it does not generate it. The dancing baby comes from a separate AI video generator that you choose; this tool takes the finished file and makes it small enough to share.",
+  "ctas": [
+    {
+      "label": "Compress your baby dance video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the full compression guide",
+      "href": "/how-to-compress-a-video/"
+    },
+    {
+      "label": "See plans and limits",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "make-the-clip",
+      "title": "Making the clip: four steps",
+      "body": "These are general steps that apply to whatever AI video generator you pick. This site doesn't recommend or rank specific generators — it doesn't generate video at all — so choose one that suits you and judge its results for yourself.",
+      "items": [
+        {
+          "title": "1. Pick an AI video generator",
+          "body": "Any service that turns a written prompt into a short video clip will do. The one thing to check before committing to it: you need to be able to download the finished video as a file onto your device, not only watch it inside the generator's own app."
+        },
+        {
+          "title": "2. Write a scene prompt",
+          "body": "Describe the baby and the dance concretely: who is in the scene, what dance moves they make, the setting, the lighting, the mood, the camera angle. A prompt like \"a happy baby dancing in a sunny living room, gentle bounce, warm colors, close-up\" gives the generator far more to work with than a single phrase."
+        },
+        {
+          "title": "3. Generate the clip",
+          "body": "AI generators typically produce a few seconds of video at a time, which is exactly right for this kind of clip. Expect to generate more than once: tweak the wording of your prompt between runs until one result is worth keeping."
+        },
+        {
+          "title": "4. Save it as an MP4 on your device",
+          "body": "Download the clip to your computer. If the generator offers a choice of formats, take MP4 — it opens directly in the compressor and plays everywhere you're likely to send it."
+        }
+      ]
+    },
+    {
+      "id": "why-oversized",
+      "title": "Why the finished file is too big to send",
+      "body": "A video file's size comes from its average bitrate multiplied by its running time. AI video generators output high-bitrate files so the clip looks good at full quality — which is polite of them, but it means even a clip of a few seconds can weigh tens of megabytes. Messaging apps, email and social platforms all cap how large an attached or uploaded file may be, and a fresh export from a generator regularly lands above those caps. You can't solve it by making the clip shorter — it's already short — so the other side of the multiplication has to come down. Lowering the bitrate is what compression does, and that is the bridge from making the clip to sending it."
+    },
+    {
+      "id": "compress",
+      "title": "Compressing it in your browser",
+      "body": "The whole run happens in the tool on the home page, entirely in your browser — the file never uploads at any point.",
+      "items": [
+        {
+          "title": "1. Open your clip",
+          "body": "Open your MP4, MOV or WebM in the compressor. Before anything starts, it reads the file's size and duration so you can see exactly how far over the limit you are."
+        },
+        {
+          "title": "2. Name a target size, or pick a ready limit",
+          "body": "Type the size you need in megabytes, or pick one of the ready limits for where the clip is going. Aiming just below the limit beats aiming at it — see the sharing notes below."
+        },
+        {
+          "title": "3. Let your computer do the work",
+          "body": "Compression runs with the WebCodecs encoder built into your browser, on your own machine. You see real progress while it works; nothing is sent to a server, so there's no upload wait and no queue."
+        },
+        {
+          "title": "4. Check the result and download",
+          "body": "When it finishes, the tool measures the finished file against your target and tells you plainly whether it sits under it. If it does, download the MP4 and send it. The output is always MP4, whatever format the original was."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from open to download",
+      "body": "Here is the site's own measured output for a sample clip — the same run you would do with your baby dance video, from the numbers on the screen to the file you download.",
+      "items": [
+        {
+          "title": "Sample clip, MP4",
+          "body": "Before: 86.4 MB. After: 19.7 MB — under a 20 MB target, comfortably inside an email attachment limit."
+        },
+        {
+          "title": "Settings used",
+          "body": "Resolution scaled from 1080p to 720p, video bitrate lowered to about 1.6 Mbps, audio at 96 kbps."
+        },
+        {
+          "title": "What it means for your clip",
+          "body": "Your generator's export will differ in size and length, but the shape of the run is identical: open the file, name a target, compress, check the measured result, download. A short AI clip has far less running time than the sample above, so it reaches a modest target with less visible change."
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "title": "What the free tier includes",
+      "body": "The free tier is not a trial with a countdown — it is the working tool, with these boundaries, which the page shows you as you use it.",
+      "items": [
+        {
+          "title": "One video, up to 4 GB, per free run",
+          "body": "Each free run compresses one video of up to 4 GB. A short AI dance clip sits far inside that allowance."
+        },
+        {
+          "title": "One extra re-press if the result misses the target",
+          "body": "Compression output is an estimate, not a promise. If the finished file lands over your target, you get one extra re-press on the free tier to run it again."
+        },
+        {
+          "title": "Built for a recent desktop browser",
+          "body": "The tool is built for a recent desktop browser such as Chrome or Edge, which carry the WebCodecs encoder it runs on. A phone browser is not supported."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Choosing a target size for where it's going",
+      "body": "The right target depends entirely on the destination, and different destinations have very different limits. Pick the lowest limit you must meet and set your target below it, so a file that lands close to its target still gets through. If the clip is going by email, the attachment limits differ by provider — and your recipient's provider counts as much as yours — so check the [email attachment limit guide](/compress-video-for-email/) before choosing a number. For chat apps and social platforms, use the ready limit in the tool that matches the destination, or a round number in megabytes if you know the cap."
+    },
+    {
+      "id": "if-over-target",
+      "title": "If the result comes out over the target",
+      "body": "The tool won't quietly hand you a file that still fails: it checks the finished size and tells you if it sits over. When that happens, pick a lower target and run it again — the free tier's re-press exists for exactly this case. If a lower target makes the picture worse than you'd accept, the honest alternatives are a shorter clip (a few seconds of the best dance beats a long one anyway) or, where the destination allows it, a share link instead of a file."
+    },
+    {
+      "id": "next",
+      "title": "Where to go next",
+      "body": "The [full walkthrough of compressing a video](/how-to-compress-a-video/) covers every step of the compression side in more depth, including the trade-offs behind the settings. If the dance clip you're making is not baby-themed, the [AI dance video page](/ai-dance-video/) is its own home — same tool, different audience, so each search keeps its own page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which AI video generator should I use?",
+      "answer": "This site doesn't recommend specific generators — it compresses video, it doesn't generate it, so we have no stake in which one you pick. The practical requirement is on the export side: whichever generator you choose needs to let you download the finished clip as a file, ideally MP4. Beyond that, judge the results against your own prompt."
+    },
+    {
+      "question": "Is my clip uploaded anywhere during compression?",
+      "answer": "No. Compression runs entirely in your browser using WebCodecs, on your own machine, and the file never leaves your device at any point. There is no server copy, no upload wait and no queue."
+    },
+    {
+      "question": "Will the compressed clip still look smooth when it plays?",
+      "answer": "To hit a target size, the tool lowers bitrate and usually resolution, and fine detail softens first in fast-moving scenes. A dance clip is exactly that kind of scene — but these clips are watched in a small chat window or phone player, where the trade is rarely visible. If the result looks worse than you can accept, aim for the highest target your destination's limit allows rather than the smallest."
+    },
+    {
+      "question": "Do I need to install anything or create an account?",
+      "answer": "Nothing to install and no account: the compressor runs in your browser and the tool is usable from the first click. You do need a recent desktop browser such as Chrome or Edge, since the compression runs on the encoder built into the browser itself."
+    }
+  ]
+}
