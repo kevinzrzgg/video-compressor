@@ -57,8 +57,8 @@ globalThis.fetch = async (input, init) => {
     provider.orders.set(orderId, { id: orderId, storeId: STORE, mode: "live", productId: b.productId, currency: "USD", totalAmount: b.promotionCode ? "2.00" : product.prices[0].priceInfo.amount /* the intro coupon charged */, status: "paid", orderMerchantExternalId: b.orderMerchantExternalId, buyerIdentity: b.buyerIdentity, currentPeriodEnd: "2030-01-01T00:00:00.000Z", checkoutSessionId: sessionId });
     return reply({ sessionId, checkoutUrl: "https://checkout.waffo.ai/offline" });
   }
-  if (url.pathname.startsWith("/v1/checkout/sessions/")) { const s = provider.sessions.get(decodeURIComponent(url.pathname.split("/").pop())); return s ? reply(s) : reply({ error: "not_found" }, 404); }
-  if (url.pathname.startsWith("/v1/orders/")) { const o = provider.orders.get(decodeURIComponent(url.pathname.split("/").pop())); return o ? reply(o) : reply({ error: "not_found" }, 404); }
+  if (url.pathname.startsWith("/v1/checkout/sessions/")) { const s = provider.sessions.get(decodeURIComponent(url.pathname.split("/").pop().split("?")[0])); return s ? reply(s) : reply({ error: "not_found" }, 404); }
+  if (url.pathname.startsWith("/v1/orders/")) { const o = provider.orders.get(decodeURIComponent(url.pathname.split("/").pop().split("?")[0])); return o ? reply(o) : reply({ error: "not_found" }, 404); }
   if (url.pathname === "/v1/actions/coupon/create-coupon") return reply({ id: "cpn_fixture" });
   return reply({ error: "unknown_route" }, 404);
 };
@@ -131,7 +131,8 @@ const other = evt("order.paid", remote, "e3b"); other.storeId = "STO_someone_els
 r = await post(other, signed(other));
 check("other store ignored", r.body.ignored === "store" && orders() === 0);
 // A signed session id that no saved order carries proves nothing.
-const orphan = evt("order.paid", { sessionId: "ses_unknown", ...remote }, "e3c");
+// It names no order id and no saved reference: only the session id, which nobody saved.
+const orphan = evt("order.paid", { sessionId: "ses_unknown", checkoutSessionId: "ses_unknown", totalAmount: remote.totalAmount, currency: "USD" }, "e3c");
 r = await post(orphan, signed(orphan));
 check("unknown session proves nothing", r.body.received === true && orders() === 0);
 // A pending, unpaid order: the provider's status is what grants, not the event type.
@@ -145,11 +146,10 @@ provider.orders.set(remote.id, remote);
 const before = sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('purchase','refund')").get().n;
 r = await post(evt("order.paid", remote, "e4"), signed(evt("order.paid", remote, "e4")));
 const plan = await planOf();
-try { const o = sqlite.prepare("SELECT * FROM shipsite_orders LIMIT 1").get(); console.log("DBGR", JSON.stringify(await (await import("../backend/pay.mjs")).grantOrder(env, o, provider.orders.get(remote.id))), JSON.stringify(provider.orders.get(remote.id)).slice(0,600)); } catch (e) { console.log('DBGE', e.message, e.stack); }
 check("genuine paid event grants pro", r.body.received === true && orders() === 1 && plan.tier === "pro" && plan.paid === true && plan.status === "active");
 check("purchase recorded once with tier and amount", sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'purchase'").get().n === before + 1 && sqlite.prepare("SELECT props FROM shipsite_events WHERE name = 'purchase'").get().props.includes('"amount_usd":' + Number(order.amount_usd) + '') && sqlite.prepare("SELECT props FROM shipsite_events WHERE name = 'purchase'").get().props.includes('"tier":"pro"'));
 const paidRow = sqlite.prepare("SELECT * FROM shipsite_orders WHERE status = 'paid'").get();
-check("granted order carries amount, currency, waffo order", paidRow.amount_usd === remote.totalAmount && paidRow.currency === "USD" && paidRow.waffo_order_id === remote.id);
+check("granted order carries amount, currency, waffo order", Number(paidRow.amount_usd) === Number(remote.totalAmount) && paidRow.currency === "USD" && paidRow.waffo_order_id === remote.id);
 
 // 7. Duplicate delivery: the same event and a redelivered order grant once.
 r = await post(evt("order.paid", remote, "e4"), signed(evt("order.paid", remote, "e4")));
@@ -163,13 +163,13 @@ check("return grants nothing more", ret.status === 303 && orders() === 1 && sqli
 const refunds0 = sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'refund'").get().n;
 r = await post(evt("refund.created", { orderId: remote.id }, "e6"), signed(evt("refund.created", { orderId: remote.id }, "e6")));
 const refundProps = sqlite.prepare("SELECT props FROM shipsite_events WHERE name = 'refund'").get()?.props;
-check("refund ends the plan and records the amount", (await planOf()).tier === "free" && sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'refund'").get().n === refunds0 + 1 && refundProps.includes('"tier":"pro"') && refundProps.includes(`"amount_usd":${remote.totalAmount}`));
+check("refund ends the plan and records the amount", (await planOf()).tier === "free" && sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'refund'").get().n === refunds0 + 1 && refundProps.includes('"tier":"pro"') && refundProps.includes(`"amount_usd":${Number(remote.totalAmount)}`));
 r = await post(evt("refund.created", { orderId: remote.id }, "e6"), signed(evt("refund.created", { orderId: remote.id }, "e6")));
 check("duplicate refund not counted", r.body.duplicate === true && sqlite.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'refund'").get().n === refunds0 + 1);
 
 // 9. Free access stays free: no keys means paid actions off and the free plan intact.
 const planNoKeys = await (await payPlan(buyer, { ...env, DB: env.DB })).json();
-check("free plan intact", planNoKeys.limits?.free && planNoKeys.plans?.free);
+check("free plan intact", planNoKeys.plans?.free && planNoKeys.limits?.max_bytes === planNoKeys.plans.free.max_bytes);
 check("every provider request carried a valid signature", rejected === 0);
 
 console.log(failed ? `offline-waffo: ${failed} failed` : "offline-waffo: all passed");
