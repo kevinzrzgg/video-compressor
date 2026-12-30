@@ -278,6 +278,17 @@
       "navLabel": "AI Fashion Video",
       "lastModified": "2026-12-28",
       "canonical": "/ai-fashion-model-video/"
+    },
+    {
+      "path": "/ai-baby-dance-video/",
+      "contentKey": "ai-baby-dance-video",
+      "role": "guide",
+      "title": "AI Baby Dance Video Free – Make and Share Yours",
+      "description": "How to make an AI baby dance video, then compress it in your browser to fit WhatsApp, email and social limits. Free, no upload, no sign-up.",
+      "index": true,
+      "navLabel": "AI baby dance video",
+      "lastModified": "2026-12-30",
+      "canonical": "/ai-baby-dance-video/"
     }
   ],
   "nav": [
@@ -308,6 +319,10 @@
     {
       "label": "AI Fashion Video",
       "href": "/ai-fashion-model-video/"
+    },
+    {
+      "label": "AI baby dance video",
+      "href": "/ai-baby-dance-video/"
     },
     {
       "label": "About",
